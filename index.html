@@ -223,13 +223,20 @@
     .color-btn { padding: 5px 10px; border: 2px solid #ccc; background: #fff; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .color-btn.selected { border-color: var(--primary); background: #f0f4ff; color: var(--primary); }
 
-    .timeline { position: relative; padding-left: 20px; margin: 15px 0; }
-    .timeline::before { content: ''; position: absolute; left: 7px; top: 5px; bottom: 5px; width: 2px; background: #e0e0e0; }
-    .t-item { position: relative; margin-bottom: 15px; }
-    .t-dot { position: absolute; left: -20px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #ccc; border: 2px solid #fff; }
-    .t-item.completed .t-dot { background: var(--success); }
-    .t-item.active .t-dot { background: var(--primary); width: 16px; height: 16px; left: -22px; top: 0; }
-    .t-title { font-size: 0.85rem; font-weight: bold; color: #333; }
+    .timeline { position: relative; padding-left: 22px; margin: 15px 0; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 5px; bottom: 5px; width: 3px; background: #e0e0e0; }
+    .t-item { position: relative; margin-bottom: 16px; }
+    .t-dot { position: absolute; left: -22px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ccc; border: 2px solid #fff; box-shadow: 0 0 0 1px #ccc; }
+    .t-item.completed .t-dot { background: var(--success); box-shadow: 0 0 0 2px #c8e6c9; }
+    .t-item.active .t-dot { background: var(--primary); width: 18px; height: 18px; left: -24px; top: 0; box-shadow: 0 0 0 3px #bbdefb; animation: pulseInstall 1.5s infinite; }
+    .t-title { font-size: 0.86rem; font-weight: bold; color: #333; }
+    .t-sub { font-size: 0.75rem; color: #666; margin-top: 2px; }
+
+    /* Live Amazon/Flipkart Route Bar */
+    .live-route-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+    .live-route-bar { position: relative; height: 6px; background: #bbdefb; border-radius: 4px; margin: 10px 0 6px 0; overflow: visible; }
+    .live-route-fill { height: 100%; background: #1976d2; border-radius: 4px; transition: width 0.4s ease; }
+    .live-truck-icon { position: absolute; top: -11px; font-size: 1.1rem; transition: left 0.4s ease; transform: translateX(-50%); }
 
     .pay-opt-btn { width: 100%; padding: 11px 12px; margin: 6px 0; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #333; }
     .pay-opt-btn.selected { border-color: #2874f0; background: #e8f0fe; color: #1a73e8; }
@@ -281,28 +288,28 @@
   <div id="customerLoginOverlay">
     <div class="login-box">
       <div style="font-size: 2.5rem; margin-bottom: 5px;">🛍️</div>
-      <h3 style="color: var(--primary); margin-bottom: 5px;">ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್</h3>
-      <p style="font-size: 0.78rem; color: #555; margin-bottom: 12px;">ಎಲ್ಲಿಂದಲಾದರೂ ಸುಲಭವಾಗಿ ವಸ್ತುಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಿ</p>
+      <h3 style="color: var(--primary); margin-bottom: 5px;" id="loginTitleTxt">ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್</h3>
+      <p style="font-size: 0.78rem; color: #555; margin-bottom: 12px;" id="loginSubTxt">ಎಲ್ಲಿಂದಲಾದರೂ ಸುಲಭವಾಗಿ ವಸ್ತುಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಿ</p>
       
       <div style="margin-bottom: 10px; text-align: left;">
-        <label style="font-size: 0.75rem; font-weight: bold; color: #444;">ನಿಮ್ಮ ಹೆಸರು (Name):</label>
+        <label style="font-size: 0.75rem; font-weight: bold; color: #444;" id="lblLoginName">ನಿಮ್ಮ ಹೆಸರು:</label>
         <input type="text" id="loginCustName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" style="width:100%; padding:9px; margin-top:3px; border:1px solid #ccc; border-radius:6px; font-size:0.9rem;">
       </div>
 
       <div style="margin-bottom: 15px; text-align: left;">
-        <label style="font-size: 0.75rem; font-weight: bold; color: #444;">ಮೊಬೈಲ್ ನಂಬರ್ (Mobile Number):</label>
+        <label style="font-size: 0.75rem; font-weight: bold; color: #444;" id="lblLoginPhone">ಮೊಬೈಲ್ ನಂಬರ್:</label>
         <input type="tel" id="loginCustPhone" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:9px; margin-top:3px; border:1px solid #ccc; border-radius:6px; font-size:0.9rem;">
       </div>
 
-      <button onclick="handleCustomerLogin()" style="width:100%; padding:11px; background:var(--primary); color:#fff; border:none; border-radius:6px; font-size:0.95rem; font-weight:bold; cursor:pointer; margin-bottom:8px;">ಲಾಗಿನ್ ಮಾಡಿ (Login)</button>
+      <button onclick="handleCustomerLogin()" id="btnLoginSubmit" style="width:100%; padding:11px; background:var(--primary); color:#fff; border:none; border-radius:6px; font-size:0.95rem; font-weight:bold; cursor:pointer; margin-bottom:8px;">ಲಾಗಿನ್ ಮಾಡಿ</button>
       
-      <button id="loginInstallAppBtn" onclick="installAppPrompt()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-size:0.85rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (Install App)</button>
+      <button id="loginInstallAppBtn" onclick="installAppPrompt()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-size:0.85rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</button>
     </div>
   </div>
 
   <audio id="coinSound" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3" preload="auto"></audio>
 
-  <div class="floating-share-btn" onclick="shareAppOnWhatsApp()" title="WhatsApp ನಲ್ಲಿ ಶೇರ್ ಮಾಡಿ">💬</div>
+  <div class="floating-share-btn" onclick="shareAppOnWhatsApp()" title="WhatsApp">💬</div>
 
   <!-- Header -->
   <header>
@@ -332,25 +339,25 @@
 
     <div class="hero-slider-container" id="heroSliderContainer">
       <div class="hero-slider-track" id="heroSliderTrack">
-        <div class="hero-slide" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, #2874f0, #1649a0); color:white; font-size:1rem; font-weight:bold;">
+        <div class="hero-slide" id="defaultHeroSlide" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, #2874f0, #1649a0); color:white; font-size:1rem; font-weight:bold;">
           🎉 ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ - ವಿಶೇಷ ಆಫರ್‌ಗಳು
         </div>
       </div>
     </div>
 
     <div class="categories-scroll" id="categoriesScrollContainer">
-      <div class="cat-chip active" onclick="filterByCategory('')">🌟 ಎಲ್ಲಾ (All)</div>
-      <div class="cat-chip" onclick="filterByCategory('ಬಟ್ಟೆ')">👔 ಬಟ್ಟೆಗಳು</div>
-      <div class="cat-chip" onclick="filterByCategory('ಚಪ್ಪಲಿ')">🩴 ಚಪ್ಪಲಿ</div>
-      <div class="cat-chip" onclick="filterByCategory('ಶೂಸ್')">👞 ಶೂಸ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಸ್ಯಾಂಡಲ್')">👡 ಸ್ಯಾಂಡಲ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಶರ್ಟ್')">👕 ಶರ್ಟ್ ಸೆಟ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್')">💻 ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಗಿಫ್ಟ್')">🎁 ಗಿಫ್ಟ್ ಐಟಂ</div>
-      <div class="cat-chip" onclick="filterByCategory('ಸೀರೆ')">🥻 ಸೀರೆಗಳು</div>
-      <div class="cat-chip" onclick="filterByCategory('ಡ್ರೆಸ್')">👗 ಡ್ರೆಸ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')">👶 ಮಕ್ಕಳ ಡ್ರೆಸ್</div>
-      <div class="cat-chip" onclick="filterByCategory('ಮೊಬೈಲ್')">📱 ಮೊಬೈಲ್</div>
+      <div class="cat-chip active" onclick="filterByCategory('')" id="chipAll">🌟 ಎಲ್ಲಾ</div>
+      <div class="cat-chip" onclick="filterByCategory('ಬಟ್ಟೆ')" id="chipClothes">👔 ಬಟ್ಟೆಗಳು</div>
+      <div class="cat-chip" onclick="filterByCategory('ಚಪ್ಪಲಿ')" id="chipChappal">🩴 ಚಪ್ಪಲಿ</div>
+      <div class="cat-chip" onclick="filterByCategory('ಶೂಸ್')" id="chipShoes">👞 ಶೂಸ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಸ್ಯಾಂಡಲ್')" id="chipSandal">👡 ಸ್ಯಾಂಡಲ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಶರ್ಟ್')" id="chipShirt">👕 ಶರ್ಟ್ ಸೆಟ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್')" id="chipElec">💻 ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಗಿಫ್ಟ್')" id="chipGift">🎁 ಗಿಫ್ಟ್ ಐಟಂ</div>
+      <div class="cat-chip" onclick="filterByCategory('ಸೀರೆ')" id="chipSaree">🥻 ಸೀರೆಗಳು</div>
+      <div class="cat-chip" onclick="filterByCategory('ಡ್ರೆಸ್')" id="chipDress">👗 ಡ್ರೆಸ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" id="chipKids">👶 ಮಕ್ಕಳ ಡ್ರೆಸ್</div>
+      <div class="cat-chip" onclick="filterByCategory('ಮೊಬೈಲ್')" id="chipMobile">📱 ಮೊಬೈಲ್</div>
     </div>
 
     <div id="productsGrid" class="grid-products"></div>
@@ -358,14 +365,14 @@
 
   <!-- CATEGORIES VIEW CONTAINER -->
   <div class="container" id="categoriesViewContainer" style="display:none;">
-    <div style="font-size: 1rem; font-weight: bold; margin: 10px 4px; color: #212121;" id="lblAllCategories">ಎಲ್ಲಾ ವರ್ಗಗಳು (All Categories)</div>
+    <div style="font-size: 1rem; font-weight: bold; margin: 10px 4px; color: #212121;" id="lblAllCategories">ಎಲ್ಲಾ ವರ್ಗಗಳು</div>
     <div class="categories-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;" id="fullCategoriesGrid">
-      <div class="category-card" onclick="filterByCategory('ಬಟ್ಟೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👔</span><br><span style="font-size:0.8rem; font-weight:bold;">ಬಟ್ಟೆಗಳು</span></div>
-      <div class="category-card" onclick="filterByCategory('ಮೊಬೈಲ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">📱</span><br><span style="font-size:0.8rem; font-weight:bold;">ಮೊಬೈಲ್</span></div>
-      <div class="category-card" onclick="filterByCategory('ಚಪ್ಪಲಿ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🩴</span><br><span style="font-size:0.8rem; font-weight:bold;">ಚಪ್ಪಲಿ</span></div>
-      <div class="category-card" onclick="filterByCategory('ಶೂಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👞</span><br><span style="font-size:0.8rem; font-weight:bold;">ಶೂಸ್</span></div>
-      <div class="category-card" onclick="filterByCategory('ಸೀರೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🥻</span><br><span style="font-size:0.8rem; font-weight:bold;">ಸೀರೆಗಳು</span></div>
-      <div class="category-card" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👶</span><br><span style="font-size:0.8rem; font-weight:bold;">ಮಕ್ಕಳ ಡ್ರೆಸ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಬಟ್ಟೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👔</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardClothes">ಬಟ್ಟೆಗಳು</span></div>
+      <div class="category-card" onclick="filterByCategory('ಮೊಬೈಲ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">📱</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardMobile">ಮೊಬೈಲ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಚಪ್ಪಲಿ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🩴</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardChappal">ಚಪ್ಪಲಿ</span></div>
+      <div class="category-card" onclick="filterByCategory('ಶೂಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👞</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardShoes">ಶೂಸ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಸೀರೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🥻</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardSaree">ಸೀರೆಗಳು</span></div>
+      <div class="category-card" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👶</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardKids">ಮಕ್ಕಳ ಡ್ರೆಸ್</span></div>
     </div>
   </div>
 
@@ -394,7 +401,7 @@
           <span id="detailRatingBadge" class="rating-pill">0.0 ★</span>
           <span id="detailRatingCountText" class="rating-count-text">| 0 ರೇಟಿಂಗ್‌ಗಳು</span>
         </div>
-        <button onclick="shareCurrentProductAsAgent()" style="background:#25d366; color:#fff; border:none; padding:5px 10px; border-radius:999px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📤 ಶೇರ್ & ಗಳಿಸಿ</button>
+        <button onclick="shareCurrentProductAsAgent()" id="btnShareEarn" style="background:#25d366; color:#fff; border:none; padding:5px 10px; border-radius:999px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📤 ಶೇರ್ & ಗಳಿಸಿ</button>
       </div>
 
       <p id="detailShopName" style="color: #666; font-size: 0.75rem; margin-top: 4px;"></p>
@@ -416,20 +423,20 @@
       </div>
 
       <div id="colorVariantSection" style="margin-top: 10px; display:none;">
-        <label style="font-size: 0.8rem; font-weight: bold;" id="lblColorTitle">ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ (Select Color):</label>
+        <label style="font-size: 0.8rem; font-weight: bold;" id="lblColorTitle">ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:</label>
         <div class="color-container" id="colorOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
       </div>
 
       <div id="variantSection" style="margin-top: 10px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="font-size: 0.8rem; font-weight: bold;" id="lblVariantTitle">Select Size</label>
+          <label style="font-size: 0.8rem; font-weight: bold;" id="lblVariantTitle">ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ</label>
           <span style="font-size:0.75rem; color:#2874f0; font-weight:bold; cursor:pointer;" onclick="alert('Size Chart: ನಿಮ್ಮ ದೇಹದಳತೆಗೆ ಸರಿಯಾದ ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ.')">Size Chart</span>
         </div>
         <div class="variant-container" id="variantOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
       </div>
 
       <div style="display:flex; align-items:center; gap:8px; margin: 8px 0; background:#f8f9fa; padding:6px 8px; border-radius:6px; border:1px solid #eee; font-size:0.85rem;" id="lblQtyLabel">
-        ಸರಕು ಪ್ರಮಾಣ (Quantity):
+        ಸರಕು ಪ್ರಮಾಣ:
         <button onclick="changeQty(-1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">-</button>
         <span id="qtyDisplay" style="font-weight:bold; font-size:0.95rem; min-width:20px; text-align:center;">1</span>
         <button onclick="changeQty(1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">+</button>
@@ -441,21 +448,21 @@
 
       <!-- Flipkart ತರಹ Rating Breakdown & Customer Quality Comments -->
       <div id="detailReviewsListBox" style="margin-top:12px; background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px;">
-        <h4 style="font-size:0.9rem; color:#212121; margin-bottom:8px;">⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು</h4>
+        <h4 style="font-size:0.9rem; color:#212121; margin-bottom:8px;" id="lblReviewsHeading">⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು</h4>
         <div id="ratingBreakdownBars" style="margin-bottom:10px;"></div>
         <hr style="border:0; border-top:1px solid #eee; margin:8px 0;">
         <div id="detailReviewsContent" style="font-size:0.78rem; color:#555;">ಇನ್ನೂ ಯಾವುದೇ ರೇಟಿಂಗ್ ಬಂದಿಲ್ಲ.</div>
       </div>
 
       <div style="margin-top: 20px; border-top: 2px solid #ddd; padding-top: 12px;">
-        <h4 style="font-size: 0.9rem; color: #333; margin-bottom: 8px;">🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು (More Products)</h4>
+        <h4 style="font-size: 0.9rem; color: #333; margin-bottom: 8px;" id="lblMoreProducts">🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು</h4>
         <div id="relatedProductsGrid" class="grid-products"></div>
       </div>
     </div>
 
     <div class="bottom-bar">
       <button class="btn-action btn-add-cart" onclick="openCheckoutScreen()" id="lblAddToCartBtn">ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ</button>
-      <button class="btn-action btn-buy-now" id="lblBuyNowBtn" onclick="openCheckoutScreen()">ಖರೀದಿಸಿ (Buy Now)</button>
+      <button class="btn-action btn-buy-now" id="lblBuyNowBtn" onclick="openCheckoutScreen()">ಖರೀದಿಸಿ</button>
     </div>
   </div>
 
@@ -506,7 +513,7 @@
           🤝 ಏಜೆಂಟ್ ರೆಫರಲ್ ಕೋಡ್: <b id="checkoutRefCodeText">-</b>
         </div>
 
-        <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ (Continue)</button>
+        <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ</button>
       </div>
 
       <!-- STEP 2: PAYMENT PAGE (HIDDEN UNTIL ADDRESS OK IS CLICKED) -->
@@ -519,7 +526,7 @@
           </div>
           <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
             <span>ಡೆಲಿವರಿ ಚಾರ್ಜ್:</span>
-            <span id="checkoutDeliveryFeeText" style="font-weight:bold; color:var(--success);">ಉಚಿತ ಡೆಲಿವರಿ (Free)</span>
+            <span id="checkoutDeliveryFeeText" style="font-weight:bold; color:var(--success);">ಉಚಿತ ಡೆಲಿವರಿ</span>
           </div>
           <hr style="border:0; border-top:1px solid #eee; margin:4px 0;">
           <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:bold;">
@@ -533,12 +540,12 @@
           <input type="hidden" id="selectedPaymentMode" value="COD">
 
           <div class="pay-opt-btn selected" id="optCod" onclick="selectPaymentMode('COD')">
-            <span id="lblCodOptionText" style="font-size:0.85rem;">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (Cash on Delivery)</span>
+            <span id="lblCodOptionText" style="font-size:0.85rem;">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ</span>
             <span id="codStatusIcon">✔</span>
           </div>
           
           <div class="pay-opt-btn" id="optUpi" onclick="selectPaymentMode('UPI')">
-            <span style="font-size:0.85rem;">📱 UPI ಪಾವತಿ (UPI Payment)</span>
+            <span style="font-size:0.85rem;">📱 UPI ಪಾವತಿ</span>
             <span id="upiStatusIcon">›</span>
           </div>
 
@@ -550,7 +557,7 @@
             </div>
             
             <a id="qrIntentLink" href="#" class="direct-upi-pay-btn" onclick="return handleDirectUpiPayClick()">
-              📲 ಈಗಲೇ ಪಾವತಿಸಿ (Pay <span id="btnPayAmountText">₹0</span> via UPI App)
+              📲 ಈಗಲೇ ಪಾವತಿಸಿ (<span id="btnPayAmountText">₹0</span>)
             </a>
             
             <p style="font-size:0.75rem; color:#555; margin-top:8px;">Merchant UPI ID: <b>8105010768anil@slc</b></p>
@@ -564,7 +571,7 @@
               <label style="font-size:0.75rem; font-weight:bold; color:#333;">1. 12-ಅಂಕಿಯ UPI Transaction ID / UTR Number:</label>
               <input type="text" id="upiTxnIdInput" placeholder="ಉದಾ: 432156789012" maxlength="12" style="width:100%; padding:7px; margin-top:3px; border:1px solid #ccc; border-radius:4px; font-size:0.85rem;">
               
-              <label style="font-size:0.75rem; font-weight:bold; color:#333; display:block; margin-top:8px;">2. ಅಥವಾ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಫೋಟೋ (Payment Screenshot):</label>
+              <label style="font-size:0.75rem; font-weight:bold; color:#333; display:block; margin-top:8px;">2. ಅಥವಾ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಫೋಟೋ:</label>
               <input type="file" id="paymentProofInput" accept="image/*" style="width:100%; margin-top:3px; font-size:0.75rem;" onchange="previewPaymentProof(event)">
               <div id="paymentProofPreviewBox" style="margin-top:6px; display:none; text-align:center;">
                 <img id="previewPaymentImgTag" src="" style="width:70px; height:70px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
@@ -574,7 +581,7 @@
         </div>
 
         <div style="margin-bottom: 15px;">
-          <button class="btn-action btn-buy-now" id="confirmOrderBtn" onclick="initiateOrderProcess()" style="width:100%; padding: 14px; font-size: 1rem; font-weight: bold; background: var(--success); border-radius: 8px; color: #fff;">ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (Confirm Order)</button>
+          <button class="btn-action btn-buy-now" id="confirmOrderBtn" onclick="initiateOrderProcess()" style="width:100%; padding: 14px; font-size: 1rem; font-weight: bold; background: var(--success); border-radius: 8px; color: #fff;">ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>
         </div>
       </div>
     </div>
@@ -584,7 +591,7 @@
   <div id="myOrdersScreen" class="screen">
     <div class="screen-header">
       <span class="back-btn" onclick="goBackToHome()">←</span>
-      <span id="lblMyOrdersHeader">ನನ್ನ ಆರ್ಡರ್‌ಗಳು (My Orders)</span>
+      <span id="lblMyOrdersHeader">ನನ್ನ ಆರ್ಡರ್‌ಗಳು</span>
     </div>
     <div style="padding: 15px 15px 140px 15px;" id="ordersContainer"></div>
   </div>
@@ -602,7 +609,7 @@
   <div id="pocketMoneyScreen" class="screen">
     <div class="screen-header">
       <span class="back-btn" onclick="goBackToHome()">←</span>
-      <span id="lblPocketMoneyHeader">💰 ಪಾಕೆಟ್ ಮನಿ (Pocket Money)</span>
+      <span id="lblPocketMoneyHeader">💰 ಪಾಕೆಟ್ ಮನಿ</span>
     </div>
     <div style="padding: 15px; max-width: 500px; margin: 0 auto;" id="pocketMoneyContent"></div>
   </div>
@@ -611,7 +618,7 @@
   <div id="agentPortalModal" class="custom-modal">
     <div class="custom-modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h3 style="color:#ff5722; font-size:1rem;">🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</h3>
+        <h3 style="color:#ff5722; font-size:1rem;" id="agPortalTitle">🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</h3>
         <button onclick="closeAgentPortal()" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer; color:#555;">✕</button>
       </div>
 
@@ -629,23 +636,28 @@
       <!-- Tab 1: Login / Register -->
       <div id="agSec_login">
         <p style="font-size:0.75rem; color:#555; margin-bottom:8px;">ಗ್ರಾಹಕರನ್ನು ಕರೆತಂದು ಪ್ರತಿ ಡೆಲಿವರಿ ಆದ ಆರ್ಡರ್‌ಗೆ <b>10% ಕಮಿಷನ್</b> ಗಳಿಸಿ.</p>
-        <input type="text" id="agNameInput" placeholder="ಏಜೆಂಟ್ ಹೆಸರು (Agent Name)" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <input type="text" id="agNameInput" placeholder="ಏಜೆಂಟ್ ಹೆಸರು" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         <input type="tel" id="agPhoneInput" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
-          <input type="text" id="agDistrictInput" placeholder="ಜಿಲ್ಲೆಯ ಹೆಸರು (District)" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-          <input type="text" id="agTalukInput" placeholder="ತಾಲೂಕು (Taluk)" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agDistrictInput" placeholder="ಜಿಲ್ಲೆಯ ಹೆಸರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agTalukInput" placeholder="ತಾಲೂಕು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
-          <input type="text" id="agPincodeInput" placeholder="ಪಿನ್ ಕೋಡ್ (Pincode)" maxlength="6" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-          <input type="text" id="agVillageInput" placeholder="ಊರು (Village / City)" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agPincodeInput" placeholder="ಪಿನ್ ಕೋಡ್" maxlength="6" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agVillageInput" placeholder="ಊರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         </div>
         <input type="text" id="agUpiInput" placeholder="UPI ID (ಕಮಿಷನ್ ಪಡೆಯಲು)" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         <button onclick="saveAgentProfile()" style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ / ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</button>
       </div>
 
-      <!-- Tab 2: Share & Earn (Select ₹500+ products with checkbox) -->
+      <!-- Tab 2: Share & Earn (Select ₹500+ products with checkbox + Select All) -->
       <div id="agSec_share" style="display:none;">
-        <p style="font-size:0.75rem; color:#333; margin-bottom:6px;"><b>₹500 ಕ್ಕಿಂತ ಹೆಚ್ಚು</b> ಬೆಲೆಯ ವಸ್ತುಗಳನ್ನು ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಲಿಂಕ್ ಶೇರ್/ಕಾಪಿ ಮಾಡಿ:</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <p style="font-size:0.74rem; color:#333; margin:0;"><b>₹500 ಕ್ಕಿಂತ ಹೆಚ್ಚು</b> ಬೆಲೆಯ ವಸ್ತುಗಳನ್ನು ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ:</p>
+          <label style="font-size:0.72rem; font-weight:bold; color:#2874f0; display:flex; align-items:center; gap:3px; cursor:pointer;">
+            <input type="checkbox" id="agSelectAllCheck" onchange="toggleSelectAllAgentProducts(this)"> ಎಲ್ಲಾ ಆಯ್ಕೆ
+          </label>
+        </div>
         <div id="agProductCheckboxList" style="max-height:170px; overflow-y:auto; border:1px solid #e0e0e0; border-radius:6px; padding:6px; background:#fafafa; margin-bottom:8px;">
           ಲೋಡ್ ಆಗುತ್ತಿದೆ...
         </div>
@@ -654,7 +666,7 @@
           <button onclick="copyAgentRefLink()" style="flex:1; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">✅ OK / ಲಿಂಕ್ ಕಾಪಿ</button>
           <button onclick="shareAgentLinkOnWhatsApp()" style="flex:1; padding:9px; background:#25d366; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">💬 WhatsApp ಶೇರ್</button>
         </div>
-        <p style="font-size:0.72rem; color:#666; margin-top:8px;">• ಗ್ರಾಹಕರು ಆ ಲಿಂಕ್‌ನಿಂದ <b>1 ಸಲ ಮಾತ್ರ</b> ರೆಫರಲ್ ಆರ್ಡರ್ ಮಾಡಬಹುದು; ಮುಂದಿನ ಆರ್ಡರ್ ನೇರವಾಗಿ ಆ್ಯಪ್‌ನಿಂದ ಆಗುತ್ತದೆ.</p>
+        <p style="font-size:0.72rem; color:#666; margin-top:8px;">• ಶೇರ್ ಮಾಡಿದಾಗ ಹೆಸರು, ರೇಟ್ ಮತ್ತು ಲಿಂಕ್ ಕಾಣಿಸುತ್ತದೆ. ಲಿಂಕ್ ಓಪನ್ ಮಾಡಿದಾಗ ಫುಲ್ ಆ್ಯಪ್ & ಆಯ್ಕೆಮಾಡಿದ ವಸ್ತುಗಳು ಕಾಣುತ್ತವೆ.</p>
       </div>
 
       <!-- Tab 3: Commission Wallet -->
@@ -678,7 +690,7 @@
         </div>
         <div id="agWithdrawFormBox" style="display:none; background:#f8f9fa; border:1px solid #cfd8dc; border-radius:6px; padding:8px; margin-bottom:8px;">
           <p style="font-size:0.75rem; font-weight:bold; color:#2874f0; margin-bottom:6px;">📲 ಹಣ ಪಡೆಯಲು UPI ID ಅಥವಾ QR ಕೋಡ್ ಹಾಕಿ:</p>
-          <input type="text" id="agWithdrawUpiInput" placeholder="ನಿಮ್ಮ UPI ID (ಉದಾ: name@upi)" style="width:100%; padding:7px; margin-bottom:6px; border:1px solid #ccc; border-radius:4px; font-size:0.82rem;">
+          <input type="text" id="agWithdrawUpiInput" placeholder="ನಿಮ್ಮ UPI ID" style="width:100%; padding:7px; margin-bottom:6px; border:1px solid #ccc; border-radius:4px; font-size:0.82rem;">
           <label style="font-size:0.72rem; color:#444; display:block; margin-bottom:3px;">ಅಥವಾ QR ಕೋಡ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ:</label>
           <input type="file" id="agWithdrawQrInput" accept="image/*" style="width:100%; font-size:0.75rem; margin-bottom:6px;" onchange="previewAgentWithdrawQr(event)">
           <div id="agWithdrawQrPreview" style="display:none; text-align:center; margin-bottom:6px;">
@@ -686,8 +698,8 @@
           </div>
           <button onclick="submitAgentWithdrawRequest()" style="width:100%; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.85rem; cursor:pointer;">✅ OK / ಪೇಮೆಂಟ್ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ</button>
         </div>
-        <p style="font-size:0.72rem; color:#555; margin-bottom:8px;">ℹ️ ಕನಿಷ್ಠ <b>₹1000</b> Unlocked ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯ. ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿದ <b>12 ಗಂಟೆಗಳ ಒಳಗೆ</b> ಹಣ ಜಮಾ ಆಗುತ್ತದೆ.</p>
-        <button id="agWithdrawMainBtn" onclick="requestAgentWithdraw()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">💸 ವಿತ್‌ಡ್ರಾ ಮಾಡಿ (Withdraw ₹1000+)</button>
+        <p style="font-size:0.72rem; color:#555; margin-bottom:8px;">ℹ️ ಡೆಲಿವರಿ ಆದ ನಂತರವೇ ಕಮಿಷನ್ Unlocked ಗೆ ಸೇರುತ್ತದೆ. ಕನಿಷ್ಠ <b>₹1000</b> ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯ. ರಿಟರ್ನ್ ಆದರೆ ₹0 ಆಗುತ್ತದೆ.</p>
+        <button id="agWithdrawMainBtn" onclick="requestAgentWithdraw()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">💸 ವಿತ್‌ಡ್ರಾ ಮಾಡಿ (₹1000+)</button>
       </div>
 
       <!-- Tab 4: My Referral Orders -->
@@ -711,10 +723,10 @@
       <div style="margin-bottom:10px;">
         <label style="font-size:0.8rem; font-weight:bold;">1. ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಬರೆಯಿರಿ:</label>
         <select id="returnReasonSelect" style="width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;" onchange="checkCustomReturnReason(this)">
-          <option value="📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ (Item Damaged)">📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ (Item Damaged)</option>
-          <option value="📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ (Size Issue)">📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ (Size Issue)</option>
-          <option value="❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ (Wrong Item Delivered)">❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ (Wrong Item Delivered)</option>
-          <option value="other">✍️ ಸ್ವತಃ ಕಾರಣ ಬರೆಯಿರಿ (Type Custom Reason)</option>
+          <option value="📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ (Item Damaged)">📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ</option>
+          <option value="📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ (Size Issue)">📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ</option>
+          <option value="❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ (Wrong Item Delivered)">❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ</option>
+          <option value="other">✍️ ಸ್ವತಃ ಕಾರಣ ಬರೆಯಿರಿ</option>
         </select>
         <input type="text" id="customReturnReasonInput" placeholder="ಇಲ್ಲಿ ಕಾರಣ ಟೈಪ್ ಮಾಡಿ..." style="width:100%; padding:8px; margin-top:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem; display:none;">
       </div>
@@ -735,7 +747,7 @@
       </div>
 
       <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; font-weight:bold;">4. ವಸ್ತುವಿನ ಮೊದಲನೇ ಫೋಟೋ (Photo 1):</label>
+        <label style="font-size:0.8rem; font-weight:bold;">4. ವಸ್ತುವಿನ ಮೊದಲನೇ ಫೋಟೋ:</label>
         <input type="file" id="returnPhotoInput1" accept="image/*" capture="environment" style="width:100%; margin-top:2px; font-size:0.8rem;" onchange="previewReturnPhoto1(event)">
         <div id="returnPhotoPreview1" style="margin-top:4px; display:none;">
           <img id="previewImgTag1" src="" style="width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
@@ -743,7 +755,7 @@
       </div>
 
       <div style="margin-bottom:12px;">
-        <label style="font-size:0.8rem; font-weight:bold;">5. ವಸ್ತುವಿನ ಎರಡನೇ ಫೋಟೋ (Photo 2):</label>
+        <label style="font-size:0.8rem; font-weight:bold;">5. ವಸ್ತುವಿನ ಎರಡನೇ ಫೋಟೋ:</label>
         <input type="file" id="returnPhotoInput2" accept="image/*" capture="environment" style="width:100%; margin-top:2px; font-size:0.8rem;" onchange="previewReturnPhoto2(event)">
         <div id="returnPhotoPreview2" style="margin-top:4px; display:none;">
           <img id="previewImgTag2" src="" style="width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
@@ -751,7 +763,7 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <button onclick="closeReturnModal()" style="flex:1; padding:10px; background:#666; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕ್ಯಾನ್ಸಲ್ (Cancel)</button>
+        <button onclick="closeReturnModal()" style="flex:1; padding:10px; background:#666; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕ್ಯಾನ್ಸಲ್</button>
         <button id="submitReturnConfirmBtn" onclick="submitOrderReturnForm()" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್</button>
       </div>
     </div>
@@ -786,6 +798,7 @@
     let deferredPrompt = null;
     let bannerSlideIndex = 0;
     let bannerIntervalId = null;
+    let sharedProductIdsFilter = [];
 
     const STORE_UPI_ID = "8105010768anil@slc";
     const STORE_MERCHANT_NAME = "Poonam Shopping App";
@@ -834,6 +847,10 @@
         const pid = (params.get('pid') || '').trim();
         if (pid) {
           window._pendingOpenProductId = pid;
+        }
+        const pids = (params.get('pids') || '').trim();
+        if (pids) {
+          sharedProductIdsFilter = pids.split(',').map(x => x.trim()).filter(Boolean);
         }
       } catch(e) {}
     }
@@ -907,12 +924,19 @@
         const price = getAdjustedPrice(p.price);
         return `
           <label style="display:flex; align-items:center; gap:6px; padding:5px 4px; border-bottom:1px solid #eee; font-size:0.78rem; cursor:pointer;">
-            <input type="checkbox" class="ag-prod-check" value="${p.id}" onchange="updateAgentShareLinkPreview()">
+            <input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${p.name}" data-price="${price}" onchange="updateAgentShareLinkPreview()">
             <span style="flex:1; color:#212121;">${p.name}</span>
             <b style="color:#2e7d32;">₹${price}</b>
           </label>
         `;
       }).join('');
+    }
+
+    function toggleSelectAllAgentProducts(masterCheck) {
+      document.querySelectorAll('.ag-prod-check').forEach(el => {
+        el.checked = masterCheck.checked;
+      });
+      updateAgentShareLinkPreview();
     }
 
     function getSelectedAgentShareUrl() {
@@ -926,6 +950,17 @@
         return `${baseUrl}?ref=${code}&pids=${checked.join(',')}`;
       }
       return `${baseUrl}?ref=${code}`;
+    }
+
+    function getSelectedAgentShareMessage() {
+      const url = getSelectedAgentShareUrl();
+      if (!url) return '';
+      const checkedEls = Array.from(document.querySelectorAll('.ag-prod-check:checked'));
+      if (checkedEls.length > 0) {
+        let lines = checkedEls.map(el => `• ${el.dataset.name} — ₹${el.dataset.price}`).join('\n');
+        return `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್\n${lines}\n\n${url}`;
+      }
+      return `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್\n${url}`;
     }
 
     function updateAgentShareLinkPreview() {
@@ -973,20 +1008,19 @@
     }
 
     function copyAgentRefLink() {
-      const url = getSelectedAgentShareUrl();
-      if (!url) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      const msg = getSelectedAgentShareMessage();
+      if (!msg) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => alert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ರೆಫರಲ್ ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:", url));
+        navigator.clipboard.writeText(msg).then(() => alert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ಹೆಸರು, ರೇಟ್ & ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಕಾಪಿ ಮಾಡಿ:", msg));
       } else {
-        prompt("ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:", url);
+        prompt("ಕಾಪಿ ಮಾಡಿ:", msg);
       }
     }
 
     function shareAgentLinkOnWhatsApp() {
-      const url = getSelectedAgentShareUrl();
-      if (!url) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
-      const txt = `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್‌ನಲ್ಲಿ ಹೊಸ ಆಫರ್‌ಗಳು ಲಭ್ಯವಿವೆ! ಈ ಲಿಂಕ್‌ನಿಂದ ಆರ್ಡರ್ ಮಾಡಿ:\n${url}`;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+      const msg = getSelectedAgentShareMessage();
+      if (!msg) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function shareCurrentProductAsAgent() {
@@ -995,7 +1029,7 @@
       const baseUrl = window.location.origin + window.location.pathname;
       const refPart = code ? `?ref=${code}&pid=${selectedProduct.id}` : `?pid=${selectedProduct.id}`;
       const price = getAdjustedPrice(selectedProduct.price);
-      const txt = `🔥 *${selectedProduct.name}*\n💰 ಬೆಲೆ: ₹${price} (ಉಚಿತ ಡೆಲಿವರಿ)\n\nಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ:\n${baseUrl}${refPart}`;
+      const txt = `• ${selectedProduct.name} — ₹${price}\n${baseUrl}${refPart}`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
@@ -1013,6 +1047,8 @@
       const myOrders = allOrdersList.filter(o => (o.agentId || '').toUpperCase() === myCode);
       let pending = 0, unlocked = 0, reversed = 0;
 
+      // ಹೊಸ ನಿಯಮ: ಡೆಲಿವರಿ ಆಗುವವರೆಗೆ ಕಮಿಷನ್ Pending ನಲ್ಲಿ ಸೆಟ್ ಆಗುವುದಿಲ್ಲ (0).
+      // ಡೆಲಿವರಿ ಆದ ನಂತರವೇ Unlocked ಗೆ ಸೇರುತ್ತದೆ. ರಿಟರ್ನ್/ಕ್ಯಾನ್ಸಲ್ ಆದರೆ 0 ಆಗುತ್ತದೆ.
       myOrders.forEach(o => {
         const comm = Number(o.agentCommission || 0);
         const isDelivered = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
@@ -1020,8 +1056,6 @@
           reversed += comm;
         } else if (isDelivered) {
           unlocked += comm;
-        } else {
-          pending += comm;
         }
       });
 
@@ -1046,7 +1080,7 @@
               <div style="border:1px solid #e0e0e0; border-radius:6px; padding:8px; margin-bottom:6px; background:#fff;">
                 <div style="font-weight:bold; color:#212121;">${o.productName || 'Order'}</div>
                 <div style="font-size:0.72rem; color:#555;">ಗ್ರಾಹಕರು: ${o.customer?.name || '-'} | ಮೊತ್ತ: ₹${o.totalPrice || 0}</div>
-                <div style="font-size:0.75rem; margin-top:2px; color:#d32f2f; font-weight:bold;">ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ (ಮೈನಸ್: ₹${o.agentCommission || 0})</div>
+                <div style="font-size:0.75rem; margin-top:2px; color:#d32f2f; font-weight:bold;">ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ (ಕಮಿಷನ್: ₹0)</div>
               </div>
             `;
           } else if (isDel) {
@@ -1062,7 +1096,7 @@
               <div style="border:1px solid #e0e0e0; border-radius:6px; padding:8px; margin-bottom:6px; background:#fff;">
                 <div style="font-weight:bold; color:#212121;">${o.productName || 'Order'}</div>
                 <div style="font-size:0.72rem; color:#555;">ಗ್ರಾಹಕರು: ${o.customer?.name || '-'} | ಮೊತ್ತ: ₹${o.totalPrice || 0}</div>
-                <div style="font-size:0.75rem; margin-top:2px; color:#e65100; font-weight:bold;">🚚 ಆರ್ಡರ್ ಡೆಲಿವರಿಗೆ ಕಳಿಸಲಾಗಿದೆ</div>
+                <div style="font-size:0.75rem; margin-top:2px; color:#e65100; font-weight:bold;">🚚 ಡೆಲಿವರಿ ಬಾಕಿ (ಡೆಲಿವರಿ ನಂತರ ಕಮಿಷನ್ ಸೇರುತ್ತದೆ)</div>
               </div>
             `;
           }
@@ -1193,8 +1227,8 @@
       let grandTotal = isExchangeActionMode ? 0 : (basePrice + deliveryFee);
 
       document.getElementById('checkoutBasePriceText').innerText = "₹" + basePrice;
-      document.getElementById('checkoutDeliveryFeeText').innerText = "ಉಚಿತ ಡೆಲಿವರಿ (Free)";
-      document.getElementById('checkoutGrandTotalText').innerText = isExchangeActionMode ? "₹0 (ಎಕ್ಸ್ಚೇಂಜ್)" : ("₹" + grandTotal);
+      document.getElementById('checkoutDeliveryFeeText').innerText = translations[currentLang].freeDelivery;
+      document.getElementById('checkoutGrandTotalText').innerText = isExchangeActionMode ? "₹0" : ("₹" + grandTotal);
       document.getElementById('qrDisplayAmountText').innerText = "₹" + grandTotal;
       document.getElementById('btnPayAmountText').innerText = "₹" + grandTotal;
 
@@ -1297,48 +1331,124 @@
 
     const translations = {
       kn: {
-        appTitle: "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | ಶಾಪಿಂಗ್ ಆಪ್ | Poonam Shopping App | Shopping App",
+        appTitle: "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್",
         brandTitle: "🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್",
+        installBtn: "📲 ಇನ್‌ಸ್ಟಾಲ್",
         pocketMoney: "💰 ಪಾಕೆಟ್",
         agentBtn: "🤝 ಏಜೆಂಟ್",
         searchPlaceholder: "ಪ್ರಾಡಕ್ಟ್, ಕ್ಯಾಟಗರಿ ಅಥವಾ ಅಂಗಡಿ ಹುಡುಕಿ...",
-        allCategories: "ಎಲ್ಲಾ ವರ್ಗಗಳು (All Categories)",
+        heroBanner: "🎉 ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ - ವಿಶೇಷ ಆಫರ್‌ಗಳು",
+        allCategories: "ಎಲ್ಲಾ ವರ್ಗಗಳು",
         navHome: "ಹೋಮ್", navCat: "ಕ್ಯಾಟಗರಿಗಳು", navAcc: "ಅಕೌಂಟ್", navOrders: "ಆರ್ಡರ್ಸ್",
+        chipAll: "🌟 ಎಲ್ಲಾ", chipClothes: "👔 ಬಟ್ಟೆಗಳು", chipChappal: "🩴 ಚಪ್ಪಲಿ", chipShoes: "👞 ಶೂಸ್",
+        chipSandal: "👡 ಸ್ಯಾಂಡಲ್", chipShirt: "👕 ಶರ್ಟ್ ಸೆಟ್", chipElec: "💻 ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್",
+        chipGift: "🎁 ಗಿಫ್ಟ್ ಐಟಂ", chipSaree: "🥻 ಸೀರೆಗಳು", chipDress: "👗 ಡ್ರೆಸ್",
+        chipKids: "👶 ಮಕ್ಕಳ ಡ್ರೆಸ್", chipMobile: "📱 ಮೊಬೈಲ್",
         prodDetailTitle: "ಪ್ರಾಡಕ್ಟ್ ವಿವರಣೆ",
-        variantTitle: "Select Size",
-        qtyLabel: "ಸರಕು ಪ್ರಮಾಣ (Quantity):",
+        colorTitle: "ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:",
+        variantTitle: "ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ",
+        qtyLabel: "ಸರಕು ಪ್ರಮಾಣ:",
         deliveryBadge: "🚚 <b>1 ರಿಂದ 2 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಡೆಲಿವರಿ ನಿಮ್ಮ ಹತ್ತಿರ ತಲುಪುತ್ತದೆ! - ಉಚಿತ ಡೆಲಿವರಿ!</b>",
+        reviewsHeading: "⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು",
+        moreProducts: "🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು",
+        shareEarn: "📤 ಶೇರ್ & ಗಳಿಸಿ",
         addToCart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
-        buyNow: "ಖರೀದಿಸಿ (Buy Now)",
+        buyNow: "ಖರೀದಿಸಿ",
         checkoutHeader: "ಡೆಲಿವರಿ ವಿಳಾಸ ನಮೂದಿಸಿ",
         deliveryAddrTitle: "📍 ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸ:",
         paymentMethodTitle: "💳 ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ:",
-        codOptionText: "💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (Cash on Delivery)",
-        proceedPaymentBtn: "ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (Confirm Order)",
-        myOrdersHeader: "ನನ್ನ ಆರ್ಡರ್‌ಗಳು (My Orders)",
-        orderDetailsHeader: "ಆರ್ಡರ್ ವಿವರಗಳು & ಟ್ರ್ಯಾಕಿಂಗ್"
+        codOptionText: "💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ",
+        freeDelivery: "ಉಚಿತ ಡೆಲಿವರಿ",
+        proceedPaymentBtn: "ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ",
+        myOrdersHeader: "ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+        orderDetailsHeader: "ಆರ್ಡರ್ ವಿವರಗಳು & ಟ್ರ್ಯಾಕಿಂಗ್",
+        loginTitle: "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್",
+        loginSub: "ಎಲ್ಲಿಂದಲಾದರೂ ಸುಲಭವಾಗಿ ವಸ್ತುಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಿ",
+        lblLoginName: "ನಿಮ್ಮ ಹೆಸರು:",
+        lblLoginPhone: "ಮೊಬೈಲ್ ನಂಬರ್:",
+        btnLoginSubmit: "ಲಾಗಿನ್ ಮಾಡಿ",
+        btnLoginInstall: "📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+        nextLangLabel: "English"
       },
       en: {
-        appTitle: "Poonam Shopping App | Punam Shopping App | Shopping App",
+        appTitle: "Poonam Shopping App",
         brandTitle: "🛍️ Poonam Shopping App",
+        installBtn: "📲 Install",
         pocketMoney: "💰 Pocket",
         agentBtn: "🤝 Agent",
         searchPlaceholder: "Search product, category or shop...",
+        heroBanner: "🎉 Poonam Shopping App - Special Offers",
         allCategories: "All Categories",
         navHome: "Home", navCat: "Categories", navAcc: "Account", navOrders: "Orders",
+        chipAll: "🌟 All", chipClothes: "👔 Clothes", chipChappal: "🩴 Slippers", chipShoes: "👞 Shoes",
+        chipSandal: "👡 Sandals", chipShirt: "👕 Shirt Set", chipElec: "💻 Electronics",
+        chipGift: "🎁 Gift Items", chipSaree: "🥻 Sarees", chipDress: "👗 Dress",
+        chipKids: "👶 Kids Dress", chipMobile: "📱 Mobiles",
         prodDetailTitle: "Product Description",
+        colorTitle: "Select Color:",
         variantTitle: "Select Size",
         qtyLabel: "Quantity:",
-        deliveryBadge: "🚚 Delivery within 1-2 days! - Free Delivery!",
+        deliveryBadge: "🚚 <b>Delivery within 1-2 days! - Free Delivery!</b>",
+        reviewsHeading: "⭐ Customer Star Ratings & Quality Reviews",
+        moreProducts: "🔥 More Products",
+        shareEarn: "📤 Share & Earn",
         addToCart: "Add to Cart",
         buyNow: "Buy Now",
         checkoutHeader: "Enter Delivery Address",
         deliveryAddrTitle: "📍 Delivery Address:",
         paymentMethodTitle: "💳 Select Payment Method:",
-        codOptionText: "💵 Cash on Delivery (Free Delivery)",
+        codOptionText: "💵 Cash on Delivery",
+        freeDelivery: "Free Delivery",
         proceedPaymentBtn: "Confirm Order",
         myOrdersHeader: "My Orders",
-        orderDetailsHeader: "Order Details & Tracking"
+        orderDetailsHeader: "Order Details & Tracking",
+        loginTitle: "Poonam Shopping App",
+        loginSub: "Order items easily from anywhere",
+        lblLoginName: "Your Name:",
+        lblLoginPhone: "Mobile Number:",
+        btnLoginSubmit: "Login",
+        btnLoginInstall: "📲 Install App",
+        nextLangLabel: "हिन्दी"
+      },
+      hi: {
+        appTitle: "पूनम शॉपिंग ऐप",
+        brandTitle: "🛍️ पूनम शॉपिंग ऐप",
+        installBtn: "📲 इंस्टॉल",
+        pocketMoney: "💰 पॉकेट",
+        agentBtn: "🤝 एजेंट",
+        searchPlaceholder: "प्रोडक्ट, कैटेगरी या दुकान खोजें...",
+        heroBanner: "🎉 पूनम शॉपिंग ऐप - विशेष ऑफ़र",
+        allCategories: "सभी श्रेणियां",
+        navHome: "होम", navCat: "कैटेगरी", navAcc: "अकाउंट", navOrders: "ऑर्डर",
+        chipAll: "🌟 सभी", chipClothes: "👔 कपड़े", chipChappal: "🩴 चप्पल", chipShoes: "👞 जूते",
+        chipSandal: "👡 सैंडल", chipShirt: "👕 शर्ट सेट", chipElec: "💻 इलेक्ट्रॉनिक्स",
+        chipGift: "🎁 गिफ्ट आइटम", chipSaree: "🥻 साड़ी", chipDress: "👗 ड्रेस",
+        chipKids: "👶 बच्चों की ड्रेस", chipMobile: "📱 मोबाइल",
+        prodDetailTitle: "प्रोडक्ट विवरण",
+        colorTitle: "रंग चुनें:",
+        variantTitle: "साइज चुनें",
+        qtyLabel: "मात्रा:",
+        deliveryBadge: "🚚 <b>1 से 2 दिनों में डिलीवरी! - मुफ्त डिलीवरी!</b>",
+        reviewsHeading: "⭐ ग्राहक स्टार रेटिंग और क्वालिटी रिव्यू",
+        moreProducts: "🔥 अन्य प्रमुख उत्पाद",
+        shareEarn: "📤 शेयर और कमाएं",
+        addToCart: "कार्ट में जोड़ें",
+        buyNow: "अभी खरीदें",
+        checkoutHeader: "डिलीवरी पता दर्ज करें",
+        deliveryAddrTitle: "📍 आपका डिलीवरी पता:",
+        paymentMethodTitle: "💳 भुगतान का तरीका चुनें:",
+        codOptionText: "💵 कैश ऑन डिलीवरी",
+        freeDelivery: "मुफ्त डिलीवरी",
+        proceedPaymentBtn: "ऑर्डर कन्फर्म करें",
+        myOrdersHeader: "मेरे ऑर्डर",
+        orderDetailsHeader: "ऑर्डर विवरण और ट्रैकिंग",
+        loginTitle: "पूनम शॉपिंग ऐप",
+        loginSub: "कहीं से भी आसानी से सामान ऑर्डर करें",
+        lblLoginName: "आपका नाम:",
+        lblLoginPhone: "मोबाइल नंबर:",
+        btnLoginSubmit: "लॉगिन करें",
+        btnLoginInstall: "📲 ऐप इंस्टॉल करें",
+        nextLangLabel: "ಕನ್ನಡ"
       }
     };
 
@@ -1575,7 +1685,7 @@
     function filterByCategory(cat) {
       currentCategoryFilter = cat;
       document.querySelectorAll('.cat-chip').forEach(el => {
-        if (el.innerText.includes(cat) || (cat === '' && el.innerText.includes('ಎಲ್ಲಾ'))) el.classList.add('active');
+        if (el.innerText.includes(cat) || (cat === '' && (el.id === 'chipAll'))) el.classList.add('active');
         else el.classList.remove('active');
       });
       applyLocationFilter();
@@ -1595,8 +1705,9 @@
 
         let matchSearch = searchQ === "" || prodName.includes(searchQ) || shopName.includes(searchQ) || shopTaluk.includes(searchQ) || prodCat.includes(searchQ);
         let matchCat = currentCategoryFilter === "" || prodCat.includes(currentCategoryFilter.toLowerCase()) || prodName.includes(currentCategoryFilter.toLowerCase());
+        let matchShared = sharedProductIdsFilter.length === 0 || sharedProductIdsFilter.includes(p.id);
 
-        return matchSearch && matchCat;
+        return matchSearch && matchCat && matchShared;
       });
       renderProducts(filtered);
     }
@@ -1657,7 +1768,7 @@
       let qtyAvailable = selectedProduct.quantity || selectedProduct.stockLeft || selectedProduct.qtyLeft || selectedProduct.stock;
       if (qtyAvailable) {
         stockBox.style.display = 'block';
-        stockBox.innerText = `📦 ಒಟ್ಟು ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ: ${qtyAvailable} ಪೀಸ್ (Pieces Available)`;
+        stockBox.innerText = `📦 ಒಟ್ಟು ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ: ${qtyAvailable} ಪೀಸ್`;
       } else {
         stockBox.style.display = 'none';
       }
@@ -1666,11 +1777,11 @@
       let returnContainer = document.getElementById('detailReturnPolicyContainer');
       
       if (returnPolicyVal === 'NO') {
-        returnContainer.innerHTML = `<div style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">❌ ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ ಇಲ್ಲ (No Return)</div>`;
+        returnContainer.innerHTML = `<div style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">❌ ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ ಇಲ್ಲ</div>`;
       } else if (returnPolicyVal === 'EXCHANGE_ONLY') {
         returnContainer.innerHTML = `
           <div style="margin-top:4px;">
-            <span style="color:#ff9800; font-weight:bold; font-size:0.78rem;">🔄 ಈ ವಸ್ತುವಿಗೆ ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ ಇದೆ (Exchange Only)</span>
+            <span style="color:#ff9800; font-weight:bold; font-size:0.78rem;">🔄 ಈ ವಸ್ತುವಿಗೆ ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ ಇದೆ</span>
           </div>
         `;
       } else {
@@ -1869,10 +1980,9 @@
       } else {
         refBox.style.display = 'none';
       }
-      // Always start at Step 1 (Address Form Only)
       document.getElementById('checkoutStep1Address').style.display = 'block';
       document.getElementById('checkoutStep2Payment').style.display = 'none';
-      document.getElementById('lblCheckoutHeader').innerText = currentLang === 'kn' ? "ಡೆಲಿವರಿ ವಿಳಾಸ ನಮೂದಿಸಿ" : "Enter Delivery Address";
+      document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].checkoutHeader;
       updateCheckoutTotals();
       showScreen('checkoutScreen');
       history.pushState({ page: 'checkout' }, '', '');
@@ -1897,7 +2007,7 @@
 
       document.getElementById('checkoutStep1Address').style.display = 'none';
       document.getElementById('checkoutStep2Payment').style.display = 'block';
-      document.getElementById('lblCheckoutHeader').innerText = currentLang === 'kn' ? "ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ (UPI / COD)" : "Select Payment Method";
+      document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].paymentMethodTitle;
       updateCheckoutTotals();
       const checkoutEl = document.getElementById('checkoutScreen');
       if (checkoutEl) checkoutEl.scrollTop = 0;
@@ -1908,7 +2018,7 @@
       if (step2 && step2.style.display === 'block') {
         step2.style.display = 'none';
         document.getElementById('checkoutStep1Address').style.display = 'block';
-        document.getElementById('lblCheckoutHeader').innerText = currentLang === 'kn' ? "ಡೆಲಿವರಿ ವಿಳಾಸ ನಮೂದಿಸಿ" : "Enter Delivery Address";
+        document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].checkoutHeader;
       } else {
         showScreen('productDetailScreen');
       }
@@ -2066,7 +2176,7 @@
         pickupOtp: otp,
         agentId: refAgentCode || '',
         agentCommission: agentCommissionAmt,
-        agentStatus: refAgentCode ? 'PENDING' : 'NONE',
+        agentStatus: 'NONE', // ಡೆಲಿವರಿ ಆದ ನಂತರವೇ ಕಮಿಷನ್ ಸೆಟ್ ಆಗುತ್ತದೆ
         status: 'STEP_1',
         orderDate: orderDateStr,
         expectedDeliveryDate: deliveryDateStr,
@@ -2077,7 +2187,6 @@
 
       try {
         await window.setDoc(window.doc(window.db, "orders", orderId), orderData);
-        // ಒಂದು ಸಲದ ರೆಫರಲ್ ನಿಯಮ: ಆರ್ಡರ್ ಆದ ತಕ್ಷಣ active_ref_agent_code ಅನ್ನು ಕ್ಲಿಯರ್ ಮಾಡಿ
         if (refAgentCode) {
           localStorage.removeItem('active_ref_agent_code');
         }
@@ -2117,10 +2226,10 @@
           container.innerHTML = `<p style="text-align:center; color:#777;">ಯಾವುದೇ ಸಕ್ರಿಯ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>`;
         } else {
           container.innerHTML = validOrders.map(o => {
-            let payBadge = `(ಉಚಿತ ಡೆಲಿವರಿ)`;
-            let dateStr = o.orderDate ? `📅 ಆರ್ಡರ್ ದಿನಾಂಕ: ${o.orderDate}` : '';
-            let expDelivery = o.expectedDeliveryDate ? `<br>🚚 ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ ದಿನಾಂಕ: ${o.expectedDeliveryDate}` : '';
-            let statusText = o.isReturned ? `(↩ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಸಲ್ಲಿಕೆಯಾಗಿದೆ)` : (o.status === 'DELIVERED' || o.status === 'STEP_4' ? `(✔ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗಿದೆ)` : `(ಸ್ಥಿತಿ: ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ)`);
+            let payBadge = `(${translations[currentLang].freeDelivery})`;
+            let dateStr = o.orderDate ? `📅 ${o.orderDate}` : '';
+            let expDelivery = o.expectedDeliveryDate ? `<br>🚚 ${o.expectedDeliveryDate}` : '';
+            let statusText = o.isReturned ? `(↩ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್)` : (o.status === 'DELIVERED' || o.status === 'STEP_4' ? `(✔ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗಿದೆ)` : `(ಸ್ಥಿತಿ: ${o.status || 'ಆರ್ಡರ್ ಆಗಿದೆ'})`);
             return `
               <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;" onclick='openOrderDetails(${JSON.stringify(o)})'>
                 <div style="display:flex; gap:10px; align-items:center;">
@@ -2203,18 +2312,60 @@
     function openOrderDetails(o) {
       const content = document.getElementById('orderDetailsContent');
       let status = o.status || 'STEP_1';
-      
-      let s1 = 'completed', s2 = '', s3 = '', s4 = '';
-      if (status === 'CONFIRMED' || status === 'STEP_2') { s1 = 'completed'; s2 = 'completed'; }
-      if (status === 'PACKING' || status === 'STEP_3') { s1 = 'completed'; s2 = 'completed'; s3 = 'completed'; }
-      if (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED') { s1 = 'completed'; s2 = 'completed'; s3 = 'completed'; s4 = 'completed'; }
-
       let cust = o.customer || {};
-      let distanceText = `(ಉಚಿತ ಡೆಲಿವರಿ)`;
+      let custTaluk = cust.taluk || '';
+      let custDistrict = cust.district || '';
+      let locationLabel = [custTaluk, custDistrict].filter(Boolean).join(', ') || 'ನಿಮ್ಮ ಊರು';
       
+      let distanceText = `(${translations[currentLang].freeDelivery})`;
       let showCancelBtn = (status === 'STEP_1' || status === 'PENDING') && !o.isReturned;
       let isDelivered = (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED');
       let pickupOtpVal = o.returnOtp || o.pickupOtp || o.deliveryOtp || '6521';
+
+      // Amazon / Flipkart ತರಹ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್ (ಮೊದಲೇ ಫಿಕ್ಸ್ ಆಗಿರುವ ಹೆಸರುಗಳಿಲ್ಲ)
+      let liveSteps = [];
+      let routeProgress = 15;
+      let liveBannerMsg = "ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ — ಅಂಗಡಿ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.";
+
+      if (status === 'CONFIRMED' || status === 'STEP_2') {
+        routeProgress = 30;
+        liveBannerMsg = "✅ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ — ಅಂಗಡಿಯವರು ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿದ್ದಾರೆ.";
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${o.shopName || 'ಅಂಗಡಿ'}` });
+      } else if (status === 'PACKING' || status === 'STEP_3') {
+        routeProgress = 50;
+        liveBannerMsg = "📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಲು ಬರುತ್ತಿದ್ದಾರೆ.";
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'active', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${o.shopName || 'ಅಂಗಡಿ'}` });
+      } else if (status === 'PICKED_UP') {
+        routeProgress = 65;
+        liveBannerMsg = "🛵 ಪಿಕಪ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಅಂಗಡಿಯಿಂದ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ.";
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'active', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: 'ಡೆಲಿವರಿ ಬಾಯ್ ಹತ್ತಿರ ಇದೆ' });
+      } else if (status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY') {
+        routeProgress = 85;
+        liveBannerMsg = "🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ — ಆರ್ಡರ್ ನಿಮಗೆ ಇವತ್ತು ತಲುಪುತ್ತದೆ!";
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'active', title: 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ', sub: 'ಆರ್ಡರ್ ಇವತ್ತು ತಲುಪುತ್ತದೆ' });
+      } else if (status === 'HUB_TRANSIT' || status === 'DISPATCHED' || status === 'SHIPPED') {
+        routeProgress = 75;
+        liveBannerMsg = `🚛 ${locationLabel} ಗೆ ಕಳಿಸಲಾಗಿದೆ — ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ತಲುಪುತ್ತದೆ!`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'active', title: `${locationLabel} ಗೆ ಕಳಿಸಲಾಗಿದೆ`, sub: `ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ತಲುಪುತ್ತದೆ (${locationLabel})` });
+      } else if (isDelivered) {
+        routeProgress = 100;
+        liveBannerMsg = "🎉 ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ!";
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ', sub: o.orderDate || '' });
+      } else {
+        liveSteps.push({ cls: 'active', title: 'ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ', sub: 'ಅಂಗಡಿಯವರು ಕನ್ಫರ್ಮ್ ಮಾಡಿದ ತಕ್ಷಣ ಇಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ' });
+      }
 
       let ratingBoxHtml = '';
       if (isDelivered) {
@@ -2234,8 +2385,8 @@
               <div style="display:flex; gap:6px; margin-bottom:8px;">
                 ${[1,2,3,4,5].map(n => `<button type="button" id="starBtn_${n}" class="star-select-btn active" onclick="setCustomerStarSelection(${n})">★</button>`).join('')}
               </div>
-              <input type="text" id="ratingCommentInput" placeholder="ಕ್ವಾಲಿಟಿ ಹೇಗಿದೆ? ಸೈಜ್/ಬಟ್ಟೆ/ಕೆಲಸ ಹೇಗಿದೆ ಎಂದು ಬರೆಯಿರಿ..." style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.82rem; margin-bottom:8px;">
-              <button onclick='submitCustomerStarRating(${JSON.stringify(o)})' style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">⭐ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕಮೆಂಟ್ ಸಲ್ಲಿಸಿ</button>
+              <input type="text" id="ratingCommentInput" placeholder="ಕ್ವಾಲಿಟಿ ಹೇಗಿದೆ?..." style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.82rem; margin-bottom:8px;">
+              <button onclick='submitCustomerStarRating(${JSON.stringify(o)})' style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">⭐ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ಸಲ್ಲಿಸಿ</button>
             </div>
           `;
         }
@@ -2277,7 +2428,7 @@
           returnStatusHtml = `
             <div style="background:#fff3e0; border:2px solid #ffb74d; border-radius:8px; padding:12px; margin-bottom:12px; font-size:0.82rem; color:#d84315; line-height:1.5;">
               🔑 <b>ರಿಟರ್ನ್ / ಪಿಕಪ್ ಒಟಿಪಿ:</b> <span style="font-size:1.2rem; font-weight:bold; color:#d32f2f;">${pickupOtpVal}</span><br>
-              • ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ (OTP ಮ್ಯಾಚ್ ಆಗುತ್ತದೆ).
+              • ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ.
               ${exchPhotosHtml}
             </div>
           `;
@@ -2295,10 +2446,10 @@
       if (showReturnOrExchangeButtons) {
         let btns = [];
         if (orderReturnPolicy === 'EXCHANGE_ONLY') {
-          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್ (Exchange)</button>`);
+          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್</button>`);
         } else {
-          btns.push(`<button onclick='openReturnModal(${JSON.stringify(o)})' style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">↩️ ರಿಟರ್ನ್ (Return)</button>`);
-          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್ (Exchange)</button>`);
+          btns.push(`<button onclick='openReturnModal(${JSON.stringify(o)})' style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">↩️ ರಿಟರ್ನ್</button>`);
+          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್</button>`);
         }
         actionButtonsHtml = btns.join('');
       } else if (isDelivered && orderReturnPolicy === 'NO') {
@@ -2309,10 +2460,10 @@
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#444;">
           📅 <b>ಆರ್ಡರ್ ಮಾಡಿದ ದಿನಾಂಕ:</b> ${o.orderDate || 'N/A'}<br>
           🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ:</b> ${o.expectedDeliveryDate || 'N/A'}<br>
-          💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ (ಉಚಿತ ಡೆಲಿವರಿ)' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್ (Exchange Only)' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (ಉಚಿತ ಡೆಲಿವರಿ)')}<br>
+          💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ')}<br>
           ${o.upiTransactionId ? `🆔 <b>UPI UTR/Txn ID:</b> ${o.upiTransactionId}<br>` : ''}
           ${o.agentId ? `🤝 <b>ಏಜೆಂಟ್ ರೆಫರಲ್:</b> ${o.agentId}<br>` : ''}
-          📋 <b>ರಿಟರ್ನ್ ಪಾಲಿಸಿ:</b> <span style="font-weight:bold; color:${orderReturnPolicy === 'NO' ? 'red' : 'green'};">${orderReturnPolicy === 'NO' ? 'ರಿಟರ್ನ್ ಇಲ್ಲ (No Return)' : (orderReturnPolicy === 'EXCHANGE_ONLY' ? 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ (Exchange Only)' : 'ರಿಟರ್ನ್ ಲಭ್ಯವಿದೆ')}</span>
+          📋 <b>ರಿಟರ್ನ್ ಪಾಲಿಸಿ:</b> <span style="font-weight:bold; color:${orderReturnPolicy === 'NO' ? 'red' : 'green'};">${orderReturnPolicy === 'NO' ? 'ರಿಟರ್ನ್ ಇಲ್ಲ' : (orderReturnPolicy === 'EXCHANGE_ONLY' ? 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ' : 'ರಿಟರ್ನ್ ಲಭ್ಯವಿದೆ')}</span>
         </div>
       `;
 
@@ -2320,12 +2471,26 @@
       if (!o.isReturned) {
         roadmapHtml = `
           <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:15px; margin-bottom:15px;">
-            <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:12px;">📦 ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
+            <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">📦 ಲೈವ್ ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
+            <div class="live-route-box">
+              <div style="font-size:0.8rem; font-weight:bold; color:#0d47a1;">${liveBannerMsg}</div>
+              <div class="live-route-bar">
+                <div class="live-route-fill" style="width:${routeProgress}%;"></div>
+                <div class="live-truck-icon" style="left:${routeProgress}%;">🚚</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#1565c0; font-weight:bold;">
+                <span>🏪 ${o.shopName || 'ಅಂಗಡಿ'}</span>
+                <span>📍 ${locationLabel}</span>
+              </div>
+            </div>
             <div class="timeline">
-              <div class="t-item ${s1}"><div class="t-dot"></div><div class="t-title">1. ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ</div></div>
-              <div class="t-item ${s2}"><div class="t-dot"></div><div class="t-title">2. ಅಂಗಡಿಯಿಂದ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ</div></div>
-              <div class="t-item ${s3}"><div class="t-dot"></div><div class="t-title">3. ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕ್ ಮಾಡಿದ್ದಾರೆ</div></div>
-              <div class="t-item ${s4}"><div class="t-dot"></div><div class="t-title">4. ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ (Delivered)</div></div>
+              ${liveSteps.map(st => `
+                <div class="t-item ${st.cls}">
+                  <div class="t-dot"></div>
+                  <div class="t-title">${st.title}</div>
+                  ${st.sub ? `<div class="t-sub">${st.sub}</div>` : ''}
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
@@ -2501,7 +2666,7 @@
     function openPocketMoneyScreen() {
       document.getElementById('pocketMoneyContent').innerHTML = `
         <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:15px; text-align:center;">
-          <h3 style="font-size:1.1rem; color:var(--primary); margin-bottom:6px;">🎁 ಪಾಕೆಟ್ ಮನಿ ಬ್ಯಾಲೆನ್ಸ್</h3>
+          <h3 style="font-size:1.1rem; color:var(--primary); margin-bottom:6px;">${translations[currentLang].pocketMoney}</h3>
           <div style="font-size:2rem; font-weight:bold; color:var(--success); margin:10px 0;">₹0</div>
         </div>
       `;
@@ -2549,27 +2714,58 @@
     }
 
     function toggleLanguage() {
-      currentLang = currentLang === 'kn' ? 'en' : 'kn';
+      if (currentLang === 'kn') currentLang = 'en';
+      else if (currentLang === 'en') currentLang = 'hi';
+      else currentLang = 'kn';
       localStorage.setItem('app_lang', currentLang);
       applyLanguage();
     }
 
     function applyLanguage() {
-      const t = translations[currentLang];
+      const t = translations[currentLang] || translations.kn;
+      document.documentElement.lang = currentLang;
       document.getElementById('appTitle').innerText = t.appTitle;
       document.getElementById('lblBrand').innerText = t.brandTitle;
+      document.getElementById('topInstallBtn').innerText = t.installBtn;
       document.getElementById('lblPocketMoney').innerText = t.pocketMoney;
       document.getElementById('lblAgentBtn').innerText = t.agentBtn;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      const defaultSlide = document.getElementById('defaultHeroSlide');
+      if (defaultSlide) defaultSlide.innerText = t.heroBanner;
+
+      document.getElementById('chipAll').innerText = t.chipAll;
+      document.getElementById('chipClothes').innerText = t.chipClothes;
+      document.getElementById('chipChappal').innerText = t.chipChappal;
+      document.getElementById('chipShoes').innerText = t.chipShoes;
+      document.getElementById('chipSandal').innerText = t.chipSandal;
+      document.getElementById('chipShirt').innerText = t.chipShirt;
+      document.getElementById('chipElec').innerText = t.chipElec;
+      document.getElementById('chipGift').innerText = t.chipGift;
+      document.getElementById('chipSaree').innerText = t.chipSaree;
+      document.getElementById('chipDress').innerText = t.chipDress;
+      document.getElementById('chipKids').innerText = t.chipKids;
+      document.getElementById('chipMobile').innerText = t.chipMobile;
+
+      document.getElementById('catCardClothes').innerText = t.chipClothes.replace(/^[^\s]+\s/, '');
+      document.getElementById('catCardMobile').innerText = t.chipMobile.replace(/^[^\s]+\s/, '');
+      document.getElementById('catCardChappal').innerText = t.chipChappal.replace(/^[^\s]+\s/, '');
+      document.getElementById('catCardShoes').innerText = t.chipShoes.replace(/^[^\s]+\s/, '');
+      document.getElementById('catCardSaree').innerText = t.chipSaree.replace(/^[^\s]+\s/, '');
+      document.getElementById('catCardKids').innerText = t.chipKids.replace(/^[^\s]+\s/, '');
+
       document.getElementById('lblAllCategories').innerText = t.allCategories;
       document.getElementById('navHomeText').innerText = t.navHome;
       document.getElementById('navCatText').innerText = t.navCat;
       document.getElementById('navAccText').innerText = t.navAcc;
       document.getElementById('navOrdersText').innerText = t.navOrders;
       document.getElementById('lblProdDetailTitle').innerText = t.prodDetailTitle;
+      document.getElementById('lblColorTitle').innerText = t.colorTitle;
       document.getElementById('lblVariantTitle').innerText = t.variantTitle;
-      document.getElementById('lblQtyLabel').childNodes[0].nodeValue = t.qtyLabel;
+      document.getElementById('lblQtyLabel').childNodes[0].nodeValue = t.qtyLabel + ' ';
       document.getElementById('lblDeliveryBadge').innerHTML = t.deliveryBadge;
+      document.getElementById('lblReviewsHeading').innerText = t.reviewsHeading;
+      document.getElementById('lblMoreProducts').innerText = t.moreProducts;
+      document.getElementById('btnShareEarn').innerText = t.shareEarn;
       if (!isExchangeActionMode) {
         document.getElementById('lblAddToCartBtn').innerText = t.addToCart;
         document.getElementById('lblBuyNowBtn').innerText = t.buyNow;
@@ -2582,7 +2778,13 @@
       document.getElementById('lblMyOrdersHeader').innerText = t.myOrdersHeader;
       document.getElementById('lblOrderDetailsHeader').innerText = t.orderDetailsHeader;
       document.getElementById('lblPocketMoneyHeader').innerText = t.pocketMoney;
-      document.getElementById('langToggleBtn').innerText = currentLang === 'kn' ? 'English' : 'ಕನ್ನಡ';
+      document.getElementById('loginTitleTxt').innerText = t.loginTitle;
+      document.getElementById('loginSubTxt').innerText = t.loginSub;
+      document.getElementById('lblLoginName').innerText = t.lblLoginName;
+      document.getElementById('lblLoginPhone').innerText = t.lblLoginPhone;
+      document.getElementById('btnLoginSubmit').innerText = t.btnLoginSubmit;
+      document.getElementById('loginInstallAppBtn').innerText = t.btnLoginInstall;
+      document.getElementById('langToggleBtn').innerText = t.nextLangLabel;
     }
   </script>
 </body>

@@ -80,15 +80,16 @@
     }
 
     header { background-color: var(--primary); color: white; padding: 8px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 4px; }
     
-    .brand-logo-area { display: flex; align-items: center; gap: 6px; }
-    .app-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; }
-    .brand-title { font-size: 0.9rem; font-weight: bold; font-style: italic; }
+    .brand-logo-area { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .app-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; flex-shrink: 0; }
+    .brand-title { font-size: 0.9rem; font-weight: bold; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     
-    .header-btns { display: flex; gap: 4px; align-items: center; }
+    .header-btns { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
     .btn-lang { background: #fff; color: var(--primary); border: none; padding: 4px 6px; border-radius: 4px; font-weight: bold; font-size: 0.65rem; cursor: pointer; }
     .btn-pocket { background: #ff9f00; color: #fff; border: none; padding: 4px 6px; border-radius: 4px; font-weight: bold; font-size: 0.65rem; cursor: pointer; display: flex; align-items: center; gap: 2px; }
+    .btn-agent { background: #ff5722; color: #fff; border: none; padding: 4px 6px; border-radius: 4px; font-weight: bold; font-size: 0.65rem; cursor: pointer; display: flex; align-items: center; gap: 2px; }
     
     .install-btn { background: #2e7d32; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.68rem; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; animation: pulseInstall 1.5s infinite; }
     @keyframes pulseInstall {
@@ -240,6 +241,13 @@
     .custom-modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 15px; }
     .custom-modal-content { background: #fff; border-radius: 12px; max-width: 420px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
 
+    /* Agent Portal Tabs */
+    .ag-tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0; }
+    .ag-tab-btn { padding: 7px 4px; border: 1px solid #cfd8dc; background: #f4f6f8; border-radius: 6px; font-size: 0.72rem; font-weight: bold; cursor: pointer; color: #37474f; }
+    .ag-tab-btn.active { background: #ff5722; color: #fff; border-color: #ff5722; }
+    .ag-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
+    .ag-stat-box { padding: 8px 4px; border-radius: 8px; border: 1px solid #e0e0e0; background: #fafafa; }
+
     #customerLoginOverlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: linear-gradient(135deg, #2874f0, #1649a0);
@@ -305,6 +313,7 @@
       </div>
       <div class="header-btns">
         <button id="topInstallBtn" class="install-btn" onclick="installAppPrompt()">📲 ಇನ್‌ಸ್ಟಾಲ್</button>
+        <button class="btn-agent" onclick="openAgentPortal()" id="lblAgentBtn">🤝 ಏಜೆಂಟ್</button>
         <button class="btn-pocket" onclick="openPocketMoneyScreen()" id="lblPocketMoney">💰 ಪಾಕೆಟ್</button>
         <button class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()">English</button>
       </div>
@@ -380,9 +389,12 @@
       <div class="thumbnail-bar" id="thumbnailBar"></div>
 
       <h3 id="detailTitle" style="font-size: 1rem; margin-top: 8px;"></h3>
-      <div style="display:flex; align-items:center; margin-top:4px;">
-        <span id="detailRatingBadge" class="rating-pill">0.0 ★</span>
-        <span id="detailRatingCountText" class="rating-count-text">| 0 ರೇಟಿಂಗ್‌ಗಳು</span>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center;">
+          <span id="detailRatingBadge" class="rating-pill">0.0 ★</span>
+          <span id="detailRatingCountText" class="rating-count-text">| 0 ರೇಟಿಂಗ್‌ಗಳು</span>
+        </div>
+        <button onclick="shareCurrentProductAsAgent()" style="background:#25d366; color:#fff; border:none; padding:5px 10px; border-radius:999px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📤 ಶೇರ್ & ಗಳಿಸಿ</button>
       </div>
 
       <p id="detailShopName" style="color: #666; font-size: 0.75rem; margin-top: 4px;"></p>
@@ -481,13 +493,18 @@
           <input type="text" id="custVillage" placeholder="ಊರು / ಗ್ರಾಮ" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         </div>
 
-        <select id="custLandmarkOption" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem; margin-bottom:14px;">
+        <select id="custLandmarkOption" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem; margin-bottom:10px;">
           <option value="">-- ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ --</option>
           <option value="ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ">🏫 ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ</option>
           <option value="ಟೆಂಪಲ್ ಹತ್ತಿರ">🛕 ಟೆಂಪಲ್ ಹತ್ತಿರ</option>
           <option value="ಕಾಲೇಜ್ ಹತ್ತಿರ">🏛️ ಕಾಲೇಜ್ ಹತ್ತಿರ</option>
           <option value="ಇತರ ಪ್ರಮುಖ ಸ್ಥಳ">📍 ಇತರ ಪ್ರಮುಖ ಸ್ಥಳ</option>
         </select>
+
+        <!-- Auto-filled Agent Referral Field -->
+        <div id="checkoutRefBox" style="display:none; background:#fff3e0; border:1px dashed #ff9800; border-radius:6px; padding:8px; margin-bottom:12px; font-size:0.78rem; color:#e65100;">
+          🤝 ಏಜೆಂಟ್ ರೆಫರಲ್ ಕೋಡ್: <b id="checkoutRefCodeText">-</b>
+        </div>
 
         <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ (Continue)</button>
       </div>
@@ -590,6 +607,75 @@
     <div style="padding: 15px; max-width: 500px; margin: 0 auto;" id="pocketMoneyContent"></div>
   </div>
 
+  <!-- AGENT PARTNER PORTAL MODAL -->
+  <div id="agentPortalModal" class="custom-modal">
+    <div class="custom-modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="color:#ff5722; font-size:1rem;">🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</h3>
+        <button onclick="closeAgentPortal()" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer; color:#555;">✕</button>
+      </div>
+
+      <div id="agentActiveIdBar" style="background:#fff3e0; border:1px solid #ffcc80; border-radius:6px; padding:6px 8px; font-size:0.78rem; color:#e65100; margin-bottom:8px; display:none;">
+        ನಿಮ್ಮ Agent ID: <b id="agDisplayCode">-</b> | ಸ್ಥಿತಿ: <b id="agDisplayStatus">Active</b>
+      </div>
+
+      <div class="ag-tab-bar">
+        <button class="ag-tab-btn active" id="agTabBtn_login" onclick="switchAgentTab('login')">ಲಾಗಿನ್</button>
+        <button class="ag-tab-btn" id="agTabBtn_share" onclick="switchAgentTab('share')">ಶೇರ್</button>
+        <button class="ag-tab-btn" id="agTabBtn_wallet" onclick="switchAgentTab('wallet')">ಕಮಿಷನ್</button>
+        <button class="ag-tab-btn" id="agTabBtn_orders" onclick="switchAgentTab('orders')">ಆರ್ಡರ್ಸ್</button>
+      </div>
+
+      <!-- Tab 1: Login / Register -->
+      <div id="agSec_login">
+        <p style="font-size:0.75rem; color:#555; margin-bottom:8px;">ಗ್ರಾಹಕರನ್ನು ಕರೆತಂದು ಪ್ರತಿ ಡೆಲಿವರಿ ಆದ ಆರ್ಡರ್‌ಗೆ <b>8% ಕಮಿಷನ್</b> ಗಳಿಸಿ.</p>
+        <input type="text" id="agNameInput" placeholder="ಏಜೆಂಟ್ ಹೆಸರು (Name)" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <input type="tel" id="agPhoneInput" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <input type="text" id="agTalukInput" placeholder="ತಾಲೂಕು / ಊರು" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <input type="text" id="agUpiInput" placeholder="UPI ID (ಕಮಿಷನ್ ಪಡೆಯಲು)" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <button onclick="saveAgentProfile()" style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ / ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</button>
+      </div>
+
+      <!-- Tab 2: Share & Earn -->
+      <div id="agSec_share" style="display:none;">
+        <p style="font-size:0.78rem; color:#333; margin-bottom:6px;">ಈ ಲಿಂಕ್ ಅನ್ನು WhatsApp ಗ್ರೂಪ್ / ಸ್ನೇಹಿತರಿಗೆ ಶೇರ್ ಮಾಡಿ. ಯಾರಾದರೂ ಆರ್ಡರ್ ಮಾಡಿದರೆ ಕಮಿಷನ್ ನಿಮಗೆ ಜಮಾ ಆಗುತ್ತದೆ:</p>
+        <div id="agRefLinkText" style="background:#f4f6f8; border:1px solid #ddd; border-radius:6px; padding:8px; font-size:0.75rem; word-break:break-all; margin-bottom:8px;">ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.</div>
+        <div style="display:flex; gap:6px;">
+          <button onclick="copyAgentRefLink()" style="flex:1; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">📋 ಲಿಂಕ್ ಕಾಪಿ</button>
+          <button onclick="shareAgentLinkOnWhatsApp()" style="flex:1; padding:9px; background:#25d366; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">💬 WhatsApp ಶೇರ್</button>
+        </div>
+        <p style="font-size:0.72rem; color:#666; margin-top:8px;">• ಪ್ಯಾಕಿಂಗ್, ಹಬ್ ಮತ್ತು ಡೆಲಿವರಿ ಎಲ್ಲವೂ ಅಂಗಡಿ & ನಮ್ಮ ತಂಡ ನೋಡಿಕೊಳ್ಳುತ್ತದೆ.</p>
+      </div>
+
+      <!-- Tab 3: Commission Wallet -->
+      <div id="agSec_wallet" style="display:none;">
+        <div class="ag-stat-grid">
+          <div class="ag-stat-box">
+            <small style="font-size:0.68rem; color:#e65100;">Pending</small>
+            <div id="agPendingAmt" style="font-size:1rem; font-weight:bold; color:#e65100;">₹0</div>
+          </div>
+          <div class="ag-stat-box">
+            <small style="font-size:0.68rem; color:#2e7d32;">Unlocked</small>
+            <div id="agUnlockedAmt" style="font-size:1rem; font-weight:bold; color:#2e7d32;">₹0</div>
+          </div>
+          <div class="ag-stat-box">
+            <small style="font-size:0.68rem; color:#d32f2f;">Cut/Return</small>
+            <div id="agReversedAmt" style="font-size:1rem; font-weight:bold; color:#d32f2f;">₹0</div>
+          </div>
+        </div>
+        <p style="font-size:0.72rem; color:#555; margin-bottom:8px;">ℹ️ ಆರ್ಡರ್ ಡೆಲಿವರಿ ಆದ ನಂತರವೇ ಕಮಿಷನ್ <b>Unlocked</b> ಆಗುತ್ತದೆ. ರಿಟರ್ನ್/ಕ್ಯಾನ್ಸಲ್ ಆದರೆ <b>Cut</b> ಆಗುತ್ತದೆ.</p>
+        <button onclick="requestAgentWithdraw()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">💸 UPI ಗೆ ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ</button>
+      </div>
+
+      <!-- Tab 4: My Referral Orders -->
+      <div id="agSec_orders" style="display:none;">
+        <div id="agOrdersList" style="max-height:260px; overflow-y:auto; font-size:0.78rem; color:#444;">
+          ತಂದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- RETURN / EXCHANGE MODAL -->
   <div id="returnModal" class="custom-modal">
     <div class="custom-modal-content">
@@ -679,14 +765,17 @@
     const STORE_UPI_ID = "8105010768anil@slc";
     const STORE_MERCHANT_NAME = "Poonam Shopping App";
     const ADMIN_WHATSAPP_NUMBER = "918105010768";
+    const AGENT_COMMISSION_PERCENT = 8;
 
     window.addEventListener('DOMContentLoaded', () => {
+      captureReferralCodeFromUrl();
       checkCustomerLoginStatus();
       applyLanguage();
       checkAppLiveStatus();
       verifyCustomerExistsInFirebase();
       window.initFirebaseAppData();
       checkInstallStatusAndButton();
+      loadAgentProfileToUI();
 
       window.addEventListener('popstate', (event) => {
         event.preventDefault();
@@ -709,6 +798,213 @@
       });
       history.pushState({ page: 'main' }, '', window.location.href);
     });
+
+    function captureReferralCodeFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = (params.get('ref') || '').trim().toUpperCase();
+        if (ref) {
+          localStorage.setItem('active_ref_agent_code', ref);
+        }
+        const pid = (params.get('pid') || '').trim();
+        if (pid) {
+          window._pendingOpenProductId = pid;
+        }
+      } catch(e) {}
+    }
+
+    function getActiveRefCode() {
+      return (localStorage.getItem('active_ref_agent_code') || localStorage.getItem('my_agent_code') || '').trim().toUpperCase();
+    }
+
+    function openAgentPortal() {
+      loadAgentProfileToUI();
+      refreshAgentDashboardData();
+      document.getElementById('agentPortalModal').style.display = 'flex';
+    }
+
+    function closeAgentPortal() {
+      document.getElementById('agentPortalModal').style.display = 'none';
+    }
+
+    function switchAgentTab(tabName) {
+      ['login', 'share', 'wallet', 'orders'].forEach(t => {
+        const sec = document.getElementById('agSec_' + t);
+        const btn = document.getElementById('agTabBtn_' + t);
+        if (sec) sec.style.display = (t === tabName) ? 'block' : 'none';
+        if (btn) {
+          if (t === tabName) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      });
+      if (tabName === 'wallet' || tabName === 'orders' || tabName === 'share') {
+        refreshAgentDashboardData();
+      }
+    }
+
+    function loadAgentProfileToUI() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('my_agent_profile') || '{}');
+        document.getElementById('agNameInput').value = saved.name || localStorage.getItem('customer_name_key') || '';
+        document.getElementById('agPhoneInput').value = saved.phone || localStorage.getItem('customer_phone_key') || '';
+        document.getElementById('agTalukInput').value = saved.taluk || '';
+        document.getElementById('agUpiInput').value = saved.upiId || '';
+
+        const idBar = document.getElementById('agentActiveIdBar');
+        if (saved.code) {
+          idBar.style.display = 'block';
+          document.getElementById('agDisplayCode').innerText = saved.code;
+          document.getElementById('agDisplayStatus').innerText = saved.status || 'Active';
+          const baseUrl = window.location.origin + window.location.pathname;
+          document.getElementById('agRefLinkText').innerText = `${baseUrl}?ref=${saved.code}`;
+        } else {
+          idBar.style.display = 'none';
+          document.getElementById('agRefLinkText').innerText = 'ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.';
+        }
+      } catch(e) {}
+    }
+
+    async function saveAgentProfile() {
+      const name = document.getElementById('agNameInput').value.trim();
+      const phone = document.getElementById('agPhoneInput').value.trim();
+      const taluk = document.getElementById('agTalukInput').value.trim();
+      const upiId = document.getElementById('agUpiInput').value.trim();
+
+      if (!name || phone.length < 10 || !upiId) {
+        alert("ದಯವಿಟ್ಟು ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು UPI ID ನಮೂದಿಸಿ.");
+        return;
+      }
+
+      const existingCode = localStorage.getItem('my_agent_code');
+      const agentCode = existingCode || ('AG' + phone.slice(-4) + Math.floor(10 + Math.random() * 89));
+
+      const profileData = {
+        name, phone, taluk, upiId,
+        code: agentCode,
+        commissionPercent: AGENT_COMMISSION_PERCENT,
+        status: 'Active',
+        updatedAt: Date.now()
+      };
+
+      localStorage.setItem('my_agent_profile', JSON.stringify(profileData));
+      localStorage.setItem('my_agent_code', agentCode);
+      localStorage.setItem('active_ref_agent_code', agentCode);
+
+      try {
+        await window.setDoc(window.doc(window.db, "agents", phone), profileData, { merge: true });
+      } catch(e) { console.log(e); }
+
+      loadAgentProfileToUI();
+      alert(`✅ ಏಜೆಂಟ್ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ Agent ID: ${agentCode}`);
+      switchAgentTab('share');
+    }
+
+    function copyAgentRefLink() {
+      const code = localStorage.getItem('my_agent_code');
+      if (!code) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      const url = `${window.location.origin}${window.location.pathname}?ref=${code}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => alert("✅ ರೆಫರಲ್ ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:", url));
+      } else {
+        prompt("ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:", url);
+      }
+    }
+
+    function shareAgentLinkOnWhatsApp() {
+      const code = localStorage.getItem('my_agent_code');
+      if (!code) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      const url = `${window.location.origin}${window.location.pathname}?ref=${code}`;
+      const txt = `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್‌ನಲ್ಲಿ ಹೊಸ ಆಫರ್‌ಗಳು ಲಭ್ಯವಿವೆ! ಈ ಲಿಂಕ್‌ನಿಂದ ಆರ್ಡರ್ ಮಾಡಿ:\n${url}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function shareCurrentProductAsAgent() {
+      if (!selectedProduct) return;
+      const code = getActiveRefCode();
+      const baseUrl = window.location.origin + window.location.pathname;
+      const refPart = code ? `?ref=${code}&pid=${selectedProduct.id}` : `?pid=${selectedProduct.id}`;
+      const price = getAdjustedPrice(selectedProduct.price);
+      const txt = `🔥 *${selectedProduct.name}*\n💰 ಬೆಲೆ: ₹${price} (ಉಚಿತ ಡೆಲಿವರಿ)\n\nಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ:\n${baseUrl}${refPart}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function refreshAgentDashboardData() {
+      const myCode = (localStorage.getItem('my_agent_code') || '').trim().toUpperCase();
+      if (!myCode) {
+        document.getElementById('agPendingAmt').innerText = '₹0';
+        document.getElementById('agUnlockedAmt').innerText = '₹0';
+        document.getElementById('agReversedAmt').innerText = '₹0';
+        document.getElementById('agOrdersList').innerHTML = '<p style="text-align:center;color:#777;">ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.</p>';
+        return;
+      }
+
+      const myOrders = allOrdersList.filter(o => (o.agentId || '').toUpperCase() === myCode);
+      let pending = 0, unlocked = 0, reversed = 0;
+
+      myOrders.forEach(o => {
+        const comm = Number(o.agentCommission || 0);
+        const isDelivered = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
+        if (o.isReturned || o.isCancelled) {
+          reversed += comm;
+        } else if (isDelivered) {
+          unlocked += comm;
+        } else {
+          pending += comm;
+        }
+      });
+
+      document.getElementById('agPendingAmt').innerText = `₹${pending}`;
+      document.getElementById('agUnlockedAmt').innerText = `₹${unlocked}`;
+      document.getElementById('agReversedAmt').innerText = `₹${reversed}`;
+
+      const listEl = document.getElementById('agOrdersList');
+      if (myOrders.length === 0) {
+        listEl.innerHTML = '<p style="text-align:center;color:#777;padding:12px;">ಇನ್ನೂ ನಿಮ್ಮ ಲಿಂಕ್‌ನಿಂದ ಯಾವುದೇ ಆರ್ಡರ್ ಬಂದಿಲ್ಲ.</p>';
+      } else {
+        myOrders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        listEl.innerHTML = myOrders.map(o => {
+          const isDel = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
+          const stLabel = (o.isReturned || o.isCancelled) ? 'Cut (Return/Cancel)' : (isDel ? 'Unlocked ✔' : 'Pending');
+          const stColor = (o.isReturned || o.isCancelled) ? '#d32f2f' : (isDel ? '#2e7d32' : '#e65100');
+          return `
+            <div style="border:1px solid #e0e0e0; border-radius:6px; padding:8px; margin-bottom:6px; background:#fff;">
+              <div style="font-weight:bold; color:#212121;">${o.productName || 'Order'}</div>
+              <div style="font-size:0.72rem; color:#555;">ಗ್ರಾಹಕರು: ${o.customer?.name || '-'} | ಮೊತ್ತ: ₹${o.totalPrice || 0}</div>
+              <div style="font-size:0.75rem; margin-top:2px;">ಕಮಿಷನ್: <b>₹${o.agentCommission || 0}</b> — <span style="color:${stColor}; font-weight:bold;">${stLabel}</span></div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    async function requestAgentWithdraw() {
+      const saved = JSON.parse(localStorage.getItem('my_agent_profile') || '{}');
+      if (!saved.code || !saved.upiId) {
+        alert("ಮೊದಲು ಲಾಗಿನ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ UPI ID ಉಳಿಸಿ.");
+        switchAgentTab('login');
+        return;
+      }
+      const unlockedText = document.getElementById('agUnlockedAmt').innerText.replace('₹', '');
+      const amount = Number(unlockedText || 0);
+      if (amount <= 0) {
+        alert("ವಿತ್‌ಡ್ರಾ ಮಾಡಲು Unlocked ಕಮಿಷನ್ ₹0 ಇದೆ.");
+        return;
+      }
+      try {
+        await window.addDoc(window.collection(window.db, "agent_withdrawals"), {
+          agentCode: saved.code,
+          agentName: saved.name,
+          agentPhone: saved.phone,
+          upiId: saved.upiId,
+          amount: amount,
+          status: 'PENDING',
+          timestamp: Date.now()
+        });
+        alert(`✅ ₹${amount} ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ!`);
+      } catch(e) {
+        alert("Error: " + e.message);
+      }
+    }
 
     function checkInstallStatusAndButton() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -866,7 +1162,9 @@
     }
 
     function shareAppOnWhatsApp() {
-      const appUrl = window.location.href;
+      const code = getActiveRefCode();
+      const baseUrl = window.location.origin + window.location.pathname;
+      const appUrl = code ? `${baseUrl}?ref=${code}` : window.location.href;
       let shareText = `🛍️ ಬನ್ನಿ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್‌ ಮೂಲಕ ಯಾವುದೇ ಊರು/ತಾಲೂಕಿನಿಂದ ಸುಲಭವಾಗಿ ವಸ್ತುಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಿ! 1-2 ದಿನಗಳಲ್ಲಿ ಮನೆಗೆ ಉಚಿತ ಡೆಲಿವರಿ ಪಡೆಯಿರಿ.\n\nಲಿಂಕ್ ಇಲ್ಲಿದೆ ನೋಡಿ:\n${appUrl}`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
     }
@@ -876,6 +1174,7 @@
         appTitle: "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | ಶಾಪಿಂಗ್ ಆಪ್ | Poonam Shopping App | Shopping App",
         brandTitle: "🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್",
         pocketMoney: "💰 ಪಾಕೆಟ್",
+        agentBtn: "🤝 ಏಜೆಂಟ್",
         searchPlaceholder: "ಪ್ರಾಡಕ್ಟ್, ಕ್ಯಾಟಗರಿ ಅಥವಾ ಅಂಗಡಿ ಹುಡುಕಿ...",
         allCategories: "ಎಲ್ಲಾ ವರ್ಗಗಳು (All Categories)",
         navHome: "ಹೋಮ್", navCat: "ಕ್ಯಾಟಗರಿಗಳು", navAcc: "ಅಕೌಂಟ್", navOrders: "ಆರ್ಡರ್ಸ್",
@@ -897,6 +1196,7 @@
         appTitle: "Poonam Shopping App | Punam Shopping App | Shopping App",
         brandTitle: "🛍️ Poonam Shopping App",
         pocketMoney: "💰 Pocket",
+        agentBtn: "🤝 Agent",
         searchPlaceholder: "Search product, category or shop...",
         allCategories: "All Categories",
         navHome: "Home", navCat: "Categories", navAcc: "Account", navOrders: "Orders",
@@ -955,6 +1255,9 @@
           allOrdersList = [];
           snap.forEach(d => allOrdersList.push({ id: d.id, ...d.data() }));
           if (selectedProduct) refreshProductRatingAndStats(selectedProduct);
+          if (document.getElementById('agentPortalModal').style.display === 'flex') {
+            refreshAgentDashboardData();
+          }
         });
       } catch(e) {}
 
@@ -1124,6 +1427,11 @@
             if (validShopIds.size === 0 || validShopIds.has(p.shopId)) allProducts.push(p);
           });
           applyLocationFilter();
+          if (window._pendingOpenProductId) {
+            const targetId = window._pendingOpenProductId;
+            window._pendingOpenProductId = null;
+            openProductDetail(targetId);
+          }
         });
       } catch (e) {}
     }
@@ -1417,6 +1725,14 @@
           return;
         }
       }
+      const refCode = getActiveRefCode();
+      const refBox = document.getElementById('checkoutRefBox');
+      if (refCode) {
+        refBox.style.display = 'block';
+        document.getElementById('checkoutRefCodeText').innerText = refCode;
+      } else {
+        refBox.style.display = 'none';
+      }
       // Always start at Step 1 (Address Form Only)
       document.getElementById('checkoutStep1Address').style.display = 'block';
       document.getElementById('checkoutStep2Payment').style.display = 'none';
@@ -1586,6 +1902,11 @@
         productTitleStr = `${selectedProduct.name} [Color: ${selectedColorName}, Size: ${selectedSize}, Qty: ${productQty}]`;
       }
 
+      const refAgentCode = getActiveRefCode();
+      const agentCommissionAmt = (refAgentCode && !isExchangeActionMode)
+        ? Math.round((Number(grandTotalVal || 0) * AGENT_COMMISSION_PERCENT) / 100)
+        : 0;
+
       const orderData = {
         orderId: orderId,
         productId: selectedProduct.id,
@@ -1607,6 +1928,9 @@
         deliveryOtp: otp,
         returnOtp: otp,
         pickupOtp: otp,
+        agentId: refAgentCode || '',
+        agentCommission: agentCommissionAmt,
+        agentStatus: refAgentCode ? 'PENDING' : 'NONE',
         status: 'STEP_1',
         orderDate: orderDateStr,
         expectedDeliveryDate: deliveryDateStr,
@@ -1627,7 +1951,8 @@
         try {
           await window.updateDoc(window.doc(window.db, "orders", orderDocId), {
             isCancelled: true,
-            status: 'CANCELLED'
+            status: 'CANCELLED',
+            agentStatus: 'REVERSED'
           });
           alert("✅ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲಾಗಿದೆ.");
           openMyOrdersScreen();
@@ -1846,6 +2171,7 @@
           🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ:</b> ${o.expectedDeliveryDate || 'N/A'}<br>
           💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ (ಉಚಿತ ಡೆಲಿವರಿ)' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್ (Exchange Only)' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (ಉಚಿತ ಡೆಲಿವರಿ)')}<br>
           ${o.upiTransactionId ? `🆔 <b>UPI UTR/Txn ID:</b> ${o.upiTransactionId}<br>` : ''}
+          ${o.agentId ? `🤝 <b>ಏಜೆಂಟ್ ರೆಫರಲ್:</b> ${o.agentId}<br>` : ''}
           📋 <b>ರಿಟರ್ನ್ ಪಾಲಿಸಿ:</b> <span style="font-weight:bold; color:${orderReturnPolicy === 'NO' ? 'red' : 'green'};">${orderReturnPolicy === 'NO' ? 'ರಿಟರ್ನ್ ಇಲ್ಲ (No Return)' : (orderReturnPolicy === 'EXCHANGE_ONLY' ? 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ (Exchange Only)' : 'ರಿಟರ್ನ್ ಲಭ್ಯವಿದೆ')}</span>
         </div>
       `;
@@ -2022,6 +2348,7 @@
           pickupOtp: returnOtp,
           returnCharge: 0,
           returnPaymentStatus: 'PENDING',
+          agentStatus: 'REVERSED',
           returnTimestamp: Date.now()
         });
 
@@ -2092,6 +2419,7 @@
       document.getElementById('appTitle').innerText = t.appTitle;
       document.getElementById('lblBrand').innerText = t.brandTitle;
       document.getElementById('lblPocketMoney').innerText = t.pocketMoney;
+      document.getElementById('lblAgentBtn').innerText = t.agentBtn;
       document.getElementById('searchInput').placeholder = t.searchPlaceholder;
       document.getElementById('lblAllCategories').innerText = t.allCategories;
       document.getElementById('navHomeText').innerText = t.navHome;

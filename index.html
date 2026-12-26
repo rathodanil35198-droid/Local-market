@@ -223,21 +223,31 @@
     .color-btn { padding: 5px 10px; border: 2px solid #ccc; background: #fff; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .color-btn.selected { border-color: var(--primary); background: #f0f4ff; color: var(--primary); }
 
-    .timeline { position: relative; padding-left: 22px; margin: 15px 0; }
-    .timeline::before { content: ''; position: absolute; left: 7px; top: 5px; bottom: 5px; width: 3px; background: #e0e0e0; }
-    .t-item { position: relative; margin-bottom: 16px; }
-    .t-dot { position: absolute; left: -22px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ccc; border: 2px solid #fff; box-shadow: 0 0 0 1px #ccc; }
+    /* Flipkart/Amazon ಮಾದರಿ Live Tracking Timeline */
+    .timeline { position: relative; padding-left: 26px; margin: 16px 0 6px 0; }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 8px; width: 3px; background: #e0e0e0; border-radius: 2px; }
+    .t-item { position: relative; margin-bottom: 18px; padding-left: 4px; }
+    .t-item:last-child { margin-bottom: 4px; }
+    .t-dot { position: absolute; left: -24px; top: 2px; width: 15px; height: 15px; border-radius: 50%; background: #d0d0d0; border: 2px solid #fff; box-shadow: 0 0 0 1px #bbb; z-index: 2; }
     .t-item.completed .t-dot { background: var(--success); box-shadow: 0 0 0 2px #c8e6c9; }
+    .t-item.completed::after { content: ''; position: absolute; left: -18px; top: 15px; bottom: -20px; width: 3px; background: var(--success); z-index: 1; }
+    .t-item.completed:last-child::after { display: none; }
     .t-item.cancelled .t-dot { background: var(--danger); box-shadow: 0 0 0 2px #ffcdd2; }
-    .t-item.active .t-dot { background: var(--primary); width: 18px; height: 18px; left: -24px; top: 0; box-shadow: 0 0 0 3px #bbdefb; animation: pulseInstall 1.5s infinite; }
-    .t-title { font-size: 0.86rem; font-weight: bold; color: #333; }
-    .t-sub { font-size: 0.75rem; color: #666; margin-top: 2px; }
+    .t-item.active .t-dot { background: var(--primary); width: 18px; height: 18px; left: -25.5px; top: 0; box-shadow: 0 0 0 4px #bbdefb; animation: pulseInstall 1.5s infinite; }
+    .t-item.pending .t-title { color: #999; font-weight: 500; }
+    .t-item.pending .t-sub { color: #aaa; }
+    .t-title { font-size: 0.85rem; font-weight: bold; color: #212121; line-height: 1.3; }
+    .t-title .en-txt { display: block; font-size: 0.76rem; color: #555; font-weight: 600; }
+    .t-item.completed .t-title { color: #1b5e20; }
+    .t-item.active .t-title { color: #0d47a1; }
+    .t-item.pending .t-title .en-txt { color: #aaa; font-weight: 400; }
+    .t-sub { font-size: 0.74rem; color: #666; margin-top: 2px; line-height: 1.3; }
 
     /* Live Amazon/Flipkart Route Bar (ಗಾಡಿ ಬಲಗಡೆಗೆ ಸೀದಾ ಹೋಗುವಂತೆ ತಿರುಗಿಸಲಾಗಿದೆ) */
-    .live-route-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
-    .live-route-bar { position: relative; height: 6px; background: #bbdefb; border-radius: 4px; margin: 14px 0 8px 0; overflow: visible; }
-    .live-route-fill { height: 100%; background: #1976d2; border-radius: 4px; transition: width 0.4s ease; }
-    .live-truck-icon { position: absolute; top: -12px; font-size: 1.2rem; transition: left 0.4s ease; transform: translateX(-50%) scaleX(-1); display: inline-block; }
+    .live-route-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .live-route-bar { position: relative; height: 7px; background: #bbdefb; border-radius: 4px; margin: 16px 0 10px 0; overflow: visible; }
+    .live-route-fill { height: 100%; background: #1976d2; border-radius: 4px; transition: width 0.5s ease; }
+    .live-truck-icon { position: absolute; top: -13px; font-size: 1.25rem; transition: left 0.5s ease; transform: translateX(-50%) scaleX(-1); display: inline-block; }
 
     .call-boy-card {
       background: #e8f5e9; border: 2px solid #4caf50; border-radius: 8px; padding: 12px;
@@ -2259,12 +2269,12 @@
             let st = (o.status || '').toUpperCase();
             let isCanc = o.isCancelled === true || st === 'CANCELLED' || st === 'CANCELED';
             let statusText = isCanc
-              ? `<span style="color:#d32f2f;">(❌ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ)</span>`
+              ? `<span style="color:#d32f2f;">(❌ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ / Cancelled)</span>`
               : (o.isReturned
-                ? `(↩ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್)`
+                ? `(↩ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ | Return / Exchange)`
                 : (st === 'DELIVERED' || st === 'STEP_4' || st === 'COMPLETED'
-                  ? `<span style="color:#2e7d32;">(✔ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗಿದೆ)</span>`
-                  : `(ಸ್ಥಿತಿ: ${o.status || 'ಆರ್ಡರ್ ಆಗಿದೆ'})`));
+                  ? `<span style="color:#2e7d32;">(✔ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗಿದೆ / Delivered)</span>`
+                  : `(ಸ್ಥಿತಿ / Status: ${o.status || 'Order Placed'})`));
             return `
               <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;" onclick='openOrderDetails(${JSON.stringify(o)})'>
                 <div style="display:flex; gap:10px; align-items:center;">
@@ -2352,15 +2362,15 @@
       let cust = o.customer || {};
       let custTaluk = cust.taluk || '';
       let custDistrict = cust.district || '';
-      let locationLabel = [custTaluk, custDistrict].filter(Boolean).join(', ') || 'ನಿಮ್ಮ ಊರು';
+      let locationLabel = [custTaluk, custDistrict].filter(Boolean).join(', ') || 'ನಿಮ್ಮ ಊರು / Your Town';
       
       let shopObj = allShopsMap[o.shopId] || {};
       let shopLocationLabel = [shopObj.taluk, shopObj.district].filter(Boolean).join(', ') || locationLabel;
-      let shopDisplayName = o.shopName || shopObj.shopName || 'ಅಂಗಡಿ';
+      let shopDisplayName = o.shopName || shopObj.shopName || 'ಅಂಗಡಿ / Store';
 
       // ಡೆಲಿವರಿ ಬಾಯ್ ಫೋನ್ ನಂಬರ್ ಹುಡುಕುವುದು (Delivery Boy Number for Call Button)
       let deliveryBoyPhone = o.deliveryBoyPhone || o.localDeliveryBoyPhone || o.boyPhone || o.driverPhone || ADMIN_WHATSAPP_NUMBER;
-      let deliveryBoyName = o.deliveryBoyName || o.localDeliveryBoyName || 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್';
+      let deliveryBoyName = o.deliveryBoyName || o.localDeliveryBoyName || 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್ / Delivery Boy';
 
       let distanceText = `(${translations[currentLang].freeDelivery})`;
       let showCancelBtn = (status === 'STEP_1' || status === 'PENDING') && !o.isReturned && !isCancelledOrder;
@@ -2370,14 +2380,23 @@
 
       let pickupOtpVal = o.returnOtp || o.pickupOtp || o.deliveryOtp || '6521';
 
-      // ಲೈವ್ ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್
-      let liveSteps = [];
-      let routeProgress = 15;
-      let liveBannerMsg = `ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ — ${locationLabel}`;
+      // ಹಂತಗಳ ಮಟ್ಟ (Step Level: 1 to 6) — Flipkart / Amazon ತರಹ ಪೂರ್ಣ ರೋಡ್‌ಮ್ಯಾಪ್
+      let stepLevel = 1;
+      if (status === 'CONFIRMED' || status === 'STEP_2') stepLevel = 2;
+      else if (status === 'PACKING' || status === 'PACKED' || status === 'STEP_3') stepLevel = 3;
+      else if (status === 'PICKED_UP') stepLevel = 4;
+      else if (isTomorrowDispatch) stepLevel = 5;
+      else if (isLocalDeliveryToday) stepLevel = 6;
+      else if (isDelivered) stepLevel = 7;
+
+      let routeProgress = 12;
+      let liveBannerMsg = `🕒 ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ | Order Placed — ${locationLabel}`;
       let barColor = '#1976d2';
       let boxBg = '#e3f2fd';
       let boxBorder = '#90caf9';
       let textCol = '#0d47a1';
+
+      let liveSteps = [];
 
       if (isCancelledOrder) {
         routeProgress = 100;
@@ -2385,55 +2404,96 @@
         boxBg = '#ffebee';
         boxBorder = '#ef9a9a';
         textCol = '#b71c1c';
-        liveBannerMsg = `❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ${o.cancelReason ? ' — ' + o.cancelReason : ''}`;
-        liveSteps.push({ cls: 'cancelled', title: 'ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ', sub: `${o.cancelReason || 'ಡೆಲಿವರಿ ಬಾಯ್ / ಗ್ರಾಹಕರಿಂದ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ'} | ${shopLocationLabel}` });
-      } else if (status === 'CONFIRMED' || status === 'STEP_2') {
-        routeProgress = 25;
-        liveBannerMsg = `✅ ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್ — ${shopLocationLabel}`;
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-      } else if (status === 'PACKING' || status === 'STEP_3') {
-        routeProgress = 42;
-        liveBannerMsg = `📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ${shopLocationLabel}`;
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'active', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-      } else if (status === 'PICKED_UP') {
-        routeProgress = 58;
-        liveBannerMsg = `🛵 ಪಿಕಪ್ ಮಾಡಿ ಮುಂದೆ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ — ${shopLocationLabel} ➝ ${locationLabel}`;
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'active', title: 'ಪಿಕಪ್ ಮಾಡಿ ಮುಂದೆ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ', sub: `📍 ${shopLocationLabel} ಇಂದ ${locationLabel} ಕಡೆಗೆ` });
-      } else if (isTomorrowDispatch) {
-        routeProgress = 75;
-        liveBannerMsg = `🚛 ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ನಿಮ್ಮ ಆರ್ಡರ್ ಬರುತ್ತದೆ`;
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಮಾಡಿ ಮುಂದೆ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'active', title: `ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಬರುತ್ತದೆ`, sub: `📍 ಈಗಿನ ಸ್ಥಳ: ${o.currentLocation || locationLabel}` });
-      } else if (isLocalDeliveryToday) {
-        routeProgress = 90;
-        barColor = '#2e7d32';
-        boxBg = '#e8f5e9';
-        boxBorder = '#a5d6a7';
-        textCol = '#1b5e20';
-        liveBannerMsg = `🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ! — ${locationLabel}`;
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಮಾಡಿ ಮುಂದೆ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: `${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಬಂದಿದೆ`, sub: `📍 ${locationLabel}` });
-        liveSteps.push({ cls: 'active', title: 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ', sub: `📞 ${deliveryBoyName}: ${deliveryBoyPhone}` });
-      } else if (isDelivered) {
-        routeProgress = 100;
-        barColor = '#2e7d32';
-        boxBg = '#e8f5e9';
-        boxBorder = '#a5d6a7';
-        textCol = '#1b5e20';
-        liveBannerMsg = "🎉 ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ!";
-        liveSteps.push({ cls: 'completed', title: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ ನಿಮ್ಮ ಆರ್ಡರ್', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಮಾಡಿ ಮುಂದೆ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ', sub: `📍 ${shopLocationLabel}` });
-        liveSteps.push({ cls: 'completed', title: 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ', sub: o.orderDate || '' });
+        liveBannerMsg = `❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ | Order Cancelled${o.cancelReason ? ' — ' + o.cancelReason : ''}`;
+        liveSteps = [
+          {
+            cls: 'completed',
+            kn: 'ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
+            en: 'Order Placed',
+            sub: `📅 ${o.orderDate || ''} | 📍 ${shopLocationLabel}`
+          },
+          {
+            cls: 'cancelled',
+            kn: 'ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ',
+            en: 'Order Cancelled',
+            sub: `${o.cancelReason || 'ಡೆಲಿವರಿ ಬಾಯ್ / ಗ್ರಾಹಕರಿಂದ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ | Cancelled by user/delivery'} | 📍 ${shopLocationLabel}`
+          }
+        ];
       } else {
-        liveSteps.push({ cls: 'active', title: 'ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ', sub: `📍 ${shopLocationLabel}` });
+        if (stepLevel === 2) {
+          routeProgress = 25;
+          liveBannerMsg = `✅ ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ | Order Confirmed — ${shopLocationLabel}`;
+        } else if (stepLevel === 3) {
+          routeProgress = 42;
+          liveBannerMsg = `📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ | Packed — ${shopLocationLabel}`;
+        } else if (stepLevel === 4) {
+          routeProgress = 58;
+          liveBannerMsg = `🛵 ಪಿಕಪ್ ಆಗಿ ಕಳುಹಿಸಲಾಗಿದೆ | Picked Up & Shipped — ${shopLocationLabel} ➝ ${locationLabel}`;
+        } else if (stepLevel === 5) {
+          routeProgress = 75;
+          liveBannerMsg = `🚛 ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಬರುತ್ತದೆ | In Transit (Arriving Tomorrow)`;
+        } else if (stepLevel === 6) {
+          routeProgress = 90;
+          barColor = '#2e7d32';
+          boxBg = '#e8f5e9';
+          boxBorder = '#a5d6a7';
+          textCol = '#1b5e20';
+          liveBannerMsg = `🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ! | Out for Delivery Today — ${locationLabel}`;
+        } else if (stepLevel === 7) {
+          routeProgress = 100;
+          barColor = '#2e7d32';
+          boxBg = '#e8f5e9';
+          boxBorder = '#a5d6a7';
+          textCol = '#1b5e20';
+          liveBannerMsg = `🎉 ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ! | Delivered Successfully`;
+        }
+
+        const getCls = (s) => (stepLevel > s ? 'completed' : (stepLevel === s ? 'active' : 'pending'));
+
+        liveSteps = [
+          {
+            cls: getCls(1),
+            kn: 'ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
+            en: 'Order Placed',
+            sub: `📅 ${o.orderDate || ''} | 🏪 ${shopDisplayName} (${shopLocationLabel})`
+          },
+          {
+            cls: getCls(2),
+            kn: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ',
+            en: 'Order Confirmed',
+            sub: `📍 ${shopLocationLabel}`
+          },
+          {
+            cls: getCls(3),
+            kn: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ',
+            en: 'Packed & Ready to Ship',
+            sub: `📍 ${shopLocationLabel}`
+          },
+          {
+            cls: getCls(4),
+            kn: 'ಪಿಕಪ್ ಮಾಡಿ ಕಳುಹಿಸಲಾಗಿದೆ',
+            en: 'Picked Up & Shipped',
+            sub: `📍 ${shopLocationLabel} ➝ ${locationLabel}`
+          },
+          {
+            cls: getCls(5),
+            kn: `ತಲುಪುವ ಮಾರ್ಗದಲ್ಲಿದೆ (${custTaluk || locationLabel})`,
+            en: 'In Transit / Arriving Tomorrow',
+            sub: `📍 ಈಗಿನ ಸ್ಥಳ / Current Location: ${o.currentLocation || locationLabel}`
+          },
+          {
+            cls: getCls(6),
+            kn: 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ',
+            en: 'Out for Delivery Today',
+            sub: `📞 ${deliveryBoyName}: ${deliveryBoyPhone}`
+          },
+          {
+            cls: (stepLevel === 7 ? 'completed' : 'pending'),
+            kn: 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ',
+            en: 'Delivered Successfully',
+            sub: stepLevel === 7 ? `✅ ${o.expectedDeliveryDate || o.orderDate || ''}` : `🚚 ನಿರೀಕ್ಷಿತ / Expected: ${o.expectedDeliveryDate || '1-2 Days'}`
+          }
+        ];
       }
 
       // ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್ ಕಾಲ್ ಬಟನ್ ಕಾರ್ಡ್
@@ -2442,11 +2502,11 @@
         deliveryBoyCallHtml = `
           <div class="call-boy-card">
             <div>
-              <div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ!</div>
+              <div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ಡೆಲಿವರಿ ಆಗುತ್ತದೆ / Out for Delivery Today!</div>
               <div style="font-size:0.78rem; color:#2e7d32; margin-top:2px;">👤 ${deliveryBoyName}</div>
               <div style="font-size:0.88rem; font-weight:bold; color:#000; margin-top:2px;">📱 ${deliveryBoyPhone}</div>
             </div>
-            <a href="tel:${deliveryBoyPhone}" class="call-boy-btn">📞 ಕಾಲ್ ಮಾಡಿ</a>
+            <a href="tel:${deliveryBoyPhone}" class="call-boy-btn">📞 ಕಾಲ್ / Call</a>
           </div>
         `;
       }
@@ -2480,7 +2540,7 @@
       if (isCancelledOrder) {
         otpBoxHtml = `
           <div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; margin-bottom:15px; text-align:center;">
-            <span style="font-size:0.82rem; color:#b71c1c; font-weight:bold;">❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ (ಹೊಸ OTP: ${o.deliveryOtp || 'ರದ್ದಾಗಿದೆ'})</span>
+            <span style="font-size:0.82rem; color:#b71c1c; font-weight:bold;">❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ / Cancelled (ಹೊಸ OTP: ${o.deliveryOtp || 'ರದ್ದಾಗಿದೆ'})</span>
             <div style="font-size:0.78rem; color:#c62828; margin-top:4px;">ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ ಕಾರಣ OTP ಬದಲಾಯಿಸಲಾಗಿದೆ.</div>
           </div>
         `;
@@ -2493,7 +2553,7 @@
         `;
       }
 
-      // ರಿಟರ್ನ್ ಇದ್ದಾಗ ಲೈವ್ ರಿಟರ್ನ್ ರೋಡ್‌ಮ್ಯಾಪ್
+      // ರಿಟರ್ನ್ ಇದ್ದಾಗ ಲೈವ್ ರಿಟರ್ನ್ ರೋಡ್‌ಮ್ಯಾಪ್ (Kannada + English)
       let returnStatusHtml = '';
       if (o.isReturned) {
         let exchPhotosHtml = '';
@@ -2503,11 +2563,11 @@
           exchPhotosHtml = `
             <div style="margin-top:8px; background:#fff; padding:8px; border-radius:6px; border:1px solid #ffcc80;">
               <div style="font-size:0.78rem; font-weight:bold; color:#e65100; margin-bottom:6px;">
-                🆕 ಎಕ್ಸ್ಚೇಂಜ್ ವಸ್ತು: ${exNew.productName || ''} (₹${exNew.price || o.totalPrice || ''})
+                🆕 ಎಕ್ಸ್ಚೇಂಜ್ ವಸ್ತು / Exchange Item: ${exNew.productName || ''} (₹${exNew.price || o.totalPrice || ''})
               </div>
               <div style="display:flex; gap:10px; align-items:center;">
-                ${o.productPhoto ? `<div style="text-align:center;"><img src="${o.productPhoto}" style="width:65px; height:65px; object-fit:cover; border-radius:4px; border:1px solid #ccc;"><br><span style="font-size:0.65rem;">ಹಳೆಯ ವಸ್ತು</span></div>` : ''}
-                ${newImg ? `<div style="text-align:center;"><img src="${newImg}" style="width:65px; height:65px; object-fit:cover; border-radius:4px; border:1px solid #2874f0;"><br><span style="font-size:0.65rem;">ಬದಲಿಗೆ ಬರುವ ವಸ್ತು</span></div>` : ''}
+                ${o.productPhoto ? `<div style="text-align:center;"><img src="${o.productPhoto}" style="width:65px; height:65px; object-fit:cover; border-radius:4px; border:1px solid #ccc;"><br><span style="font-size:0.65rem;">ಹಳೆಯ ವಸ್ತು / Old</span></div>` : ''}
+                ${newImg ? `<div style="text-align:center;"><img src="${newImg}" style="width:65px; height:65px; object-fit:cover; border-radius:4px; border:1px solid #2874f0;"><br><span style="font-size:0.65rem;">ಹೊಸ ವಸ್ತು / New</span></div>` : ''}
               </div>
               ${o.exchangePaymentStatusText ? `<div style="font-size:0.75rem; color:#2e7d32; font-weight:bold; margin-top:6px;">💳 ${o.exchangePaymentStatusText}</div>` : ''}
             </div>
@@ -2518,14 +2578,14 @@
         let isReturnPaid = (o.returnPaymentStatus === 'SUCCESS');
         let retProgress = isReturnPaid ? 100 : (isReturnPickedUp ? 60 : 25);
         let retBanner = isReturnPaid
-          ? `✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್! ₹${o.refundAmount || o.totalPrice || 0} ಈ UPI ID ಗೆ (${o.customerUpiId || 'UPI'}) ಪೇಮೆಂಟ್ ಆಗಿದೆ.`
+          ? `✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್! | Refund Successful! ₹${o.refundAmount || o.totalPrice || 0} → ${o.customerUpiId || 'UPI'}`
           : (isReturnPickedUp
-              ? `🛵 ಪಿಕಪ್ ಆಗಿದೆ! 2 ರಿಂದ 3 ಗಂಟೆ ಕಾಯಿರಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.`
-              : `↩️ ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ — ಅಂಗಡಿ: ${shopDisplayName} (${shopLocationLabel})`);
+              ? `🛵 ಪಿಕಪ್ ಆಗಿದೆ! 2-3 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ | Picked Up! Refund in 2-3 hrs`
+              : `↩️ ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ | Return Requested — ${shopDisplayName} (${shopLocationLabel})`);
 
         returnStatusHtml = `
           <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px; margin-bottom:12px;">
-            <h4 style="font-size:0.9rem; color:#d32f2f; margin-bottom:8px;">🔄 ಲೈವ್ ರಿಟರ್ನ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
+            <h4 style="font-size:0.9rem; color:#d32f2f; margin-bottom:8px;">🔄 ಲೈವ್ ರಿಟರ್ನ್ ಟ್ರ್ಯಾಕಿಂಗ್ | Live Return Tracking</h4>
             <div class="live-route-box" style="background:#ffebee; border-color:#ef9a9a;">
               <div style="font-size:0.8rem; font-weight:bold; color:#b71c1c;">${retBanner}</div>
               <div class="live-route-bar" style="background:#ffcdd2;">
@@ -2541,18 +2601,18 @@
             <div class="timeline">
               <div class="t-item completed">
                 <div class="t-dot"></div>
-                <div class="t-title">ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</div>
-                <div class="t-sub">ಅಂಗಡಿ: ${shopDisplayName} — ${shopLocationLabel}</div>
+                <div class="t-title">ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ<span class="en-txt">Return Requested</span></div>
+                <div class="t-sub">ಅಂಗಡಿ / Store: ${shopDisplayName} — ${shopLocationLabel}</div>
               </div>
               <div class="t-item ${isReturnPickedUp ? 'completed' : 'active'}">
                 <div class="t-dot"></div>
-                <div class="t-title">ಪಿಕಪ್ OTP: ${pickupOtpVal}</div>
-                <div class="t-sub">${isReturnPickedUp ? 'ಪಿಕಪ್ ಆಗಿದೆ, 2 ರಿಂದ 3 ಗಂಟೆ ಕಾಯಿರಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.' : 'ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ.'}</div>
+                <div class="t-title">ಪಿಕಪ್ OTP: ${pickupOtpVal}<span class="en-txt">Return Pickup ${isReturnPickedUp ? 'Completed' : 'Pending'}</span></div>
+                <div class="t-sub">${isReturnPickedUp ? 'ಪಿಕಪ್ ಆಗಿದೆ, 2 ರಿಂದ 3 ಗಂಟೆ ಕಾಯಿರಿ | Picked up, refund processing.' : 'ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ | Share OTP during pickup.'}</div>
               </div>
-              <div class="t-item ${isReturnPaid ? 'completed' : ''}">
+              <div class="t-item ${isReturnPaid ? 'completed' : 'pending'}">
                 <div class="t-dot"></div>
-                <div class="t-title">${isReturnPaid ? 'ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್' : 'ಪೇಮೆಂಟ್ ಬಾಕಿ'}</div>
-                <div class="t-sub">${isReturnPaid ? `UPI ID: ${o.customerUpiId || '-'} | ಹಣ: ₹${o.refundAmount || o.totalPrice || 0}` : 'ಪಿಕಪ್ ಆದ 2-3 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.'}</div>
+                <div class="t-title">${isReturnPaid ? 'ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್' : 'ಪೇಮೆಂಟ್ ಬಾಕಿ'}<span class="en-txt">${isReturnPaid ? 'Refund Successful' : 'Refund Pending'}</span></div>
+                <div class="t-sub">${isReturnPaid ? `UPI ID: ${o.customerUpiId || '-'} | ಹಣ / Amount: ₹${o.refundAmount || o.totalPrice || 0}` : 'ಪಿಕಪ್ ಆದ 2-3 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ | Refund within 2-3 hrs after pickup.'}</div>
               </div>
             </div>
             ${exchPhotosHtml}
@@ -2571,24 +2631,24 @@
       if (showReturnOrExchangeButtons) {
         let btns = [];
         if (orderReturnPolicy === 'EXCHANGE_ONLY') {
-          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್</button>`);
+          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್ / Exchange</button>`);
         } else {
-          btns.push(`<button onclick='openReturnModal(${JSON.stringify(o)})' style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">↩️ ರಿಟರ್ನ್</button>`);
-          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್</button>`);
+          btns.push(`<button onclick='openReturnModal(${JSON.stringify(o)})' style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">↩️ ರಿಟರ್ನ್ / Return</button>`);
+          btns.push(`<button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್ / Exchange</button>`);
         }
         actionButtonsHtml = btns.join('');
       } else if (isDelivered && orderReturnPolicy === 'NO') {
-        actionButtonsHtml = `<div style="color:#d32f2f; font-weight:bold; font-size:0.85rem; text-align:center; padding:10px; background:#ffebee; border-radius:6px; border:1px solid #ffcdd2; margin-top:8px;">❌ ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಇಲ್ಲ</div>`;
+        actionButtonsHtml = `<div style="color:#d32f2f; font-weight:bold; font-size:0.85rem; text-align:center; padding:10px; background:#ffebee; border-radius:6px; border:1px solid #ffcdd2; margin-top:8px;">❌ ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಇಲ್ಲ (No Return / Exchange)</div>`;
       }
 
       let dateDetailsBox = `
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#444;">
-          📅 <b>ಆರ್ಡರ್ ಮಾಡಿದ ದಿನಾಂಕ:</b> ${o.orderDate || 'N/A'}<br>
-          🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ' : (isLocalDeliveryToday ? 'ಇವತ್ತು ಡೆಲಿವರಿ ಆಗುತ್ತದೆ' : (o.expectedDeliveryDate || 'N/A'))}<br>
-          💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ')}<br>
+          📅 <b>ಆರ್ಡರ್ ದಿನಾಂಕ / Order Date:</b> ${o.orderDate || 'N/A'}<br>
+          🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ / Expected:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ / Cancelled' : (isLocalDeliveryToday ? 'ಇವತ್ತು ಡೆಲಿವರಿ / Today' : (o.expectedDeliveryDate || 'N/A'))}<br>
+          💳 <b>ಪಾವತಿ ವಿಧಾನ / Payment:</b> ${o.paymentMode === 'UPI' ? '📱 UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್ / Exchange' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)')}<br>
           ${o.upiTransactionId ? `🆔 <b>UPI UTR/Txn ID:</b> ${o.upiTransactionId}<br>` : ''}
-          ${o.agentId ? `🤝 <b>ಏಜೆಂಟ್ ರೆಫರಲ್:</b> ${o.agentId}<br>` : ''}
-          📋 <b>ರಿಟರ್ನ್ ಪಾಲಿಸಿ:</b> <span style="font-weight:bold; color:${orderReturnPolicy === 'NO' ? 'red' : 'green'};">${orderReturnPolicy === 'NO' ? 'ರಿಟರ್ನ್ ಇಲ್ಲ' : (orderReturnPolicy === 'EXCHANGE_ONLY' ? 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ' : 'ರಿಟರ್ನ್ ಲಭ್ಯವಿದೆ')}</span>
+          ${o.agentId ? `🤝 <b>ಏಜೆಂಟ್ ರೆಫರಲ್ / Agent:</b> ${o.agentId}<br>` : ''}
+          📋 <b>ರಿಟರ್ನ್ ಪಾಲಿಸಿ / Policy:</b> <span style="font-weight:bold; color:${orderReturnPolicy === 'NO' ? 'red' : 'green'};">${orderReturnPolicy === 'NO' ? 'ರಿಟರ್ನ್ ಇಲ್ಲ (No Return)' : (orderReturnPolicy === 'EXCHANGE_ONLY' ? 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ (Exchange Only)' : 'ರಿಟರ್ನ್ ಲಭ್ಯವಿದೆ (Return Available)')}</span>
         </div>
       `;
 
@@ -2596,9 +2656,9 @@
       if (!o.isReturned) {
         roadmapHtml = `
           <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:15px; margin-bottom:15px;">
-            <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">📦 ಲೈವ್ ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
+            <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">📦 ಲೈವ್ ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್ | Live Order Tracking</h4>
             <div class="live-route-box" style="background:${boxBg}; border-color:${boxBorder};">
-              <div style="font-size:0.8rem; font-weight:bold; color:${textCol};">${liveBannerMsg}</div>
+              <div style="font-size:0.82rem; font-weight:bold; color:${textCol};">${liveBannerMsg}</div>
               <div class="live-route-bar">
                 <div class="live-route-fill" style="width:${routeProgress}%; background:${barColor};"></div>
                 <div class="live-truck-icon" style="left:${routeProgress}%;">🚚</div>
@@ -2612,7 +2672,7 @@
               ${liveSteps.map(st => `
                 <div class="t-item ${st.cls}">
                   <div class="t-dot"></div>
-                  <div class="t-title">${st.title}</div>
+                  <div class="t-title">${st.kn}<span class="en-txt">${st.en}</span></div>
                   ${st.sub ? `<div class="t-sub">${st.sub}</div>` : ''}
                 </div>
               `).join('')}
@@ -2639,7 +2699,7 @@
         ${ratingBoxHtml}
         ${roadmapHtml}
 
-        ${showCancelBtn ? `<button onclick="cancelCustomerOrder('${o.id}')" style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-bottom:10px;">❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿ</button>` : ''}
+        ${showCancelBtn ? `<button onclick="cancelCustomerOrder('${o.id}')" style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-bottom:10px;">❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿ / Cancel Order</button>` : ''}
         ${actionButtonsHtml}
       `;
       if (!isLiveRefresh) {

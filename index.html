@@ -232,11 +232,11 @@
     .t-title { font-size: 0.86rem; font-weight: bold; color: #333; }
     .t-sub { font-size: 0.75rem; color: #666; margin-top: 2px; }
 
-    /* Live Amazon/Flipkart Route Bar */
+    /* Live Amazon/Flipkart Route Bar (ಗಾಡಿ ಬಲಗಡೆಗೆ ಸೀದಾ ಹೋಗುವಂತೆ ತಿರುಗಿಸಲಾಗಿದೆ) */
     .live-route-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
-    .live-route-bar { position: relative; height: 6px; background: #bbdefb; border-radius: 4px; margin: 10px 0 6px 0; overflow: visible; }
+    .live-route-bar { position: relative; height: 6px; background: #bbdefb; border-radius: 4px; margin: 14px 0 8px 0; overflow: visible; }
     .live-route-fill { height: 100%; background: #1976d2; border-radius: 4px; transition: width 0.4s ease; }
-    .live-truck-icon { position: absolute; top: -11px; font-size: 1.1rem; transition: left 0.4s ease; transform: translateX(-50%); }
+    .live-truck-icon { position: absolute; top: -12px; font-size: 1.2rem; transition: left 0.4s ease; transform: translateX(-50%) scaleX(-1); display: inline-block; }
 
     .pay-opt-btn { width: 100%; padding: 11px 12px; margin: 6px 0; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #333; }
     .pay-opt-btn.selected { border-color: #2874f0; background: #e8f0fe; color: #1a73e8; }
@@ -650,15 +650,15 @@
         <button onclick="saveAgentProfile()" style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ / ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</button>
       </div>
 
-      <!-- Tab 2: Share & Earn (Select ₹500+ products with checkbox + Select All) -->
+      <!-- Tab 2: Share & Earn (ಎಲ್ಲಾ ವಸ್ತುಗಳೂ ಚೆಕ್‌ಮಾರ್ಕ್ ಸಹಿತ ಕಾಣುತ್ತವೆ) -->
       <div id="agSec_share" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <p style="font-size:0.74rem; color:#333; margin:0;"><b>₹500 ಕ್ಕಿಂತ ಹೆಚ್ಚು</b> ಬೆಲೆಯ ವಸ್ತುಗಳನ್ನು ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ:</p>
+          <p style="font-size:0.74rem; color:#333; margin:0;"><b>ಶೇರ್ ಮಾಡಲು ಇಷ್ಟವಾದ ವಸ್ತುಗಳ ಮೇಲೆ ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ:</b></p>
           <label style="font-size:0.72rem; font-weight:bold; color:#2874f0; display:flex; align-items:center; gap:3px; cursor:pointer;">
             <input type="checkbox" id="agSelectAllCheck" onchange="toggleSelectAllAgentProducts(this)"> ಎಲ್ಲಾ ಆಯ್ಕೆ
           </label>
         </div>
-        <div id="agProductCheckboxList" style="max-height:170px; overflow-y:auto; border:1px solid #e0e0e0; border-radius:6px; padding:6px; background:#fafafa; margin-bottom:8px;">
+        <div id="agProductCheckboxList" style="max-height:190px; overflow-y:auto; border:1px solid #e0e0e0; border-radius:6px; padding:6px; background:#fafafa; margin-bottom:8px;">
           ಲೋಡ್ ಆಗುತ್ತಿದೆ...
         </div>
         <div id="agRefLinkText" style="background:#f4f6f8; border:1px solid #ddd; border-radius:6px; padding:8px; font-size:0.72rem; word-break:break-all; margin-bottom:8px;">ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.</div>
@@ -666,7 +666,7 @@
           <button onclick="copyAgentRefLink()" style="flex:1; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">✅ OK / ಲಿಂಕ್ ಕಾಪಿ</button>
           <button onclick="shareAgentLinkOnWhatsApp()" style="flex:1; padding:9px; background:#25d366; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">💬 WhatsApp ಶೇರ್</button>
         </div>
-        <p style="font-size:0.72rem; color:#666; margin-top:8px;">• ಶೇರ್ ಮಾಡಿದಾಗ ಹೆಸರು, ರೇಟ್ ಮತ್ತು ಲಿಂಕ್ ಕಾಣಿಸುತ್ತದೆ. ಲಿಂಕ್ ಓಪನ್ ಮಾಡಿದಾಗ ಫುಲ್ ಆ್ಯಪ್ & ಆಯ್ಕೆಮಾಡಿದ ವಸ್ತುಗಳು ಕಾಣುತ್ತವೆ.</p>
+        <p style="font-size:0.72rem; color:#666; margin-top:8px;">• ವಸ್ತುವನ್ನು ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ OK ಒತ್ತಿದಾಗ ಅದರ ಪ್ರತ್ಯೇಕ ಲಿಂಕ್ ಸೃಷ್ಟಿಯಾಗಿ ಕಾಪಿ ಆಗುತ್ತದೆ.</p>
       </div>
 
       <!-- Tab 3: Commission Wallet -->
@@ -764,7 +764,7 @@
 
       <div style="display:flex; gap:8px;">
         <button onclick="closeReturnModal()" style="flex:1; padding:10px; background:#666; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕ್ಯಾನ್ಸಲ್</button>
-        <button id="submitReturnConfirmBtn" onclick="submitOrderReturnForm()" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್</button>
+        <button id="submitReturnConfirmBtn" onclick="submitOrderReturnForm()" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">OK / ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್</button>
       </div>
     </div>
   </div>
@@ -912,20 +912,23 @@
       } catch(e) {}
     }
 
+    // ಎಲ್ಲಾ ವಸ್ತುಗಳೂ ಚೆಕ್‌ಮಾರ್ಕ್ ಸಹಿತ ಕಾಣಿಸುವಂತೆ ಬದಲಾಯಿಸಲಾಗಿದೆ (₹500 ಲಿಮಿಟ್ ತೆಗೆಯಲಾಗಿದೆ)
     function renderAgentShareProductCheckboxes() {
       const box = document.getElementById('agProductCheckboxList');
       if (!box) return;
-      const eligible = allProducts.filter(p => getAdjustedPrice(p.price) > 500);
-      if (eligible.length === 0) {
-        box.innerHTML = '<p style="font-size:0.75rem; color:#777; text-align:center;">₹500 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬೆಲೆಯ ವಸ್ತುಗಳು ಸದ್ಯ ಲಭ್ಯವಿಲ್ಲ.</p>';
+      if (allProducts.length === 0) {
+        box.innerHTML = '<p style="font-size:0.75rem; color:#777; text-align:center;">ಸದ್ಯ ಯಾವುದೇ ವಸ್ತುಗಳು ಲಭ್ಯವಿಲ್ಲ.</p>';
         return;
       }
-      box.innerHTML = eligible.map(p => {
+      box.innerHTML = allProducts.map(p => {
         const price = getAdjustedPrice(p.price);
+        let img = p.photo || 'https://via.placeholder.com/40';
+        if (p.colors?.[0]?.photos?.[0]) img = p.colors[0].photos[0];
         return `
-          <label style="display:flex; align-items:center; gap:6px; padding:5px 4px; border-bottom:1px solid #eee; font-size:0.78rem; cursor:pointer;">
+          <label style="display:flex; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #eee; font-size:0.78rem; cursor:pointer;">
             <input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${p.name}" data-price="${price}" onchange="updateAgentShareLinkPreview()">
-            <span style="flex:1; color:#212121;">${p.name}</span>
+            <img src="${img}" style="width:32px; height:32px; object-fit:cover; border-radius:4px; border:1px solid #ddd; flex-shrink:0;">
+            <span style="flex:1; color:#212121; font-weight:500;">${p.name}</span>
             <b style="color:#2e7d32;">₹${price}</b>
           </label>
         `;
@@ -1010,8 +1013,9 @@
     function copyAgentRefLink() {
       const msg = getSelectedAgentShareMessage();
       if (!msg) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      updateAgentShareLinkPreview();
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).then(() => alert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ಹೆಸರು, ರೇಟ್ & ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಕಾಪಿ ಮಾಡಿ:", msg));
+        navigator.clipboard.writeText(msg).then(() => alert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ಲಿಂಕ್ ಸೃಷ್ಟಿಯಾಗಿ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಕಾಪಿ ಮಾಡಿ:", msg));
       } else {
         prompt("ಕಾಪಿ ಮಾಡಿ:", msg);
       }
@@ -1047,8 +1051,6 @@
       const myOrders = allOrdersList.filter(o => (o.agentId || '').toUpperCase() === myCode);
       let pending = 0, unlocked = 0, reversed = 0;
 
-      // ಹೊಸ ನಿಯಮ: ಡೆಲಿವರಿ ಆಗುವವರೆಗೆ ಕಮಿಷನ್ Pending ನಲ್ಲಿ ಸೆಟ್ ಆಗುವುದಿಲ್ಲ (0).
-      // ಡೆಲಿವರಿ ಆದ ನಂತರವೇ Unlocked ಗೆ ಸೇರುತ್ತದೆ. ರಿಟರ್ನ್/ಕ್ಯಾನ್ಸಲ್ ಆದರೆ 0 ಆಗುತ್ತದೆ.
       myOrders.forEach(o => {
         const comm = Number(o.agentCommission || 0);
         const isDelivered = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
@@ -2176,7 +2178,7 @@
         pickupOtp: otp,
         agentId: refAgentCode || '',
         agentCommission: agentCommissionAmt,
-        agentStatus: 'NONE', // ಡೆಲಿವರಿ ಆದ ನಂತರವೇ ಕಮಿಷನ್ ಸೆಟ್ ಆಗುತ್ತದೆ
+        agentStatus: 'NONE',
         status: 'STEP_1',
         orderDate: orderDateStr,
         expectedDeliveryDate: deliveryDateStr,
@@ -2317,54 +2319,58 @@
       let custDistrict = cust.district || '';
       let locationLabel = [custTaluk, custDistrict].filter(Boolean).join(', ') || 'ನಿಮ್ಮ ಊರು';
       
+      let shopObj = allShopsMap[o.shopId] || {};
+      let shopLocationLabel = [shopObj.taluk, shopObj.district].filter(Boolean).join(', ') || locationLabel;
+      let shopDisplayName = o.shopName || shopObj.shopName || 'ಅಂಗಡಿ';
+
       let distanceText = `(${translations[currentLang].freeDelivery})`;
       let showCancelBtn = (status === 'STEP_1' || status === 'PENDING') && !o.isReturned;
       let isDelivered = (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED');
       let pickupOtpVal = o.returnOtp || o.pickupOtp || o.deliveryOtp || '6521';
 
-      // Amazon / Flipkart ತರಹ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್ (ಮೊದಲೇ ಫಿಕ್ಸ್ ಆಗಿರುವ ಹೆಸರುಗಳಿಲ್ಲ)
+      // Amazon / Flipkart ತರಹ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್ (ಅಂಗಡಿ ಹೆಸರು ಮರೆಮಾಚಿ ತಾಲೂಕು & ಜಿಲ್ಲೆ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ)
       let liveSteps = [];
       let routeProgress = 15;
-      let liveBannerMsg = "ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ — ಅಂಗಡಿ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.";
+      let liveBannerMsg = `ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ — ${locationLabel}`;
 
       if (status === 'CONFIRMED' || status === 'STEP_2') {
         routeProgress = 30;
-        liveBannerMsg = "✅ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ — ಅಂಗಡಿಯವರು ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿದ್ದಾರೆ.";
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${o.shopName || 'ಅಂಗಡಿ'}` });
+        liveBannerMsg = `✅ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ — ${locationLabel}`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
       } else if (status === 'PACKING' || status === 'STEP_3') {
         routeProgress = 50;
-        liveBannerMsg = "📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಲು ಬರುತ್ತಿದ್ದಾರೆ.";
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'active', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${o.shopName || 'ಅಂಗಡಿ'}` });
+        liveBannerMsg = `📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ${locationLabel}`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'active', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${locationLabel}` });
       } else if (status === 'PICKED_UP') {
         routeProgress = 65;
-        liveBannerMsg = "🛵 ಪಿಕಪ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಅಂಗಡಿಯಿಂದ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ.";
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'active', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: 'ಡೆಲಿವರಿ ಬಾಯ್ ಹತ್ತಿರ ಇದೆ' });
-      } else if (status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY') {
-        routeProgress = 85;
-        liveBannerMsg = "🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ — ಆರ್ಡರ್ ನಿಮಗೆ ಇವತ್ತು ತಲುಪುತ್ತದೆ!";
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'active', title: 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ', sub: 'ಆರ್ಡರ್ ಇವತ್ತು ತಲುಪುತ್ತದೆ' });
+        liveBannerMsg = `🛵 ಪಿಕಪ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಮುಂದೆ ಕಳಿಸಲಾಗಿದೆ (${locationLabel})`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'active', title: 'ಪಿಕಪ್ ಆಗಿದೆ, ಡೆಲಿವರಿ ಮುಂದೆ ಕಳಿಸಲಾಗಿದೆ', sub: `${locationLabel}` });
       } else if (status === 'HUB_TRANSIT' || status === 'DISPATCHED' || status === 'SHIPPED') {
         routeProgress = 75;
-        liveBannerMsg = `🚛 ${locationLabel} ಗೆ ಕಳಿಸಲಾಗಿದೆ — ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ತಲುಪುತ್ತದೆ!`;
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'active', title: `${locationLabel} ಗೆ ಕಳಿಸಲಾಗಿದೆ`, sub: `ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ತಲುಪುತ್ತದೆ (${locationLabel})` });
+        liveBannerMsg = `🚛 ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಈ ಆರ್ಡರ್ ಕಳಿಸಲಾಗಿದೆ`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ, ಡೆಲಿವರಿ ಮುಂದೆ ಕಳಿಸಲಾಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'active', title: `ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಕಳಿಸಲಾಗಿದೆ`, sub: `${locationLabel}` });
+      } else if (status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY') {
+        routeProgress = 85;
+        liveBannerMsg = `🚚 ಡೆಲಿವರಿಗೆ ಕಳಿಸಲಾಗಿದೆ — ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ!`;
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ, ಡೆಲಿವರಿ ಮುಂದೆ ಕಳಿಸಲಾಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'active', title: 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ', sub: `${locationLabel}` });
       } else if (isDelivered) {
         routeProgress = 100;
         liveBannerMsg = "🎉 ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ!";
-        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: '' });
-        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ', sub: '' });
+        liveSteps.push({ cls: 'completed', title: 'ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', sub: `${locationLabel}` });
+        liveSteps.push({ cls: 'completed', title: 'ಪಿಕಪ್ ಆಗಿದೆ, ಡೆಲಿವರಿ ಮುಂದೆ ಕಳಿಸಲಾಗಿದೆ', sub: `${locationLabel}` });
         liveSteps.push({ cls: 'completed', title: 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ', sub: o.orderDate || '' });
       } else {
-        liveSteps.push({ cls: 'active', title: 'ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ', sub: 'ಅಂಗಡಿಯವರು ಕನ್ಫರ್ಮ್ ಮಾಡಿದ ತಕ್ಷಣ ಇಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ' });
+        liveSteps.push({ cls: 'active', title: 'ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ', sub: `${locationLabel}` });
       }
 
       let ratingBoxHtml = '';
@@ -2402,6 +2408,7 @@
         `;
       }
 
+      // ರಿಟರ್ನ್ ಇದ್ದಾಗ Flipkart / Amazon ತರಹ ಲೈವ್ ರಿಟರ್ನ್ ರೋಡ್‌ಮ್ಯಾಪ್, ಅಂಗಡಿ ವಿವರ & ಪೇಮೆಂಟ್ ಸ್ಟೇಟಸ್
       let returnStatusHtml = '';
       if (o.isReturned) {
         let exchPhotosHtml = '';
@@ -2422,17 +2429,50 @@
           `;
         }
 
-        if (o.returnPaymentStatus === 'SUCCESS') {
-          returnStatusHtml = `<div style="color:green; font-weight:bold; margin-top:8px; font-size:0.85rem; background:#e8f5e9; padding:8px; border-radius:6px;">✔ ರಿಟರ್ನ್ ಯಶಸ್ವಿಯಾಗಿದೆ: ಹಣ ನಿಮ್ಮ ಯುಪಿಐಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!</div>`;
-        } else {
-          returnStatusHtml = `
-            <div style="background:#fff3e0; border:2px solid #ffb74d; border-radius:8px; padding:12px; margin-bottom:12px; font-size:0.82rem; color:#d84315; line-height:1.5;">
-              🔑 <b>ರಿಟರ್ನ್ / ಪಿಕಪ್ ಒಟಿಪಿ:</b> <span style="font-size:1.2rem; font-weight:bold; color:#d32f2f;">${pickupOtpVal}</span><br>
-              • ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ.
-              ${exchPhotosHtml}
+        let isReturnPickedUp = (o.isReturnPickedUp === true || status === 'RETURN_PICKED_UP' || o.returnPaymentStatus === 'SUCCESS');
+        let isReturnPaid = (o.returnPaymentStatus === 'SUCCESS');
+        let retProgress = isReturnPaid ? 100 : (isReturnPickedUp ? 60 : 25);
+        let retBanner = isReturnPaid
+          ? `✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್! ₹${o.refundAmount || o.totalPrice || 0} ಈ UPI ID ಗೆ (${o.customerUpiId || 'UPI'}) ಪೇಮೆಂಟ್ ಆಗಿದೆ.`
+          : (isReturnPickedUp
+              ? `🛵 ಪಿಕಪ್ ಆಗಿದೆ! 2 ರಿಂದ 3 ಗಂಟೆ ಕಾಯಿರಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.`
+              : `↩️ ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ — ಅಂಗಡಿ: ${shopDisplayName} (${shopLocationLabel})`);
+
+        returnStatusHtml = `
+          <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px; margin-bottom:12px;">
+            <h4 style="font-size:0.9rem; color:#d32f2f; margin-bottom:8px;">🔄 ಲೈವ್ ರಿಟರ್ನ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
+            <div class="live-route-box" style="background:#ffebee; border-color:#ef9a9a;">
+              <div style="font-size:0.8rem; font-weight:bold; color:#b71c1c;">${retBanner}</div>
+              <div class="live-route-bar" style="background:#ffcdd2;">
+                <div class="live-route-fill" style="width:${retProgress}%; background:#d32f2f;"></div>
+                <div class="live-truck-icon" style="left:${retProgress}%;">🚚</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#c62828; font-weight:bold;">
+                <span>📍 ${locationLabel}</span>
+                <span>🏪 ${shopDisplayName} (${shopLocationLabel})</span>
+              </div>
             </div>
-          `;
-        }
+
+            <div class="timeline">
+              <div class="t-item completed">
+                <div class="t-dot"></div>
+                <div class="t-title">ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</div>
+                <div class="t-sub">ಅಂಗಡಿ: ${shopDisplayName} — ${shopLocationLabel}</div>
+              </div>
+              <div class="t-item ${isReturnPickedUp ? 'completed' : 'active'}">
+                <div class="t-dot"></div>
+                <div class="t-title">ಪಿಕಪ್ OTP: ${pickupOtpVal}</div>
+                <div class="t-sub">${isReturnPickedUp ? 'ಪಿಕಪ್ ಆಗಿದೆ, 2 ರಿಂದ 3 ಗಂಟೆ ಕಾಯಿರಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.' : 'ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡುವಾಗ ಈ ಒಟಿಪಿ ನೀಡಿ.'}</div>
+              </div>
+              <div class="t-item ${isReturnPaid ? 'completed' : ''}">
+                <div class="t-dot"></div>
+                <div class="t-title">${isReturnPaid ? 'ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್' : 'ಪೇಮೆಂಟ್ ಬಾಕಿ'}</div>
+                <div class="t-sub">${isReturnPaid ? `UPI ID: ${o.customerUpiId || '-'} | ಹಣ: ₹${o.refundAmount || o.totalPrice || 0}` : 'ಪಿಕಪ್ ಆದ 2-3 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ.'}</div>
+              </div>
+            </div>
+            ${exchPhotosHtml}
+          </div>
+        `;
       }
 
       let deliveryTime = o.deliveredTimestamp || o.timestamp || Date.now();
@@ -2479,7 +2519,7 @@
                 <div class="live-truck-icon" style="left:${routeProgress}%;">🚚</div>
               </div>
               <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#1565c0; font-weight:bold;">
-                <span>🏪 ${o.shopName || 'ಅಂಗಡಿ'}</span>
+                <span>📍 ${shopLocationLabel}</span>
                 <span>📍 ${locationLabel}</span>
               </div>
             </div>
@@ -2549,7 +2589,7 @@
       document.getElementById('customerUpiIdInput').value = '';
       document.getElementById('lblReturnTitle').innerText = "🔄 ಆರ್ಡರ್ ರಿಟರ್ನ್ ಅರ್ಜಿ (ಉಚಿತ ರಿಟರ್ನ್)";
       document.getElementById('exchangeRefundFields').style.display = 'block';
-      document.getElementById('submitReturnConfirmBtn').innerText = "ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್";
+      document.getElementById('submitReturnConfirmBtn').innerText = "OK / ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್";
       document.getElementById('returnModal').style.display = 'flex';
     }
 

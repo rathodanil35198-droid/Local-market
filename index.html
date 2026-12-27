@@ -296,6 +296,21 @@
 </head>
 <body>
 
+  <!-- Custom Kannada App Popup Modal (Replaces browser alert/confirm/prompt URL popup) -->
+  <div id="appPopupModal" class="custom-modal" style="z-index: 1000001;">
+    <div class="custom-modal-content" style="max-width: 360px; text-align: center; padding: 20px;">
+      <div style="font-size: 1.05rem; font-weight: bold; color: var(--primary); margin-bottom: 10px;" id="appPopupTitle">🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್</div>
+      <div id="appPopupMessage" style="font-size: 0.88rem; color: #333; line-height: 1.5; white-space: pre-line; margin-bottom: 16px;"></div>
+      <div id="appPopupInputWrap" style="display: none; margin-bottom: 14px;">
+        <input type="text" id="appPopupInput" style="width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.85rem;">
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button id="appPopupCancelBtn" style="flex: 1; padding: 10px; background: #e0e0e0; color: #333; border: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer; display: none;">ರದ್ದುಮಾಡಿ</button>
+        <button id="appPopupOkBtn" style="flex: 1; padding: 10px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer;">OK</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Server Down Overlay -->
   <div id="serverDownOverlay">
     <div style="background:#fff; color:#333; padding:25px; border-radius:12px; max-width:350px; width:100%;">
@@ -451,7 +466,7 @@
       <div id="variantSection" style="margin-top: 10px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <label style="font-size: 0.8rem; font-weight: bold;" id="lblVariantTitle">ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ</label>
-          <span style="font-size:0.75rem; color:#2874f0; font-weight:bold; cursor:pointer;" onclick="alert('Size Chart: ನಿಮ್ಮ ದೇಹದಳತೆಗೆ ಸರಿಯಾದ ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ.')">Size Chart</span>
+          <span style="font-size:0.75rem; color:#2874f0; font-weight:bold; cursor:pointer;" onclick="showAppAlert('Size Chart: ನಿಮ್ಮ ದೇಹದಳತೆಗೆ ಸರಿಯಾದ ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ.')">Size Chart</span>
         </div>
         <div class="variant-container" id="variantOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
       </div>
@@ -494,7 +509,7 @@
     <p style="color:#ccc; font-size:0.8rem; margin-top:10px;">ಮುಚ್ಚಲು ಎಲ್ಲಿಯಾದರೂ ಟಚ್ ಮಾಡಿ</p>
   </div>
 
-  <!-- CHECKOUT SCREEN (2-STEP FLOW: STEP 1 ADDRESS ONLY -> STEP 2 UPI / COD PAYMENT) -->
+  <!-- CHECKOUT SCREEN (2-STEP FLOW: STEP 1 ADDRESS ONLY -> DOUBLE CONFIRM -> STEP 2 UPI / COD PAYMENT) -->
   <div id="checkoutScreen" class="screen">
     <div class="screen-header">
       <span class="back-btn" onclick="handleCheckoutBack()">←</span>
@@ -507,18 +522,27 @@
         <h4 style="font-size: 0.92rem; color: var(--primary); margin-bottom:10px;" id="lblDeliveryAddrTitle">📍 ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸ:</h4>
         
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" id="custName" placeholder="ಗ್ರಾಹಕರ ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="custName" placeholder="ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="custFullName" placeholder="ಫುಲ್ ನೇಮ್ (Full Name)" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
           <input type="tel" id="custPhone" placeholder="ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" id="custPincode" placeholder="ಪಿನ್ ಕೋಡ್" maxlength="6" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-          <input type="text" id="custDistrict" placeholder="ಜಿಲ್ಲೆ ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" id="custTaluk" placeholder="ತಾಲೂಕು ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
           <input type="text" id="custVillage" placeholder="ಊರು / ಗ್ರಾಮ" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <input type="text" id="custDistrict" placeholder="ಜಿಲ್ಲೆ ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="custTaluk" placeholder="ತಾಲೂಕ್ ಹೆಸರು" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <input type="text" id="custPincode" placeholder="ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್" maxlength="6" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="custPostOfficePincode" placeholder="ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್" maxlength="6" style="padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        </div>
+
+        <div style="margin-bottom:8px;">
+          <input type="text" id="custPostOfficeVillage" placeholder="ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು (Post Office Village)" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
         </div>
 
         <select id="custLandmarkOption" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem; margin-bottom:10px;">
@@ -537,7 +561,7 @@
         <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ</button>
       </div>
 
-      <!-- STEP 2: PAYMENT PAGE (HIDDEN UNTIL ADDRESS OK IS CLICKED) -->
+      <!-- STEP 2: PAYMENT PAGE (HIDDEN UNTIL ADDRESS OK & DOUBLE CONFIRM) -->
       <div id="checkoutStep2Payment" style="display:none;">
         <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
           <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom:6px;">💰 ಬೆಲೆ ವಿವರಗಳು:</h4>
@@ -791,6 +815,44 @@
   </div>
 
   <script>
+    /* ಶುದ್ಧ ಕನ್ನಡದ ಕಸ್ಟಮ್ ಪಾಪ್-ಅಪ್ ಫಂಕ್ಷನ್‌ಗಳು (ಇಂಗ್ಲಿಷ್ URL ಪಾಪ್-ಅಪ್ ಬದಲಿಗೆ) */
+    function showAppAlert(msg, onOk) {
+      const modal = document.getElementById('appPopupModal');
+      document.getElementById('appPopupTitle').innerText = '🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್';
+      document.getElementById('appPopupMessage').innerText = msg;
+      document.getElementById('appPopupInputWrap').style.display = 'none';
+      const cancelBtn = document.getElementById('appPopupCancelBtn');
+      const okBtn = document.getElementById('appPopupOkBtn');
+      cancelBtn.style.display = 'none';
+      okBtn.innerText = 'OK';
+      okBtn.onclick = () => {
+        modal.style.display = 'none';
+        if (typeof onOk === 'function') onOk();
+      };
+      modal.style.display = 'flex';
+    }
+
+    function showAppConfirm(msg, onConfirm, onCancel) {
+      const modal = document.getElementById('appPopupModal');
+      document.getElementById('appPopupTitle').innerText = '🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್';
+      document.getElementById('appPopupMessage').innerText = msg;
+      document.getElementById('appPopupInputWrap').style.display = 'none';
+      const cancelBtn = document.getElementById('appPopupCancelBtn');
+      const okBtn = document.getElementById('appPopupOkBtn');
+      cancelBtn.style.display = 'inline-block';
+      cancelBtn.innerText = 'ರದ್ದುಮಾಡಿ';
+      okBtn.innerText = 'OK / ಹೌದು';
+      okBtn.onclick = () => {
+        modal.style.display = 'none';
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      cancelBtn.onclick = () => {
+        modal.style.display = 'none';
+        if (typeof onCancel === 'function') onCancel();
+      };
+      modal.style.display = 'flex';
+    }
+
     let allProducts = [];
     let allShopsMap = {};
     let allOrdersList = [];
@@ -1006,7 +1068,7 @@
       const upiId = document.getElementById('agUpiInput').value.trim();
 
       if (!name || phone.length < 10 || !district || !taluk || !pincode || !village || !upiId) {
-        alert("ದಯವಿಟ್ಟು ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಪಿನ್ ಕೋಡ್, ಊರು ಮತ್ತು UPI ID ನಮೂದಿಸಿ.");
+        showAppAlert("ದಯವಿಟ್ಟು ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಪಿನ್ ಕೋಡ್, ಊರು ಮತ್ತು UPI ID ನಮೂದಿಸಿ.");
         return;
       }
 
@@ -1029,24 +1091,24 @@
       } catch(e) { console.log(e); }
 
       loadAgentProfileToUI();
-      alert(`✅ ಏಜೆಂಟ್ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ Agent ID: ${agentCode}`);
+      showAppAlert(`✅ ಏಜೆಂಟ್ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ Agent ID: ${agentCode}`);
       switchAgentTab('share');
     }
 
     function copyAgentRefLink() {
       const msg = getSelectedAgentShareMessage();
-      if (!msg) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      if (!msg) { showAppAlert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
       updateAgentShareLinkPreview();
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).then(() => alert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ಲಿಂಕ್ ಸೃಷ್ಟಿಯಾಗಿ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => prompt("ಕಾಪಿ ಮಾಡಿ:", msg));
+        navigator.clipboard.writeText(msg).then(() => showAppAlert("✅ ಆಯ್ಕೆ ಮಾಡಿದ ವಸ್ತುಗಳ ಲಿಂಕ್ ಸೃಷ್ಟಿಯಾಗಿ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => showAppAlert("ಈ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:\n" + msg));
       } else {
-        prompt("ಕಾಪಿ ಮಾಡಿ:", msg);
+        showAppAlert("ಈ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:\n" + msg);
       }
     }
 
     function shareAgentLinkOnWhatsApp() {
       const msg = getSelectedAgentShareMessage();
-      if (!msg) { alert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
+      if (!msg) { showAppAlert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -1077,7 +1139,7 @@
       myOrders.forEach(o => {
         const comm = Number(o.agentCommission || 0);
         const isDelivered = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
-        if (o.isReturned || o.isCancelled) {
+        if (o.isReturned || o.isCancelled || (o.status || '').toUpperCase() === 'CANCELLED_BY_DELIVERY_BOY') {
           reversed += comm;
         } else if (isDelivered) {
           unlocked += comm;
@@ -1099,8 +1161,9 @@
       } else {
         myOrders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         listEl.innerHTML = myOrders.map(o => {
-          const isDel = (o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'COMPLETED');
-          if (o.isReturned || o.isCancelled) {
+          const st = (o.status || '').toUpperCase();
+          const isDel = (st === 'DELIVERED' || st === 'STEP_4' || st === 'COMPLETED');
+          if (o.isReturned || o.isCancelled || st === 'CANCELLED_BY_DELIVERY_BOY') {
             return `
               <div style="border:1px solid #e0e0e0; border-radius:6px; padding:8px; margin-bottom:6px; background:#fff;">
                 <div style="font-weight:bold; color:#212121;">${o.productName || 'Order'}</div>
@@ -1143,14 +1206,14 @@
     function requestAgentWithdraw() {
       const saved = JSON.parse(localStorage.getItem('my_agent_profile') || '{}');
       if (!saved.code) {
-        alert("ಮೊದಲು ಲಾಗಿನ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ.");
+        showAppAlert("ಮೊದಲು ಲಾಗಿನ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ.");
         switchAgentTab('login');
         return;
       }
       const unlockedText = document.getElementById('agUnlockedAmt').innerText.replace('₹', '');
       const amount = Number(unlockedText || 0);
       if (amount < 1000) {
-        alert("ಸಾರಿ! ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ. ನಿಮ್ಮ Unlocked ಮೊತ್ತ: ₹" + amount);
+        showAppAlert("ಸಾರಿ! ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ. ನಿಮ್ಮ Unlocked ಮೊತ್ತ: ₹" + amount);
         return;
       }
       document.getElementById('agWithdrawFormBox').style.display = 'block';
@@ -1163,11 +1226,11 @@
       const amount = Number(unlockedText || 0);
 
       if (amount < 1000) {
-        alert("ಸಾರಿ! ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ.");
+        showAppAlert("ಸಾರಿ! ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ.");
         return;
       }
       if (!upiId && !agWithdrawQrBase64) {
-        alert("ದಯವಿಟ್ಟು UPI ID ನಮೂದಿಸಿ ಅಥವಾ QR ಕೋಡ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.");
+        showAppAlert("ದಯವಿಟ್ಟು UPI ID ನಮೂದಿಸಿ ಅಥವಾ QR ಕೋಡ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.");
         return;
       }
 
@@ -1185,9 +1248,9 @@
         document.getElementById('agWithdrawFormBox').style.display = 'none';
         agWithdrawQrBase64 = '';
         document.getElementById('agWithdrawQrPreview').style.display = 'none';
-        alert(`✅ ₹${amount} ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಮಾಸ್ಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!\n12 ಗಂಟೆಗಳ ಒಳಗೆ ನಿಮ್ಮ ಖಾತೆಗೆ ಹಣ ಜಮಾ ಆಗುತ್ತದೆ.`);
+        showAppAlert(`✅ ₹${amount} ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಮಾಸ್ಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!\n12 ಗಂಟೆಗಳ ಒಳಗೆ ನಿಮ್ಮ ಖಾತೆಗೆ ಹಣ ಜಮಾ ಆಗುತ್ತದೆ.`);
       } catch(e) {
-        alert("Error: " + e.message);
+        showAppAlert("Error: " + e.message);
       }
     }
 
@@ -1280,7 +1343,7 @@
       const landmark = document.getElementById('custLandmarkOption').value;
 
       if (!name || !phone || !pincode || !district || !taluk || !village || !landmark) {
-        alert("ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸವನ್ನು (ಹೆಸರು, ಫೋನ್, ವಿಳಾಸ ಇತ್ಯಾದಿ) ಸಂಪೂರ್ಣವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
+        showAppAlert("ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸವನ್ನು (ಹೆಸರು, ಫೋನ್, ವಿಳಾಸ ಇತ್ಯಾದಿ) ಸಂಪೂರ್ಣವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
         return false;
       }
       return true;
@@ -1291,7 +1354,7 @@
       const phone = document.getElementById('loginCustPhone').value.trim();
 
       if (!name || phone.length < 10) {
-        alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ.");
+        showAppAlert("ದಯವಿಟ್ಟು ಸರಿಯಾದ ಹೆಸರು ಮತ್ತು 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ನಮೂದಿಸಿ.");
         return;
       }
 
@@ -1310,7 +1373,7 @@
         }, { merge: true });
       } catch(e) { console.log(e); }
 
-      alert(`🎉 ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ: ${customerId}`);
+      showAppAlert(`🎉 ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ: ${customerId}`);
       document.getElementById('customerLoginOverlay').style.display = 'none';
       loadSavedAddress();
     }
@@ -1334,7 +1397,7 @@
         }
         deferredPrompt = null;
       } else {
-        alert("ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಬ್ರೌಸರ್ ಮೇಲಿರುವ ಮೂರು ಚುಕ್ಕೆಗಳ (⋮) ಮೆನು ಕ್ಲಿಕ್ ಮಾಡಿ 'Install app' ಅಥವಾ 'Add to Home screen' ಆಯ್ಕೆಮಾಡಿ.");
+        showAppAlert("ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಬ್ರೌಸರ್ ಮೇಲಿರುವ ಮೂರು ಚುಕ್ಕೆಗಳ (⋮) ಮೆನು ಕ್ಲಿಕ್ ಮಾಡಿ 'Install app' ಅಥವಾ 'Add to Home screen' ಆಯ್ಕೆಮಾಡಿ.");
       }
     }
 
@@ -1574,7 +1637,8 @@
       let matchingOrders = allOrdersList.filter(o =>
         (o.productName || "").toLowerCase().includes((prod.name || "").toLowerCase()) &&
         o.paymentStatus !== 'FAILED' &&
-        !o.isCancelled
+        !o.isCancelled &&
+        (o.status || '').toUpperCase() !== 'CANCELLED_BY_DELIVERY_BOY'
       );
       let totalBought = matchingOrders.length;
       let totalReturned = matchingOrders.filter(o => o.isReturned === true).length;
@@ -1985,7 +2049,7 @@
       let nextQty = productQty + val;
       if (nextQty < 1) nextQty = 1;
       if (nextQty > maxStock) {
-        alert(`ಈ ವಸ್ತುವಿನ ಗರಿಷ್ಠ ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ ${maxStock} ಪೀಸ್ ಮಾತ್ರ.`);
+        showAppAlert(`ಈ ವಸ್ತುವಿನ ಗರಿಷ್ಠ ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ ${maxStock} ಪೀಸ್ ಮಾತ್ರ.`);
         nextQty = maxStock;
       }
       productQty = nextQty;
@@ -2001,7 +2065,7 @@
       if (isExchangeActionMode && selectedProduct) {
         let newItemTotal = getAdjustedPrice(selectedProduct.price) * productQty;
         if (newItemTotal > exchangeBudgetPrice) {
-          alert(`⚠️ ಈ ರೇಟು ಜಾಸ್ತಿ ಇದೆ! ನಿಮ್ಮ ಹಳೆಯ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${exchangeBudgetPrice} ಇದೆ, ಆದರೆ ಈ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${newItemTotal} ಆಗಿದೆ. ದಯವಿಟ್ಟು ₹${exchangeBudgetPrice} ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ರೇಟಿನ ವಸ್ತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ.`);
+          showAppAlert(`⚠️ ಈ ರೇಟು ಜಾಸ್ತಿ ಇದೆ! ನಿಮ್ಮ ಹಳೆಯ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${exchangeBudgetPrice} ಇದೆ, ಆದರೆ ಈ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${newItemTotal} ಆಗಿದೆ. ದಯವಿಟ್ಟು ₹${exchangeBudgetPrice} ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ರೇಟಿನ ವಸ್ತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ.`);
           return;
         }
       }
@@ -2021,29 +2085,47 @@
       history.pushState({ page: 'checkout' }, '', '');
     }
 
+    /* 2-ಹಂತದ ವಿಳಾಸ + ಡಬಲ್ ಕನ್ಫರ್ಮ್ */
     function proceedToPaymentStep() {
       const name = document.getElementById('custName').value.trim();
+      const fullName = document.getElementById('custFullName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
-      const pincode = document.getElementById('custPincode').value.trim();
+      const village = document.getElementById('custVillage').value.trim();
       const district = document.getElementById('custDistrict').value.trim();
       const taluk = document.getElementById('custTaluk').value.trim();
-      const village = document.getElementById('custVillage').value.trim();
+      const pincode = document.getElementById('custPincode').value.trim();
+      const postOfficePincode = document.getElementById('custPostOfficePincode').value.trim();
+      const postOfficeVillage = document.getElementById('custPostOfficeVillage').value.trim();
       const landmark = document.getElementById('custLandmarkOption').value;
 
-      if (!name || !phone || !pincode || !district || !taluk || !village || !landmark) {
-        alert("ದಯವಿಟ್ಟು ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್, ಪಿನ್ ಕೋಡ್, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಊರು ಮತ್ತು ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಅನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
+      if (!name || !fullName || !phone || !pincode || !postOfficePincode || !postOfficeVillage || !district || !taluk || !village || !landmark) {
+        showAppAlert("ದಯವಿಟ್ಟು ಹೆಸರು, ಫುಲ್ ನೇಮ್, ಮೊಬೈಲ್ ನಂಬರ್, ಊರು, ಜಿಲ್ಲೆ, ತಾಲೂಕ್, ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್, ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ & ಊರು ಮತ್ತು ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಅನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
         return;
       }
 
-      localStorage.setItem('customer_phone_key', phone);
-      localStorage.setItem('customer_saved_address', JSON.stringify({ name, phone, village, district, taluk, pincode, landmark }));
+      const confirmMsg =
+        `ಈ ವಿಳಾಸ ಸರಿಯಾಗಿದೆಯೇ? ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಕನ್ಫರ್ಮ್ ಮಾಡಿ:\n\n` +
+        `👤 ಹೆಸರು: ${name} (${fullName})\n` +
+        `📱 ಮೊಬೈಲ್: ${phone}\n` +
+        `🏠 ಊರು: ${village}\n` +
+        `📍 ತಾಲೂಕ್: ${taluk} (ಪಿನ್: ${pincode})\n` +
+        `📮 ಪೋಸ್ಟ್ ಆಫೀಸ್: ${postOfficeVillage} (ಪಿನ್: ${postOfficePincode})\n` +
+        `🗺️ ಜಿಲ್ಲೆ: ${district}\n` +
+        `🏫 ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್: ${landmark}`;
 
-      document.getElementById('checkoutStep1Address').style.display = 'none';
-      document.getElementById('checkoutStep2Payment').style.display = 'block';
-      document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].paymentMethodTitle;
-      updateCheckoutTotals();
-      const checkoutEl = document.getElementById('checkoutScreen');
-      if (checkoutEl) checkoutEl.scrollTop = 0;
+      showAppConfirm(confirmMsg, () => {
+        localStorage.setItem('customer_phone_key', phone);
+        localStorage.setItem('customer_saved_address', JSON.stringify({
+          name, fullName, phone, village, district, taluk, pincode, postOfficePincode, postOfficeVillage, landmark
+        }));
+
+        document.getElementById('checkoutStep1Address').style.display = 'none';
+        document.getElementById('checkoutStep2Payment').style.display = 'block';
+        document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].paymentMethodTitle;
+        updateCheckoutTotals();
+        const checkoutEl = document.getElementById('checkoutScreen');
+        if (checkoutEl) checkoutEl.scrollTop = 0;
+      });
     }
 
     function handleCheckoutBack() {
@@ -2059,21 +2141,26 @@
 
     async function initiateOrderProcess() {
       const name = document.getElementById('custName').value.trim();
+      const fullName = document.getElementById('custFullName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const pincode = document.getElementById('custPincode').value.trim();
+      const postOfficePincode = document.getElementById('custPostOfficePincode').value.trim();
+      const postOfficeVillage = document.getElementById('custPostOfficeVillage').value.trim();
       const district = document.getElementById('custDistrict').value.trim();
       const taluk = document.getElementById('custTaluk').value.trim();
       const village = document.getElementById('custVillage').value.trim();
       const landmark = document.getElementById('custLandmarkOption').value;
       const paymentMode = document.getElementById('selectedPaymentMode').value;
 
-      if (!name || !phone || !pincode || !district || !taluk || !village || !landmark) {
-        alert("ದಯವಿಟ್ಟು ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್, ಪಿನ್ ಕೋಡ್, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಊರು ಮತ್ತು ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಅನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
+      if (!name || !fullName || !phone || !pincode || !postOfficePincode || !postOfficeVillage || !district || !taluk || !village || !landmark) {
+        showAppAlert("ದಯವಿಟ್ಟು ಹೆಸರು, ಫುಲ್ ನೇಮ್, ಮೊಬೈಲ್ ನಂಬರ್, ಊರು, ಜಿಲ್ಲೆ, ತಾಲೂಕ್, ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್, ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ & ಊರು ಮತ್ತು ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಅನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
         return;
       }
 
       localStorage.setItem('customer_phone_key', phone);
-      localStorage.setItem('customer_saved_address', JSON.stringify({ name, phone, village, district, taluk, pincode, landmark }));
+      localStorage.setItem('customer_saved_address', JSON.stringify({
+        name, fullName, phone, village, district, taluk, pincode, postOfficePincode, postOfficeVillage, landmark
+      }));
 
       let adjustedUnitPrice = getAdjustedPrice(selectedProduct.price);
       let basePrice = adjustedUnitPrice * productQty;
@@ -2119,7 +2206,7 @@
 
         saveOrderWithProof('EXCHANGE_SUCCESS', "ಲೋಕಲ್ / ಕೊರಿಯರ್ ಡೆಲಿವರಿ", 'EXCHANGE', 0, grandTotal, '', '', (createdOrder) => {
           clearExchangeMode();
-          alert("🎉 ನಿಮ್ಮ ಎಕ್ಸ್ಚೇಂಜ್ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
+          showAppAlert("🎉 ನಿಮ್ಮ ಎಕ್ಸ್ಚೇಂಜ್ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
           openOrderDetails(createdOrder);
         });
         return;
@@ -2128,18 +2215,18 @@
       if (paymentMode === 'UPI') {
         const txnId = document.getElementById('upiTxnIdInput').value.trim();
         if (!txnId && !paymentProofBase64) {
-          alert("⚠️ ದಯವಿಟ್ಟು 'ಈಗಲೇ ಪಾವತಿಸಿ' ಬಟನ್ ಒತ್ತಿ ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಹಣ ಪಾವತಿಸಿ, ನಂತರ ನಿಮ್ಮ 12 ಅಂಕಿಯ UPI Transaction ID (UTR) ಬರೆಯಿರಿ ಅಥವಾ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ!");
+          showAppAlert("⚠️ ದಯವಿಟ್ಟು 'ಈಗಲೇ ಪಾವತಿಸಿ' ಬಟನ್ ಒತ್ತಿ ಅಥವಾ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಹಣ ಪಾವತಿಸಿ, ನಂತರ ನಿಮ್ಮ 12 ಅಂಕಿಯ UPI Transaction ID (UTR) ಬರೆಯಿರಿ ಅಥವಾ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ!");
           return;
         }
 
         saveOrderWithProof('SUCCESS', "ಉಚಿತ ಡೆಲಿವರಿ", 'UPI', 0, grandTotal, txnId, paymentProofBase64, (createdOrder) => {
-          alert("🎉 ನಿಮ್ಮ UPI ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
+          showAppAlert("🎉 ನಿಮ್ಮ UPI ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
           openOrderDetails(createdOrder);
         });
 
       } else {
         saveOrderWithProof('COD_PENDING', "ಉಚಿತ ಡೆಲಿವರಿ", paymentMode, 0, grandTotal, '', '', (createdOrder) => {
-          alert("🎉 ನಿಮ್ಮ COD ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
+          showAppAlert("🎉 ನಿಮ್ಮ COD ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
           openOrderDetails(createdOrder);
         });
       }
@@ -2158,9 +2245,12 @@
 
     async function saveOrderWithProof(paymentStatusVal, distanceVal, paymentModeVal, deliveryFeeVal, grandTotalVal, txnId, proofPhoto, callback) {
       const name = document.getElementById('custName').value.trim();
+      const fullName = document.getElementById('custFullName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const village = document.getElementById('custVillage').value.trim();
       const pincode = document.getElementById('custPincode').value.trim();
+      const postOfficePincode = document.getElementById('custPostOfficePincode').value.trim();
+      const postOfficeVillage = document.getElementById('custPostOfficeVillage').value.trim();
       const taluk = document.getElementById('custTaluk').value.trim();
       const district = document.getElementById('custDistrict').value.trim();
       const landmark = document.getElementById('custLandmarkOption').value;
@@ -2169,6 +2259,7 @@
       let finalPhoto = selectedColorPhoto || selectedProduct.photo;
       let shop = allShopsMap[selectedProduct.shopId];
       let otp = Math.floor(1000 + Math.random() * 9000).toString();
+      let cancelOtp = Math.floor(1000 + Math.random() * 9000).toString();
       let orderId = 'OD' + Math.floor(100000000000 + Math.random() * 900000000000);
 
       let now = new Date();
@@ -2198,13 +2289,14 @@
         distanceKm: distanceVal,
         shopId: selectedProduct.shopId,
         shopName: shop ? shop.shopName : "Store",
-        customer: { name, phone, village, pincode, taluk, district, landmark },
+        customer: { name, fullName, phone, village, pincode, postOfficePincode, postOfficeVillage, taluk, district, landmark },
         returnPolicy: selectedProduct.returnPolicy || 'RETURN_AVAILABLE',
         paymentMode: paymentModeVal,
         paymentStatus: paymentStatusVal,
         upiTransactionId: txnId || '',
         paymentProofPhoto: proofPhoto || '',
         deliveryOtp: otp,
+        cancelOtp: cancelOtp,
         returnOtp: otp,
         pickupOtp: otp,
         agentId: refAgentCode || '',
@@ -2225,11 +2317,11 @@
         }
         let createdOrder = { id: orderId, ...orderData };
         if (callback) callback(createdOrder);
-      } catch(e) { alert("Error: " + e.message); }
+      } catch(e) { showAppAlert("Error: " + e.message); }
     }
 
     async function cancelCustomerOrder(orderDocId) {
-      if (confirm("ಖಂಡಿತವಾಗಿ ಈ ಆರ್ಡರ್ ಅನ್ನು ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ?")) {
+      showAppConfirm("ಖಂಡಿತವಾಗಿ ಈ ಆರ್ಡರ್ ಅನ್ನು ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ?", async () => {
         try {
           const newOtp = Math.floor(1000 + Math.random() * 9000).toString();
           await window.updateDoc(window.doc(window.db, "orders", orderDocId), {
@@ -2239,10 +2331,10 @@
             cancelReason: 'ಗ್ರಾಹಕರಿಂದ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲಾಗಿದೆ',
             agentStatus: 'REVERSED'
           });
-          alert("✅ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲಾಗಿದೆ.");
+          showAppAlert("✅ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲಾಗಿದೆ.");
           openMyOrdersScreen();
-        } catch(e) { alert("Error: " + e.message); }
-      }
+        } catch(e) { showAppAlert("Error: " + e.message); }
+      });
     }
 
     function openMyOrdersScreen() {
@@ -2267,14 +2359,17 @@
             let dateStr = o.orderDate ? `📅 ${o.orderDate}` : '';
             let expDelivery = o.expectedDeliveryDate ? `<br>🚚 ${o.expectedDeliveryDate}` : '';
             let st = (o.status || '').toUpperCase();
-            let isCanc = o.isCancelled === true || st === 'CANCELLED' || st === 'CANCELED';
+            let isCanc = o.isCancelled === true || st === 'CANCELLED' || st === 'CANCELED' || st === 'CANCELLED_BY_DELIVERY_BOY';
+            let isTomBlock = (o.tomorrowDelivery === true || o.tomorrowBlocked === true || !!o.scheduledForDate);
             let statusText = isCanc
               ? `<span style="color:#d32f2f;">(❌ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ / Cancelled)</span>`
               : (o.isReturned
                 ? `(↩ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ | Return / Exchange)`
                 : (st === 'DELIVERED' || st === 'STEP_4' || st === 'COMPLETED'
                   ? `<span style="color:#2e7d32;">(✔ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗಿದೆ / Delivered)</span>`
-                  : `(ಸ್ಥಿತಿ / Status: ${o.status || 'Order Placed'})`));
+                  : (isTomBlock
+                    ? `<span style="color:#e65100;">(📅 ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ)</span>`
+                    : `(ಸ್ಥಿತಿ / Status: ${o.status || 'Order Placed'})`)));
             return `
               <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;" onclick='openOrderDetails(${JSON.stringify(o)})'>
                 <div style="display:flex; gap:10px; align-items:center;">
@@ -2345,12 +2440,12 @@
           });
         }
 
-        alert(`⭐ ಧನ್ಯವಾದಗಳು! ನೀವು ${chosenStarRating} ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ನೀಡಿದ್ದೀರಿ.`);
+        showAppAlert(`⭐ ಧನ್ಯವಾದಗಳು! ನೀವು ${chosenStarRating} ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ನೀಡಿದ್ದೀರಿ.`);
         orderObj.customerRatingStars = chosenStarRating;
         orderObj.customerRatingComment = comment;
         openOrderDetails(orderObj);
       } catch(e) {
-        alert("Error: " + e.message);
+        showAppAlert("Error: " + e.message);
       }
     }
 
@@ -2358,7 +2453,8 @@
       activeTrackingOrderId = o.id || o.orderId;
       const content = document.getElementById('orderDetailsContent');
       let status = (o.status || 'STEP_1').toUpperCase();
-      let isCancelledOrder = (o.isCancelled === true || status === 'CANCELLED' || status === 'CANCELED');
+      let isCancelledOrder = (o.isCancelled === true || status === 'CANCELLED' || status === 'CANCELED' || status === 'CANCELLED_BY_DELIVERY_BOY');
+      let isTomorrowBlocked = (o.tomorrowDelivery === true || o.tomorrowBlocked === true || !!o.scheduledForDate);
       let cust = o.customer || {};
       let custTaluk = cust.taluk || '';
       let custDistrict = cust.district || '';
@@ -2376,16 +2472,18 @@
       let showCancelBtn = (status === 'STEP_1' || status === 'PENDING') && !o.isReturned && !isCancelledOrder;
       let isDelivered = (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED') && !isCancelledOrder;
       let isLocalDeliveryToday = (status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY' || status === 'OUT_FOR_DELIVERY' || status === 'TODAY' || o.isLocalDelivery === true);
-      let isTomorrowDispatch = (status === 'HUB_TRANSIT' || status === 'DISPATCHED' || status === 'SHIPPED' || status === 'TOMORROW' || o.deliveryTomorrow === true);
+      let isInTransitToTaluk = (status === 'IN_TRANSIT_TO_TALUK' || status === 'HUB_TRANSIT' || status === 'DISPATCHED' || status === 'SHIPPED' || status === 'TOMORROW' || o.deliveryTomorrow === true);
 
       let pickupOtpVal = o.returnOtp || o.pickupOtp || o.deliveryOtp || '6521';
+      let cancelOtpVal = o.cancelOtp || String((parseInt((o.deliveryOtp || '4821'), 10) + 1379) % 9000 + 1000);
 
-      // ಹಂತಗಳ ಮಟ್ಟ (Step Level: 1 to 6) — Flipkart / Amazon ತರಹ ಪೂರ್ಣ ರೋಡ್‌ಮ್ಯಾಪ್
+      // ಹಂತಗಳ ಮಟ್ಟ (Step Level: 1 to 7) — Flipkart / Amazon ತರಹ ಪೂರ್ಣ ರೋಡ್‌ಮ್ಯಾಪ್
+      // STEP_1 -> STEP_2 -> STEP_3 -> PICKED_UP -> IN_TRANSIT_TO_TALUK -> OUT_FOR_DELIVERY / LOCAL_DELIVERY -> DELIVERED
       let stepLevel = 1;
       if (status === 'CONFIRMED' || status === 'STEP_2') stepLevel = 2;
       else if (status === 'PACKING' || status === 'PACKED' || status === 'STEP_3') stepLevel = 3;
       else if (status === 'PICKED_UP') stepLevel = 4;
-      else if (isTomorrowDispatch) stepLevel = 5;
+      else if (isInTransitToTaluk || isTomorrowBlocked) stepLevel = 5;
       else if (isLocalDeliveryToday) stepLevel = 6;
       else if (isDelivered) stepLevel = 7;
 
@@ -2416,7 +2514,7 @@
             cls: 'cancelled',
             kn: 'ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ',
             en: 'Order Cancelled',
-            sub: `${o.cancelReason || 'ಡೆಲಿವರಿ ಬಾಯ್ / ಗ್ರಾಹಕರಿಂದ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ | Cancelled by user/delivery'} | 📍 ${shopLocationLabel}`
+            sub: `${o.cancelReason || 'ಡೆಲಿವರಿ ಬಾಯ್ / ಮ್ಯಾನೇಜರ್ ಅಥವಾ ಗ್ರಾಹಕರಿಂದ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ | Cancelled'} | 📍 ${shopLocationLabel}`
           }
         ];
       } else {
@@ -2431,14 +2529,18 @@
           liveBannerMsg = `🛵 ಪಿಕಪ್ ಆಗಿ ಕಳುಹಿಸಲಾಗಿದೆ | Picked Up & Shipped — ${shopLocationLabel} ➝ ${locationLabel}`;
         } else if (stepLevel === 5) {
           routeProgress = 75;
-          liveBannerMsg = `🚛 ನಾಳೆ ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಬರುತ್ತದೆ | In Transit (Arriving Tomorrow)`;
+          liveBannerMsg = isTomorrowBlocked
+            ? `📅 ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ${o.scheduledForDate ? ' (' + o.scheduledForDate + ')' : ''} | Scheduled for Tomorrow`
+            : `🚛 ಮುಂದಿನ ಹಬ್ / ${custTaluk || locationLabel} ತಾಲೂಕಿಗೆ ಬರುತ್ತಿದೆ | In Transit to Taluk`;
         } else if (stepLevel === 6) {
           routeProgress = 90;
           barColor = '#2e7d32';
           boxBg = '#e8f5e9';
           boxBorder = '#a5d6a7';
           textCol = '#1b5e20';
-          liveBannerMsg = `🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ! | Out for Delivery Today — ${locationLabel}`;
+          liveBannerMsg = isTomorrowBlocked
+            ? `📅 ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ${o.scheduledForDate ? ' (' + o.scheduledForDate + ')' : ''} | Scheduled for Tomorrow`
+            : `🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ! | Out for Delivery Today — ${locationLabel}`;
         } else if (stepLevel === 7) {
           routeProgress = 100;
           barColor = '#2e7d32';
@@ -2454,61 +2556,70 @@
           {
             cls: getCls(1),
             kn: 'ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
-            en: 'Order Placed',
+            en: 'Order Placed (STEP_1)',
             sub: `📅 ${o.orderDate || ''} | 🏪 ${shopDisplayName} (${shopLocationLabel})`
           },
           {
             cls: getCls(2),
             kn: 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ',
-            en: 'Order Confirmed',
+            en: 'Order Confirmed (STEP_2)',
             sub: `📍 ${shopLocationLabel}`
           },
           {
             cls: getCls(3),
             kn: 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ',
-            en: 'Packed & Ready to Ship',
+            en: 'Packed & Ready to Ship (STEP_3)',
             sub: `📍 ${shopLocationLabel}`
           },
           {
             cls: getCls(4),
             kn: 'ಪಿಕಪ್ ಮಾಡಿ ಕಳುಹಿಸಲಾಗಿದೆ',
-            en: 'Picked Up & Shipped',
+            en: 'Picked Up & Shipped (PICKED_UP)',
             sub: `📍 ${shopLocationLabel} ➝ ${locationLabel}`
           },
           {
             cls: getCls(5),
-            kn: `ತಲುಪುವ ಮಾರ್ಗದಲ್ಲಿದೆ (${custTaluk || locationLabel})`,
-            en: 'In Transit / Arriving Tomorrow',
+            kn: `ಮುಂದಿನ ಹಬ್ / ತಾಲೂಕಿಗೆ ಮಾರ್ಗದಲ್ಲಿದೆ (${custTaluk || locationLabel})`,
+            en: 'In Transit to Taluk (IN_TRANSIT_TO_TALUK)',
             sub: `📍 ಈಗಿನ ಸ್ಥಳ / Current Location: ${o.currentLocation || locationLabel}`
           },
           {
             cls: getCls(6),
-            kn: 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ',
-            en: 'Out for Delivery Today',
-            sub: `📞 ${deliveryBoyName}: ${deliveryBoyPhone}`
+            kn: isTomorrowBlocked ? 'ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ' : 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ',
+            en: isTomorrowBlocked ? 'Delivery Scheduled Tomorrow' : 'Out for Delivery Today (OUT_FOR_DELIVERY)',
+            sub: isTomorrowBlocked ? `📅 ${o.scheduledForDate || 'ನಾಳೆ / Tomorrow'}` : `📞 ${deliveryBoyName}: ${deliveryBoyPhone}`
           },
           {
             cls: (stepLevel === 7 ? 'completed' : 'pending'),
             kn: 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ',
-            en: 'Delivered Successfully',
+            en: 'Delivered Successfully (DELIVERED)',
             sub: stepLevel === 7 ? `✅ ${o.expectedDeliveryDate || o.orderDate || ''}` : `🚚 ನಿರೀಕ್ಷಿತ / Expected: ${o.expectedDeliveryDate || '1-2 Days'}`
           }
         ];
       }
 
-      // ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್ ಕಾಲ್ ಬಟನ್ ಕಾರ್ಡ್
+      // ನಾಳೆ ಡೆಲಿವರಿ ಬ್ಲಾಕ್ ಇದ್ದರೆ ಕಾಲ್ ಬಟನ್ ಮರೆಮಾಡಿ "ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ" ಎಂದು ತೋರಿಸುವುದು
       let deliveryBoyCallHtml = '';
-      if (isLocalDeliveryToday && !isDelivered && !isCancelledOrder && !o.isReturned) {
-        deliveryBoyCallHtml = `
-          <div class="call-boy-card">
-            <div>
-              <div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ಡೆಲಿವರಿ ಆಗುತ್ತದೆ / Out for Delivery Today!</div>
-              <div style="font-size:0.78rem; color:#2e7d32; margin-top:2px;">👤 ${deliveryBoyName}</div>
-              <div style="font-size:0.88rem; font-weight:bold; color:#000; margin-top:2px;">📱 ${deliveryBoyPhone}</div>
+      if (!isDelivered && !isCancelledOrder && !o.isReturned) {
+        if (isTomorrowBlocked) {
+          deliveryBoyCallHtml = `
+            <div style="background:#fff3e0; border:2px solid #ff9800; border-radius:8px; padding:12px; margin-bottom:12px; text-align:center;">
+              <div style="font-size:0.9rem; font-weight:bold; color:#e65100;">📅 ನಿಮ್ಮ ಆರ್ಡರ್ ನಾಳೆ ಬರುತ್ತದೆ</div>
+              <div style="font-size:0.78rem; color:#6d4c41; margin-top:4px;">${o.scheduledForDate ? `ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ${o.scheduledForDate}` : 'ಡೆಲಿವರಿ ಬಾಯ್ ನಾಳೆ ನಿಮ್ಮ ಹತ್ತಿರ ಬರುತ್ತಾರೆ.'}</div>
             </div>
-            <a href="tel:${deliveryBoyPhone}" class="call-boy-btn">📞 ಕಾಲ್ / Call</a>
-          </div>
-        `;
+          `;
+        } else if (isLocalDeliveryToday) {
+          deliveryBoyCallHtml = `
+            <div class="call-boy-card">
+              <div>
+                <div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ಡೆಲಿವರಿ ಆಗುತ್ತದೆ / Out for Delivery Today!</div>
+                <div style="font-size:0.78rem; color:#2e7d32; margin-top:2px;">👤 ${deliveryBoyName}</div>
+                <div style="font-size:0.88rem; font-weight:bold; color:#000; margin-top:2px;">📱 ${deliveryBoyPhone}</div>
+              </div>
+              <a href="tel:${deliveryBoyPhone}" class="call-boy-btn">📞 ಕಾಲ್ / Call</a>
+            </div>
+          `;
+        }
       }
 
       let ratingBoxHtml = '';
@@ -2536,19 +2647,26 @@
         }
       }
       
+      // ಡೆಲಿವರಿ OTP ಜತೆಗೆ ಕ್ಯಾನ್ಸಲ್ OTP ಕೂಡ ತೋರಿಸುವುದು
       let otpBoxHtml = '';
       if (isCancelledOrder) {
         otpBoxHtml = `
           <div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; margin-bottom:15px; text-align:center;">
             <span style="font-size:0.82rem; color:#b71c1c; font-weight:bold;">❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ / Cancelled (ಹೊಸ OTP: ${o.deliveryOtp || 'ರದ್ದಾಗಿದೆ'})</span>
-            <div style="font-size:0.78rem; color:#c62828; margin-top:4px;">ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ ಕಾರಣ OTP ಬದಲಾಯಿಸಲಾಗಿದೆ.</div>
+            <div style="font-size:0.78rem; color:#c62828; margin-top:4px;">${o.cancelReason || 'ಡೆಲಿವರಿ ಬಾಯ್ / ಮ್ಯಾನೇಜರ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ ಕಾರಣ ಈ ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ.'}</div>
           </div>
         `;
       } else if (!isDelivered && !o.isReturned) {
         otpBoxHtml = `
-          <div style="background:#e8f5e9; border:1px solid #c8e6c9; border-radius:8px; padding:12px; margin-bottom:15px; text-align:center;">
-            <span style="font-size:0.8rem; color:#2e7d32; font-weight:bold;">🔑 ನಿಮ್ಮ ಡೆಲಿವರಿ ಒಟಿಪಿ (Delivery OTP):</span>
-            <div style="font-size:1.4rem; font-weight:bold; color:#1b5e20; letter-spacing:3px; margin-top:4px;">${o.deliveryOtp || '8740'}</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:15px;">
+            <div style="background:#e8f5e9; border:1px solid #c8e6c9; border-radius:8px; padding:10px; text-align:center;">
+              <span style="font-size:0.72rem; color:#2e7d32; font-weight:bold;">🔑 ಡೆಲಿವರಿ OTP:</span>
+              <div style="font-size:1.3rem; font-weight:bold; color:#1b5e20; letter-spacing:2px; margin-top:4px;">${o.deliveryOtp || '8740'}</div>
+            </div>
+            <div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:10px; text-align:center;">
+              <span style="font-size:0.72rem; color:#c62828; font-weight:bold;">❌ ಕ್ಯಾನ್ಸಲ್ OTP:</span>
+              <div style="font-size:1.3rem; font-weight:bold; color:#b71c1c; letter-spacing:2px; margin-top:4px;">${cancelOtpVal}</div>
+            </div>
           </div>
         `;
       }
@@ -2644,7 +2762,7 @@
       let dateDetailsBox = `
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#444;">
           📅 <b>ಆರ್ಡರ್ ದಿನಾಂಕ / Order Date:</b> ${o.orderDate || 'N/A'}<br>
-          🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ / Expected:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ / Cancelled' : (isLocalDeliveryToday ? 'ಇವತ್ತು ಡೆಲಿವರಿ / Today' : (o.expectedDeliveryDate || 'N/A'))}<br>
+          🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ / Expected:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ / Cancelled' : (isTomorrowBlocked ? (o.scheduledForDate || 'ನಾಳೆ / Tomorrow') : (isLocalDeliveryToday ? 'ಇವತ್ತು ಡೆಲಿವರಿ / Today' : (o.expectedDeliveryDate || 'N/A')))}<br>
           💳 <b>ಪಾವತಿ ವಿಧಾನ / Payment:</b> ${o.paymentMode === 'UPI' ? '📱 UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್ / Exchange' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)')}<br>
           ${o.upiTransactionId ? `🆔 <b>UPI UTR/Txn ID:</b> ${o.upiTransactionId}<br>` : ''}
           ${o.agentId ? `🤝 <b>ಏಜೆಂಟ್ ರೆಫರಲ್ / Agent:</b> ${o.agentId}<br>` : ''}
@@ -2687,8 +2805,8 @@
           <div>
             <h4 style="font-size:0.9rem;">${o.productName}</h4>
             <p style="font-size:0.95rem; font-weight:bold; color:var(--success); margin-top:4px;">₹${o.totalPrice} ${distanceText}</p>
-            <p style="font-size:0.78rem; color:#555; margin-top:2px;"><b>ಗ್ರಾಹಕರು:</b> ${cust.name || ''} | <b>ಫೋನ್:</b> ${cust.phone || ''}</p>
-            <p style="font-size:0.78rem; color:#555; margin-top:2px;"><b>ವಿಳಾಸ:</b> ${cust.village || ''}, ${cust.taluk || ''}, ${cust.district || ''} (${cust.landmark || ''}) - ಪಿನ್: ${cust.pincode || ''}</p>
+            <p style="font-size:0.78rem; color:#555; margin-top:2px;"><b>ಗ್ರಾಹಕರು:</b> ${cust.name || ''}${cust.fullName ? ' (' + cust.fullName + ')' : ''} | <b>ಫೋನ್:</b> ${cust.phone || ''}</p>
+            <p style="font-size:0.78rem; color:#555; margin-top:2px;"><b>ವಿಳಾಸ:</b> ${cust.village || ''}, ${cust.taluk || ''}, ${cust.district || ''} (${cust.landmark || ''}) - ಪಿನ್: ${cust.pincode || ''}${cust.postOfficeVillage ? ` | ಪೋಸ್ಟ್ ಆಫೀಸ್: ${cust.postOfficeVillage} (${cust.postOfficePincode || ''})` : ''}</p>
           </div>
         </div>
 
@@ -2819,7 +2937,7 @@
       let reasonSelect = document.getElementById('returnReasonSelect').value;
       const customReasonInput = document.getElementById('customReturnReasonInput').value.trim();
       if (reasonSelect === 'other') {
-        if (!customReasonInput) { alert("ದಯವಿಟ್ಟು ಕಾರಣ ಟೈಪ್ ಮಾಡಿ."); return; }
+        if (!customReasonInput) { showAppAlert("ದಯವಿಟ್ಟು ಕಾರಣ ಟೈಪ್ ಮಾಡಿ."); return; }
         reasonSelect = customReasonInput;
       }
 
@@ -2845,10 +2963,10 @@
           returnTimestamp: Date.now()
         });
 
-        alert(`✅ ನಿಮ್ಮ ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ.\nಪಿಕಪ್ OTP: ${returnOtp}`);
+        showAppAlert(`✅ ನಿಮ್ಮ ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ.\nಪಿಕಪ್ OTP: ${returnOtp}`);
         closeReturnModal();
         openMyOrdersScreen();
-      } catch(e) { alert("Error: " + e.message); }
+      } catch(e) { showAppAlert("Error: " + e.message); }
     }
 
     function openPocketMoneyScreen() {
@@ -2894,8 +3012,11 @@
         try {
           const a = JSON.parse(saved);
           document.getElementById('custName').value = a.name || localStorage.getItem('customer_name_key') || '';
+          document.getElementById('custFullName').value = a.fullName || '';
           document.getElementById('custPhone').value = a.phone || localStorage.getItem('customer_phone_key') || '';
           document.getElementById('custPincode').value = a.pincode || '';
+          document.getElementById('custPostOfficePincode').value = a.postOfficePincode || '';
+          document.getElementById('custPostOfficeVillage').value = a.postOfficeVillage || '';
           document.getElementById('custDistrict').value = a.district || '';
           document.getElementById('custTaluk').value = a.taluk || '';
           document.getElementById('custVillage').value = a.village || '';

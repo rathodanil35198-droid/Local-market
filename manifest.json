@@ -1,20 +1,27 @@
 {
-  "name": "Namma Ooru Shopping",
-  "short_name": "Shopping App",
-  "start_url": "./index.html",
+  "name": "Poonam Shopping | ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग",
+  "short_name": "Poonam Shopping",
+  "description": "Poonam Shopping — ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | पूनम शॉपिंग ऐप",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#2874f0",
-  "theme_color": "#2874f0",
-  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#e91e63",
   "icons": [
     {
-      "src": "./logo.png",
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./logo.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

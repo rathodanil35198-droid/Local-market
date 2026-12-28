@@ -1,27 +1,22 @@
 {
-  "name": "Poonam Shopping | ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग",
+  "name": "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | Poonam Shopping App",
   "short_name": "Poonam Shopping",
-  "description": "Poonam Shopping — ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | पूनम शॉपिंग ऐप",
-  "start_url": "./",
+  "description": "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ - ನಿಮ್ಮ ಹತ್ತಿರದ ಅಂಗಡಿಗಳಿಂದ ವಸ್ತುಗಳನ್ನು ಸುಲಭವಾಗಿ ಆರ್ಡರ್ ಮಾಡಿ.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#e91e63",
+  "background_color": "#2874f0",
+  "theme_color": "#2874f0",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

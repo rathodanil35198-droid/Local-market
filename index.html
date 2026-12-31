@@ -165,9 +165,6 @@
     .stats-info-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 0.78rem; color: #333; line-height: 1.5; }
     .star-select-btn { font-size: 1.7rem; cursor: pointer; background: none; border: none; color: #ccc; transition: transform 0.15s; }
     .star-select-btn.active { color: #ffb300; transform: scale(1.1); }
-    .bar-row { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; margin: 3px 0; }
-    .bar-bg { flex: 1; height: 6px; background: #eee; border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #388e3c; }
 
     .screen { display: none; background: var(--bg); min-height: 100vh; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .screen-header { display: flex; align-items: center; gap: 12px; padding: 12px 15px; background: var(--primary); color: #fff; font-size: 1rem; font-weight: bold; position: sticky; top: 0; z-index: 210; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -177,8 +174,6 @@
     .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .slider-track::-webkit-scrollbar { display: none; }
     .slider-track img { width: 100vw; flex-shrink: 0; height: 410px; object-fit: cover; scroll-snap-align: start; background: #fff; cursor: zoom-in; }
-    .thumbnail-bar { display: flex; gap: 8px; margin-top: 10px; justify-content: center; overflow-x: auto; padding: 4px; }
-    .thumbnail-bar img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 2px solid #ddd; cursor: pointer; flex-shrink: 0; background: #fff; }
 
     .delivery-badge { background: #e8f5e9; border: 1px solid #c8e6c9; color: var(--success); padding: 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; margin: 8px 0; line-height: 1.4; }
 
@@ -189,8 +184,6 @@
 
     .size-btn { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .size-btn.selected { border-color: var(--primary); background: #f0f4ff; color: var(--primary); }
-    .color-btn { padding: 5px 10px; border: 2px solid #ccc; background: #fff; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-    .color-btn.selected { border-color: var(--primary); background: #f0f4ff; color: var(--primary); }
 
     .timeline { position: relative; padding-left: 26px; margin: 16px 0 6px 0; }
     .timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 8px; width: 3px; background: #e0e0e0; border-radius: 2px; }
@@ -203,13 +196,10 @@
     .t-item.cancelled .t-dot { background: var(--danger); box-shadow: 0 0 0 2px #ffcdd2; }
     .t-item.active .t-dot { background: var(--primary); width: 18px; height: 18px; left: -25.5px; top: 0; box-shadow: 0 0 0 4px #bbdefb; animation: pulseInstall 1.5s infinite; }
     .t-item.pending .t-title { color: #999; font-weight: 500; }
-    .t-item.pending .t-sub { color: #aaa; }
     .t-title { font-size: 0.85rem; font-weight: bold; color: #212121; line-height: 1.3; }
     .t-title .en-txt { display: block; font-size: 0.76rem; color: #555; font-weight: 600; }
-    .t-item.completed .t-title { color: #1b5e20; }
-    .t-item.active .t-title { color: #0d47a1; }
-    .t-item.pending .t-title .en-txt { color: #aaa; font-weight: 400; }
-    .t-sub { font-size: 0.74rem; color: #666; margin-top: 2px; line-height: 1.3; }
+    .t-loc { font-size: 0.76rem; color: #0d47a1; font-weight: 600; margin-top: 2px; }
+    .t-sub { font-size: 0.73rem; color: #666; margin-top: 2px; line-height: 1.3; }
 
     .live-route-box { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
     .live-route-bar { position: relative; height: 7px; background: #bbdefb; border-radius: 4px; margin: 16px 0 10px 0; overflow: visible; }
@@ -229,29 +219,14 @@
     .pay-opt-btn { width: 100%; padding: 11px 12px; margin: 6px 0; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #333; }
     .pay-opt-btn.selected { border-color: #2874f0; background: #e8f0fe; color: #1a73e8; }
 
-    .razorpay-box {
-      background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 14px; margin-top: 8px; text-align: center;
-    }
-    .rzp-wait-badge {
-      display: inline-block; background: #fff8e1; color: #e65100; border: 1px solid #ffe082;
-      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px;
-    }
-    .rzp-pay-btn {
-      width: 100%; padding: 13px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem;
-      background: linear-gradient(90deg, #64b5f6 0%, #66bb6a 100%); color: #fff; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15); margin: 10px 0;
-    }
-    .rzp-note-box {
-      background: #fffde7; border: 1px dashed #ffb300; border-radius: 8px; padding: 10px;
-      font-size: 0.78rem; color: #795548; text-align: left; line-height: 1.45;
-    }
+    .razorpay-box { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 14px; margin-top: 8px; text-align: center; }
+    .rzp-wait-badge { display: inline-block; background: #fff8e1; color: #e65100; border: 1px solid #ffe082; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+    .rzp-pay-btn { width: 100%; padding: 13px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem; background: linear-gradient(90deg, #64b5f6 0%, #66bb6a 100%); color: #fff; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); margin: 10px 0; }
+    .rzp-note-box { background: #fffde7; border: 1px dashed #ffb300; border-radius: 8px; padding: 10px; font-size: 0.78rem; color: #795548; text-align: left; line-height: 1.45; }
 
     .form-field-group { margin-bottom: 10px; text-align: left; }
     .form-field-group label { display: block; font-size: 0.78rem; font-weight: bold; color: #333; margin-bottom: 4px; }
-    .form-field-group input, .form-field-group select {
-      width: 100%; padding: 10px 11px; border: 1px solid #bdbdbd; border-radius: 7px; font-size: 0.88rem; background: #fff; color: #212121;
-    }
-    .form-field-group input:focus, .form-field-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(40,116,240,0.15); }
+    .form-field-group input, .form-field-group select { width: 100%; padding: 10px 11px; border: 1px solid #bdbdbd; border-radius: 7px; font-size: 0.88rem; background: #fff; color: #212121; }
     .pin-status-txt { font-size: 0.72rem; margin-top: 3px; font-weight: 600; color: #1976d2; }
 
     .custom-modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 15px; }
@@ -263,20 +238,17 @@
     .ag-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
     .ag-stat-box { padding: 8px 4px; border-radius: 8px; border: 1px solid #e0e0e0; background: #fafafa; }
 
-    #customerLoginOverlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #2874f0, #1649a0);
-      z-index: 999999; display: flex; justify-content: center; align-items: center; padding: 20px;
-    }
+    #customerLoginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #2874f0, #1649a0); z-index: 999999; display: flex; justify-content: center; align-items: center; padding: 20px; }
     .login-box { background: #fff; width: 100%; max-width: 380px; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); text-align: center; }
     #serverDownOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; text-align: center; color: white; }
 
     .exchange-banner-bar { background: #fff3e0; border: 2px solid #ff9800; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 0.82rem; color: #e65100; font-weight: bold; }
     .policy-link-btn { background: none; border: none; color: var(--primary); text-decoration: underline; font-size: 0.76rem; cursor: pointer; font-weight: 600; }
     .acc-menu-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: #333; }
-    .acc-menu-card:active { background: #f0f4ff; }
     .order-id-badge { display: inline-block; background: #e3f2fd; color: #0d47a1; font-size: 0.72rem; font-weight: bold; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid #90caf9; }
     .edit-pen-btn { position: absolute; top: 12px; right: 12px; background: #e8f0fe; color: #2874f0; border: 1px solid #90caf9; border-radius: 50%; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    .pay-badge-ok { display:inline-block; background:#e8f5e9; color:#1b5e20; border:1px solid #a5d6a7; padding:2px 8px; border-radius:4px; font-size:0.74rem; font-weight:bold; }
+    .pay-badge-cod { display:inline-block; background:#fff3e0; color:#e65100; border:1px solid #ffcc80; padding:2px 8px; border-radius:4px; font-size:0.74rem; font-weight:bold; }
   </style>
 </head>
 <body>
@@ -331,24 +303,20 @@
       <img src="logo.png" alt="Poonam Shopping App" style="width:88px; height:88px; border-radius:20px; object-fit:contain; border:2px solid #2874f0; padding:4px; margin-bottom:8px; background:#fff;">
       <h3 style="color: var(--primary); margin-bottom: 5px;" id="loginTitleTxt">ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್</h3>
       <p style="font-size: 0.78rem; color: #555; margin-bottom: 12px;" id="loginSubTxt">ಎಲ್ಲಿಂದಲಾದರೂ ಸುಲಭವಾಗಿ ವಸ್ತುಗಳನ್ನು ಆರ್ಡರ್ ಮಾಡಿ</p>
-      
       <div style="margin-bottom: 10px; text-align: left;">
         <label style="font-size: 0.75rem; font-weight: bold; color: #444;" id="lblLoginName">ನಿಮ್ಮ ಹೆಸರು / Your Name:</label>
         <input type="text" id="loginCustName" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ" style="width:100%; padding:9px; margin-top:3px; border:1px solid #ccc; border-radius:6px; font-size:0.9rem;">
       </div>
-
       <div style="margin-bottom: 10px; text-align: left;">
         <label style="font-size: 0.75rem; font-weight: bold; color: #444;" id="lblLoginPhone">ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number:</label>
         <input type="tel" id="loginCustPhone" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:9px; margin-top:3px; border:1px solid #ccc; border-radius:6px; font-size:0.9rem;">
       </div>
-
       <div style="text-align:left; margin-bottom:12px; font-size:0.74rem; color:#444; display:flex; align-items:flex-start; gap:6px;">
         <input type="checkbox" id="loginPolicyConsent" checked style="margin-top:2px;">
         <label for="loginPolicyConsent">
           ನಾನು <button type="button" class="policy-link-btn" onclick="openPolicyModal('privacy')">ಗೌಪ್ಯತಾ ನೀತಿ (Privacy Policy)</button> ಮತ್ತು <button type="button" class="policy-link-btn" onclick="openPolicyModal('terms')">ನಿಯಮಗಳು (Terms)</button> ಗೆ ಒಪ್ಪುತ್ತೇನೆ.
         </label>
       </div>
-
       <button onclick="handleCustomerLogin()" id="btnLoginSubmit" style="width:100%; padding:11px; background:var(--primary); color:#fff; border:none; border-radius:6px; font-size:0.95rem; font-weight:bold; cursor:pointer; margin-bottom:8px;">ಲಾಗಿನ್ ಮಾಡಿ</button>
       <button id="loginInstallAppBtn" onclick="installAppPrompt()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-size:0.85rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</button>
     </div>
@@ -379,10 +347,9 @@
   <!-- HOME VIEW CONTAINER -->
   <div class="container" id="homeViewContainer">
     <div id="exchangeModeBanner" class="exchange-banner-bar" style="display:none;">
-      🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಮೋಡ್ ಚಾಲ್ತಿಯಲ್ಲಿದೆ: ಹಳೆಯ ವಸ್ತುವಿನ ಮೊತ್ತ ₹<span id="exchangeMaxAmountText">0</span> ಒಳಗಿನ ಅಥವಾ ಸಮನಾದ ವಸ್ತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ!
+      🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಮೋಡ್ ಚಾಲ್ತಿಯಲ್ಲಿದೆ: ಹಳೆಯ ವಸ್ತುವಿನ ಮೊತ್ತ ₹<span id="exchangeMaxAmountText">0</span> ಒಳಗಿನ ವಸ್ತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ!
       <button onclick="clearExchangeMode()" style="margin-left:8px; padding:3px 8px; background:#d32f2f; color:#fff; border:none; border-radius:4px; font-size:0.72rem; cursor:pointer;">ರದ್ದುಮಾಡಿ</button>
     </div>
-
     <div class="hero-slider-container" id="heroSliderContainer">
       <div class="hero-slider-track" id="heroSliderTrack">
         <div class="hero-slide" id="defaultHeroSlide" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, #2874f0, #1649a0); color:white; font-size:1rem; font-weight:bold;">
@@ -390,7 +357,6 @@
         </div>
       </div>
     </div>
-
     <div class="categories-scroll" id="categoriesScrollContainer">
       <div class="cat-chip active" onclick="filterByCategory('')" id="chipAll">🌟 ಎಲ್ಲಾ</div>
       <div class="cat-chip" onclick="filterByCategory('ಬಟ್ಟೆ')" id="chipClothes">👔 ಬಟ್ಟೆಗಳು</div>
@@ -405,7 +371,6 @@
       <div class="cat-chip" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" id="chipKids">👶 ಮಕ್ಕಳ ಡ್ರೆಸ್</div>
       <div class="cat-chip" onclick="filterByCategory('ಮೊಬೈಲ್')" id="chipMobile">📱 ಮೊಬೈಲ್</div>
     </div>
-
     <div id="productsGrid" class="grid-products"></div>
   </div>
 
@@ -413,12 +378,12 @@
   <div class="container" id="categoriesViewContainer" style="display:none;">
     <div style="font-size: 1rem; font-weight: bold; margin: 10px 4px; color: #212121;" id="lblAllCategories">ಎಲ್ಲಾ ವರ್ಗಗಳು</div>
     <div class="categories-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;" id="fullCategoriesGrid">
-      <div class="category-card" onclick="filterByCategory('ಬಟ್ಟೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👔</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardClothes">ಬಟ್ಟೆಗಳು</span></div>
-      <div class="category-card" onclick="filterByCategory('ಮೊಬೈಲ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">📱</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardMobile">ಮೊಬೈಲ್</span></div>
-      <div class="category-card" onclick="filterByCategory('ಚಪ್ಪಲಿ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🩴</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardChappal">ಚಪ್ಪಲಿ</span></div>
-      <div class="category-card" onclick="filterByCategory('ಶೂಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👞</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardShoes">ಶೂಸ್</span></div>
-      <div class="category-card" onclick="filterByCategory('ಸೀರೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🥻</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardSaree">ಸೀರೆಗಳು</span></div>
-      <div class="category-card" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👶</span><br><span style="font-size:0.8rem; font-weight:bold;" id="catCardKids">ಮಕ್ಕಳ ಡ್ರೆಸ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಬಟ್ಟೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👔</span><br><span style="font-size:0.8rem; font-weight:bold;">ಬಟ್ಟೆಗಳು</span></div>
+      <div class="category-card" onclick="filterByCategory('ಮೊಬೈಲ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">📱</span><br><span style="font-size:0.8rem; font-weight:bold;">ಮೊಬೈಲ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಚಪ್ಪಲಿ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🩴</span><br><span style="font-size:0.8rem; font-weight:bold;">ಚಪ್ಪಲಿ</span></div>
+      <div class="category-card" onclick="filterByCategory('ಶೂಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👞</span><br><span style="font-size:0.8rem; font-weight:bold;">ಶೂಸ್</span></div>
+      <div class="category-card" onclick="filterByCategory('ಸೀರೆ')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">🥻</span><br><span style="font-size:0.8rem; font-weight:bold;">ಸೀರೆಗಳು</span></div>
+      <div class="category-card" onclick="filterByCategory('ಮಕ್ಕಳ ಡ್ರೆಸ್')" style="background:#fff; padding:15px; border-radius:8px; text-align:center; border:1px solid #ddd; cursor:pointer;"><span style="font-size:1.5rem;">👶</span><br><span style="font-size:0.8rem; font-weight:bold;">ಮಕ್ಕಳ ಡ್ರೆಸ್</span></div>
     </div>
   </div>
 
@@ -436,257 +401,145 @@
       <span class="back-btn" onclick="goBackToHome()">←</span>
       <span id="lblProdDetailTitle">ಪ್ರಾಡಕ್ಟ್ ವಿವರಣೆ</span>
     </div>
-
     <div style="padding: 12px 12px 180px 12px;">
       <div class="slider-container"><div class="slider-track" id="sliderTrack"></div></div>
-      <div class="thumbnail-bar" id="thumbnailBar"></div>
-
       <h3 id="detailTitle" style="font-size: 1rem; margin-top: 8px;"></h3>
       <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; gap:8px; flex-wrap:wrap;">
         <div style="display:flex; align-items:center;">
           <span id="detailRatingBadge" class="rating-pill">0.0 ★</span>
           <span id="detailRatingCountText" class="rating-count-text">| 0 ರೇಟಿಂಗ್‌ಗಳು</span>
         </div>
-        <button onclick="shareCurrentProductAsAgent()" id="btnShareEarn" style="background:#25d366; color:#fff; border:none; padding:5px 10px; border-radius:999px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📤 ಶೇರ್ & ಗಳಿಸಿ</button>
+        <button onclick="shareCurrentProductAsAgent()" style="background:#25d366; color:#fff; border:none; padding:5px 10px; border-radius:999px; font-size:0.75rem; font-weight:bold; cursor:pointer;">📤 ಶೇರ್ & ಗಳಿಸಿ</button>
       </div>
-
       <p id="detailShopName" style="color: #666; font-size: 0.75rem; margin-top: 4px;"></p>
       <p id="detailShopLocation" style="color: var(--primary); font-size: 0.75rem; font-weight: bold; margin-top: 2px;"></p>
       <div id="detailOrderStatsBox" class="stats-info-box">📊 <b>ಖರೀದಿ & ರಿಟರ್ನ್ ಲೆಕ್ಕ:</b> ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-      <div id="detailStockLeftBox" style="margin-top:6px; font-size:0.8rem; font-weight:bold; color:#d84315;"></div>
       <div id="detailReturnPolicyContainer" style="margin-top:6px;"></div>
-      <div id="detailRamStorageBox" style="margin-top:6px; font-size:0.8rem; font-weight:bold; color:#1976d2; background:#e3f2fd; padding:6px 8px; border-radius:4px; display:none;"></div>
-
-      <div style="margin-top: 6px;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span class="curr-price" id="detailPrice" style="font-size: 1.2rem; color:var(--success);"></span>
-          <span class="old-price" id="detailOldPrice" style="font-size: 0.85rem;"></span>
-        </div>
+      <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px;">
+        <span class="curr-price" id="detailPrice" style="font-size: 1.2rem; color:var(--success);"></span>
+        <span class="old-price" id="detailOldPrice" style="font-size: 0.85rem;"></span>
       </div>
-
-      <div id="colorVariantSection" style="margin-top: 10px; display:none;">
-        <label style="font-size: 0.8rem; font-weight: bold;" id="lblColorTitle">ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:</label>
-        <div class="color-container" id="colorOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
-      </div>
-
       <div id="variantSection" style="margin-top: 10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="font-size: 0.8rem; font-weight: bold;" id="lblVariantTitle">ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ</label>
-          <span style="font-size:0.75rem; color:#2874f0; font-weight:bold; cursor:pointer;" onclick="showAppAlert('Size Chart: ನಿಮ್ಮ ದೇಹದಳತೆಗೆ ಸರಿಯಾದ ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ.')">Size Chart</span>
-        </div>
+        <label style="font-size: 0.8rem; font-weight: bold;">ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ</label>
         <div class="variant-container" id="variantOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
       </div>
-
-      <div style="display:flex; align-items:center; gap:8px; margin: 8px 0; background:#f8f9fa; padding:6px 8px; border-radius:6px; border:1px solid #eee; font-size:0.85rem;" id="lblQtyLabel">
+      <div style="display:flex; align-items:center; gap:8px; margin: 8px 0; background:#f8f9fa; padding:6px 8px; border-radius:6px; border:1px solid #eee; font-size:0.85rem;">
         ಸರಕು ಪ್ರಮಾಣ:
         <button onclick="changeQty(-1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">-</button>
         <span id="qtyDisplay" style="font-weight:bold; font-size:0.95rem; min-width:20px; text-align:center;">1</span>
         <button onclick="changeQty(1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">+</button>
       </div>
-
-      <div class="delivery-badge" id="lblDeliveryBadge">
-        🚚 <b>1 ರಿಂದ 2 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಡೆಲಿವರಿ ನಿಮ್ಮ ಹತ್ತಿರ ತಲುಪುತ್ತದೆ! - ಉಚಿತ ಡೆಲಿವರಿ!</b>
-      </div>
-
+      <div class="delivery-badge">🚚 <b>1 ರಿಂದ 2 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಡೆಲಿವರಿ ನಿಮ್ಮ ಹತ್ತಿರ ತಲುಪುತ್ತದೆ! - ಉಚಿತ ಡೆಲಿವರಿ!</b></div>
       <div id="detailReviewsListBox" style="margin-top:12px; background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px;">
-        <h4 style="font-size:0.9rem; color:#212121; margin-bottom:8px;" id="lblReviewsHeading">⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು</h4>
-        <div id="ratingBreakdownBars" style="margin-bottom:10px;"></div>
-        <hr style="border:0; border-top:1px solid #eee; margin:8px 0;">
+        <h4 style="font-size:0.9rem; color:#212121; margin-bottom:8px;">⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು</h4>
         <div id="detailReviewsContent" style="font-size:0.78rem; color:#555;">ಇನ್ನೂ ಯಾವುದೇ ರೇಟಿಂಗ್ ಬಂದಿಲ್ಲ.</div>
       </div>
-
-      <div style="margin-top: 20px; border-top: 2px solid #ddd; padding-top: 12px;">
-        <h4 style="font-size: 0.9rem; color: #333; margin-bottom: 8px;" id="lblMoreProducts">🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು</h4>
-        <div id="relatedProductsGrid" class="grid-products"></div>
-      </div>
     </div>
-
     <div class="bottom-bar">
-      <button class="btn-action btn-add-cart" onclick="openCheckoutScreen()" id="lblAddToCartBtn">ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ</button>
-      <button class="btn-action btn-buy-now" id="lblBuyNowBtn" onclick="openCheckoutScreen()">ಖರೀದಿಸಿ</button>
+      <button class="btn-action btn-add-cart" onclick="openCheckoutScreen()">ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ</button>
+      <button class="btn-action btn-buy-now" onclick="openCheckoutScreen()">ಖರೀದಿಸಿ</button>
     </div>
   </div>
 
-  <!-- FULL SCREEN IMAGE ZOOM MODAL -->
+  <!-- IMAGE ZOOM MODAL -->
   <div id="imageZoomModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:999999; justify-content:center; align-items:center; flex-direction:column;" onclick="this.style.display='none'">
     <span style="position:absolute; top:15px; right:20px; color:#fff; font-size:2rem; font-weight:bold; cursor:pointer;">✕</span>
-    <img id="zoomedImgTag" src="" style="max-width:100%; max-height:85vh; object-fit:contain; transform:scale(1.05); transition:0.3s;">
-    <p style="color:#ccc; font-size:0.8rem; margin-top:10px;">ಮುಚ್ಚಲು ಎಲ್ಲಿಯಾದರೂ ಟಚ್ ಮಾಡಿ</p>
+    <img id="zoomedImgTag" src="" style="max-width:100%; max-height:85vh; object-fit:contain;">
   </div>
 
-  <!-- CHECKOUT SCREEN (SINGLE COLUMN BILINGUAL AUTO-PINCODE FORM + RAZORPAY) -->
+  <!-- CHECKOUT SCREEN -->
   <div id="checkoutScreen" class="screen">
     <div class="screen-header">
       <span class="back-btn" onclick="handleCheckoutBack()">←</span>
       <span id="lblCheckoutHeader">ಡೆಲಿವರಿ ವಿಳಾಸ ನಮೂದಿಸಿ</span>
     </div>
-
     <div style="padding: 12px 12px 160px 12px; max-width:500px; margin:0 auto;">
       <div id="checkoutStep1Address" style="background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 12px;">
-        <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom:12px;" id="lblDeliveryAddrTitle">📍 ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸ / Delivery Address:</h4>
-
+        <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom:12px;">📍 ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸ / Delivery Address:</h4>
+        <div class="form-field-group"><label>ಹೆಸರು / Name *</label><input type="text" id="custName" placeholder="ಹೆಸರು ಬರೆಯಿರಿ / Enter Name"></div>
+        <div class="form-field-group"><label>ಫುಲ್ ನೇಮ್ / Full Name *</label><input type="text" id="custFullName" placeholder="ಪೂರ್ತಿ ಹೆಸರು / Enter Full Name"></div>
+        <div class="form-field-group"><label>ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number *</label><input type="tel" id="custPhone" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10"></div>
+        <div class="form-field-group"><label>ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್ / Taluk Pincode *</label><input type="tel" id="custPincode" placeholder="6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್" maxlength="6" oninput="autoFillTalukByPincode(this.value)"><div id="talukPinStatus" class="pin-status-txt"></div></div>
+        <div class="form-field-group"><label>ರಾಜ್ಯ / State *</label><input type="text" id="custState" placeholder="Auto-filled State"></div>
+        <div class="form-field-group"><label>ಜಿಲ್ಲೆ / District *</label><input type="text" id="custDistrict" placeholder="Auto-filled District"></div>
+        <div class="form-field-group"><label>ತಾಲೂಕು / Taluk *</label><input type="text" id="custTaluk" placeholder="Auto-filled Taluk"></div>
+        <div class="form-field-group"><label>ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ / Post Office Pincode *</label><input type="tel" id="custPostOfficePincode" placeholder="6 ಅಂಕಿಯ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್" maxlength="6" oninput="autoFillPostOfficeByPincode(this.value)"><div id="poPinStatus" class="pin-status-txt"></div></div>
         <div class="form-field-group">
-          <label id="lblCustName">ಹೆಸರು / Name *</label>
-          <input type="text" id="custName" placeholder="ಹೆಸರು ಬರೆಯಿರಿ / Enter Name">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustFullName">ಫುಲ್ ನೇಮ್ / Full Name *</label>
-          <input type="text" id="custFullName" placeholder="ಪೂರ್ತಿ ಹೆಸರು / Enter Full Name">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustPhone">ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number *</label>
-          <input type="tel" id="custPhone" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ / 10-digit Mobile" maxlength="10">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustPincode">ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್ / Taluk Pincode *</label>
-          <input type="tel" id="custPincode" placeholder="6 ಅಂಕಿಯ ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್ / 6-digit Taluk Pincode" maxlength="6" oninput="autoFillTalukByPincode(this.value)">
-          <div id="talukPinStatus" class="pin-status-txt"></div>
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustState">ರಾಜ್ಯ / State *</label>
-          <input type="text" id="custState" placeholder="ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಬರುತ್ತದೆ / Auto-filled State">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustDistrict">ಜಿಲ್ಲೆ / District *</label>
-          <input type="text" id="custDistrict" placeholder="ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಬರುತ್ತದೆ / Auto-filled District">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustTaluk">ತಾಲೂಕು / Taluk *</label>
-          <input type="text" id="custTaluk" placeholder="ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಬರುತ್ತದೆ / Auto-filled Taluk">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustPostPincode">ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ / Post Office Pincode *</label>
-          <input type="tel" id="custPostOfficePincode" placeholder="6 ಅಂಕಿಯ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ / Post Office Pincode" maxlength="6" oninput="autoFillPostOfficeByPincode(this.value)">
-          <div id="poPinStatus" class="pin-status-txt"></div>
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustPostVillage">ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು / Post Office Village *</label>
+          <label>ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು / Post Office Village *</label>
           <select id="custPostOfficeVillageSelect" style="display:none; margin-bottom:6px;" onchange="if(this.value) document.getElementById('custPostOfficeVillage').value=this.value;"></select>
-          <input type="text" id="custPostOfficeVillage" placeholder="ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು / Post Office Village">
+          <input type="text" id="custPostOfficeVillage" placeholder="ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು">
         </div>
-
+        <div class="form-field-group"><label>ನಿಮ್ಮ ಊರು / ಗ್ರಾಮ / Village / Town *</label><input type="text" id="custVillage" placeholder="ಊರು ಅಥವಾ ಏರಿಯಾ"></div>
         <div class="form-field-group">
-          <label id="lblCustVillage">ನಿಮ್ಮ ಊರು / ಗ್ರಾಮ / Village / Town *</label>
-          <input type="text" id="custVillage" placeholder="ಊರು ಅಥವಾ ಏರಿಯಾ / Village or Area">
-        </div>
-
-        <div class="form-field-group">
-          <label id="lblCustLandmark">ಡೆಲಿವರಿ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ / Delivery Landmark *</label>
+          <label>ಡೆಲಿವರಿ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ / Delivery Landmark *</label>
           <select id="custLandmarkOption" onchange="toggleCustomLandmarkInput(this.value)">
-            <option value="">-- ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ / Select Landmark --</option>
-            <option value="ದೇವಸ್ಥಾನ ಹತ್ತಿರ / Near Temple">🛕 ದೇವಸ್ಥಾನ ಹತ್ತಿರ / Near Temple</option>
-            <option value="ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ / Near Govt School">🏫 ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ / Near Govt School</option>
-            <option value="ಕಾಲೇಜು ಹತ್ತಿರ / Near College">🏛️ ಕಾಲೇಜು ಹತ್ತಿರ / Near College</option>
-            <option value="ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಹತ್ತಿರ / Near Bus Stand">🚌 ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಹತ್ತಿರ / Near Bus Stand</option>
-            <option value="ಆಸ್ಪತ್ರೆ ಹತ್ತಿರ / Near Hospital">🏥 ಆಸ್ಪತ್ರೆ ಹತ್ತಿರ / Near Hospital</option>
-            <option value="ಇತರ">📍 ಇತರ / Other (ಸ್ವತಃ ಟೈಪ್ ಮಾಡಿ / Type below)</option>
+            <option value="">-- ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ --</option>
+            <option value="ದೇವಸ್ಥಾನ ಹತ್ತಿರ / Near Temple">🛕 ದೇವಸ್ಥಾನ ಹತ್ತಿರ</option>
+            <option value="ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ / Near Govt School">🏫 ಸರ್ಕಾರಿ ಶಾಲೆ ಹತ್ತಿರ</option>
+            <option value="ಕಾಲೇಜು ಹತ್ತಿರ / Near College">🏛️ ಕಾಲೇಜು ಹತ್ತಿರ</option>
+            <option value="ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಹತ್ತಿರ / Near Bus Stand">🚌 ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಹತ್ತಿರ</option>
+            <option value="ಆಸ್ಪತ್ರೆ ಹತ್ತಿರ / Near Hospital">🏥 ಆಸ್ಪತ್ರೆ ಹತ್ತಿರ</option>
+            <option value="ಇತರ">📍 ಇತರ (ಸ್ವತಃ ಟೈಪ್ ಮಾಡಿ)</option>
           </select>
-          <input type="text" id="custLandmarkCustom" placeholder="ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ / Type Landmark Name" style="margin-top:6px;">
+          <input type="text" id="custLandmarkCustom" placeholder="ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ" style="margin-top:6px;">
         </div>
-
         <div id="checkoutRefBox" style="display:none; background:#fff3e0; border:1px dashed #ff9800; border-radius:6px; padding:8px; margin-bottom:12px; font-size:0.78rem; color:#e65100;">
           🤝 ಏಜೆಂಟ್ ರೆಫರಲ್ ಕೋಡ್: <b id="checkoutRefCodeText">-</b>
         </div>
-
-        <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ</button>
+        <button class="btn-action btn-buy-now" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; background: var(--primary);">OK / ಮುಂದುವರೆಯಿರಿ</button>
       </div>
 
       <div id="checkoutStep2Payment" style="display:none;">
         <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
           <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom:6px;">💰 ಬೆಲೆ ವಿವರಗಳು / Price Details:</h4>
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
-            <span>ವಸ್ತುವಿನ ಬೆಲೆ / Item Price:</span>
-            <span id="checkoutBasePriceText" style="font-weight:bold;">₹0</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
-            <span>ಡೆಲಿವರಿ ಚಾರ್ಜ್ / Delivery Charge:</span>
-            <span id="checkoutDeliveryFeeText" style="font-weight:bold; color:var(--success);">ಉಚಿತ ಡೆಲಿವರಿ</span>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;"><span>ವಸ್ತುವಿನ ಬೆಲೆ:</span><span id="checkoutBasePriceText" style="font-weight:bold;">₹0</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;"><span>ಡೆಲಿವರಿ ಚಾರ್ಜ್:</span><span style="font-weight:bold; color:var(--success);">ಉಚಿತ ಡೆಲಿವರಿ</span></div>
           <hr style="border:0; border-top:1px solid #eee; margin:4px 0;">
-          <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:bold;">
-            <span>ಒಟ್ಟು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ / Total Payable:</span>
-            <span id="checkoutGrandTotalText" style="color:var(--success);">₹0</span>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:bold;"><span>ಒಟ್ಟು ಮೊತ್ತ:</span><span id="checkoutGrandTotalText" style="color:var(--success);">₹0</span></div>
         </div>
-
         <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom:6px;" id="lblPaymentMethodTitle">💳 ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ:</h4>
+          <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom:6px;">💳 ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ:</h4>
           <input type="hidden" id="selectedPaymentMode" value="COD">
-
-          <div class="pay-opt-btn selected" id="optCod" onclick="selectPaymentMode('COD')">
-            <span id="lblCodOptionText" style="font-size:0.85rem;">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ / Cash on Delivery</span>
-            <span id="codStatusIcon">✔</span>
-          </div>
-          
-          <div class="pay-opt-btn" id="optUpi" onclick="selectPaymentMode('UPI')">
-            <span style="font-size:0.85rem;">📱 UPI ಪಾವತಿ (Auto Verify / Razorpay)</span>
-            <span id="upiStatusIcon">›</span>
-          </div>
-
-          <!-- Razorpay Auto-Verify Payment Box (Replaces manual QR & Screenshot Upload) -->
+          <div class="pay-opt-btn selected" id="optCod" onclick="selectPaymentMode('COD')"><span>💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ / Cash on Delivery</span><span id="codStatusIcon">✔</span></div>
+          <div class="pay-opt-btn" id="optUpi" onclick="selectPaymentMode('UPI')"><span>📱 UPI ಪಾವತಿ (Auto Verify / Razorpay)</span><span id="upiStatusIcon">›</span></div>
           <div id="qrDisplayBox" class="razorpay-box" style="display:none;">
             <div class="rzp-wait-badge">⏳ Razorpay Live Key (rzp_live_) ಕಾಯಲಾಗುತ್ತಿದೆ</div>
-            <p style="font-size:0.85rem; font-weight:bold; color:#0d47a1; margin-bottom:4px;">⚡ ಆಟೋಮ್ಯಾಟಿಕ್ UPI ಪಾವತಿಗಾಗಿ Razorpay ಬಳಸಿ (ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಬೇಕಿಲ್ಲ):</p>
-            <button type="button" id="razorpayAutoPayBtn" class="rzp-pay-btn" onclick="triggerRazorpayAutoPayment()">
-              ⚡ ಆಟೋ UPI ಪಾವತಿ (<span id="btnPayAmountText">₹0</span>)
-            </button>
+            <button type="button" class="rzp-pay-btn" onclick="triggerRazorpayAutoPayment()">⚡ ಆಟೋ UPI ಪಾವತಿ (<span id="btnPayAmountText">₹0</span>)</button>
             <div id="razorpaySuccessBadge" style="display:none; background:#e8f5e9; border:1px solid #4caf50; color:#1b5e20; border-radius:8px; padding:8px; font-size:0.82rem; font-weight:bold; margin:6px 0;">
-              ✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್! (<span id="rzpPaidAmtTxt">₹0</span>) — UPI ಗೆ ಪಾವತಿಯಾಗಿದೆ
+              ✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್! (<span id="rzpPaidAmtTxt">₹0</span>)
             </div>
-            <div class="rzp-note-box">
-              ℹ️ Live Key (`rzp_live_`) ಸೇರಿಸಿದ ತಕ್ಷಣ ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ Razorpay UPI ಪೇಮೆಂಟ್ ಓಪನ್ ಆಗುತ್ತದೆ. (ಯಾವುದೇ QR ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ.)
-            </div>
+            <div class="rzp-note-box">ℹ️ Live Key (`rzp_live_`) ಸೇರಿಸಿದ ತಕ್ಷಣ ಆಟೋಮ್ಯಾಟಿಕ್ UPI ಪೇಮೆಂಟ್ ಓಪನ್ ಆಗುತ್ತದೆ.</div>
           </div>
         </div>
-
-        <div style="margin-bottom: 15px;">
-          <button class="btn-action btn-buy-now" id="confirmOrderBtn" onclick="initiateOrderProcess()" style="width:100%; padding: 14px; font-size: 1rem; font-weight: bold; background: var(--success); border-radius: 8px; color: #fff;">ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ / Confirm Order</button>
-        </div>
+        <button class="btn-action btn-buy-now" id="confirmOrderBtn" onclick="initiateOrderProcess()" style="width:100%; padding: 14px; background: var(--success);">ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ / Confirm Order</button>
       </div>
     </div>
   </div>
 
   <!-- MY ORDERS SCREEN -->
   <div id="myOrdersScreen" class="screen">
-    <div class="screen-header">
-      <span class="back-btn" onclick="goBackToHome()">←</span>
-      <span id="lblMyOrdersHeader">ನನ್ನ ಆರ್ಡರ್‌ಗಳು</span>
-    </div>
+    <div class="screen-header"><span class="back-btn" onclick="goBackToHome()">←</span><span>ನನ್ನ ಆರ್ಡರ್‌ಗಳು</span></div>
     <div style="padding: 15px 15px 140px 15px; max-width:500px; margin:0 auto;" id="ordersContainer"></div>
   </div>
 
   <!-- ORDER DETAILS SCREEN -->
   <div id="orderDetailsScreen" class="screen">
-    <div class="screen-header">
-      <span class="back-btn" onclick="goBackToHome()">←</span>
-      <span id="lblOrderDetailsHeader">ಆರ್ಡರ್ ವಿವರಗಳು & ಟ್ರ್ಯಾಕಿಂಗ್</span>
-    </div>
+    <div class="screen-header"><span class="back-btn" onclick="goBackToHome()">←</span><span>ಆರ್ಡರ್ ವಿವರಗಳು & ಟ್ರ್ಯಾಕಿಂಗ್</span></div>
     <div style="padding: 15px 15px 140px 15px; max-width:500px; margin:0 auto;" id="orderDetailsContent"></div>
   </div>
 
   <!-- POCKET MONEY & ACCOUNT SCREEN -->
   <div id="pocketMoneyScreen" class="screen">
-    <div class="screen-header">
-      <span class="back-btn" onclick="goBackToHome()">←</span>
-      <span id="lblPocketMoneyHeader">👤 ನನ್ನ ಅಕೌಂಟ್ & ಪಾಕೆಟ್</span>
-    </div>
+    <div class="screen-header"><span class="back-btn" onclick="goBackToHome()">←</span><span>👤 ನನ್ನ ಅಕೌಂಟ್ & ಪಾಕೆಟ್</span></div>
     <div style="padding: 15px 15px 140px 15px; max-width: 500px; margin: 0 auto;" id="pocketMoneyContent"></div>
   </div>
 
-  <!-- AGENT PARTNER PORTAL MODAL -->
+  <!-- AGENT PORTAL MODAL -->
   <div id="agentPortalModal" class="custom-modal">
     <div class="custom-modal-content">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h3 style="color:#ff5722; font-size:1rem;" id="agPortalTitle">🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</h3>
-        <button onclick="closeAgentPortal()" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer; color:#555;">✕</button>
+        <h3 style="color:#ff5722; font-size:1rem;">🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</h3>
+        <button onclick="closeAgentPortal()" style="background:none; border:none; font-size:1.2rem; font-weight:bold; cursor:pointer;">✕</button>
       </div>
       <div id="agentActiveIdBar" style="background:#fff3e0; border:1px solid #ffcc80; border-radius:6px; padding:6px 8px; font-size:0.78rem; color:#e65100; margin-bottom:8px; display:none;">
         ನಿಮ್ಮ Agent ID: <b id="agDisplayCode">-</b> | ಸ್ಥಿತಿ: <b id="agDisplayStatus">Active</b>
@@ -698,113 +551,84 @@
         <button class="ag-tab-btn" id="agTabBtn_orders" onclick="switchAgentTab('orders')">ಆರ್ಡರ್ಸ್</button>
       </div>
       <div id="agSec_login">
-        <p style="font-size:0.75rem; color:#555; margin-bottom:8px;">ಗ್ರಾಹಕರನ್ನು ಕರೆತಂದು ಪ್ರತಿ ಡೆಲಿವರಿ ಆದ ಆರ್ಡರ್‌ಗೆ <b>10% ಕಮಿಷನ್</b> ಗಳಿಸಿ.</p>
-        <input type="text" id="agNameInput" placeholder="ಏಜೆಂಟ್ ಹೆಸರು" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-        <input type="tel" id="agPhoneInput" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+        <input type="text" id="agNameInput" placeholder="ಏಜೆಂಟ್ ಹೆಸರು" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px;">
+        <input type="tel" id="agPhoneInput" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" style="width:100%; padding:8px; margin-bottom:6px; border:1px solid #ccc; border-radius:6px;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
-          <input type="text" id="agDistrictInput" placeholder="ಜಿಲ್ಲೆಯ ಹೆಸರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-          <input type="text" id="agTalukInput" placeholder="ತಾಲೂಕು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agDistrictInput" placeholder="ಜಿಲ್ಲೆಯ ಹೆಸರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px;">
+          <input type="text" id="agTalukInput" placeholder="ತಾಲೂಕು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px;">
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
-          <input type="text" id="agPincodeInput" placeholder="ಪಿನ್ ಕೋಡ್" maxlength="6" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-          <input type="text" id="agVillageInput" placeholder="ಊರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
+          <input type="text" id="agPincodeInput" placeholder="ಪಿನ್ ಕೋಡ್" maxlength="6" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px;">
+          <input type="text" id="agVillageInput" placeholder="ಊರು" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:6px;">
         </div>
-        <input type="text" id="agUpiInput" placeholder="UPI ID (ಕಮಿಷನ್ ಪಡೆಯಲು)" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;">
-        <button onclick="saveAgentProfile()" style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.9rem; cursor:pointer;">ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ / ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</button>
+        <input type="text" id="agUpiInput" placeholder="UPI ID" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid #ccc; border-radius:6px;">
+        <button onclick="saveAgentProfile()" style="width:100%; padding:10px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಏಜೆಂಟ್ ID ಪಡೆಯಿರಿ</button>
       </div>
       <div id="agSec_share" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <p style="font-size:0.74rem; color:#333; margin:0;"><b>ಶೇರ್ ಮಾಡಲು ಇಷ್ಟವಾದ ವಸ್ತುಗಳ ಮೇಲೆ ಚೆಕ್‌ಮಾರ್ಕ್ ಹಾಕಿ:</b></p>
-          <label style="font-size:0.72rem; font-weight:bold; color:#2874f0; display:flex; align-items:center; gap:3px; cursor:pointer;">
-            <input type="checkbox" id="agSelectAllCheck" onchange="toggleSelectAllAgentProducts(this)"> ಎಲ್ಲಾ ಆಯ್ಕೆ
-          </label>
-        </div>
         <div id="agProductCheckboxList" style="max-height:190px; overflow-y:auto; border:1px solid #e0e0e0; border-radius:6px; padding:6px; background:#fafafa; margin-bottom:8px;">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-        <div id="agRefLinkText" style="background:#f4f6f8; border:1px solid #ddd; border-radius:6px; padding:8px; font-size:0.72rem; word-break:break-all; margin-bottom:8px;">ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.</div>
+        <div id="agRefLinkText" style="background:#f4f6f8; border:1px solid #ddd; border-radius:6px; padding:8px; font-size:0.72rem; word-break:break-all; margin-bottom:8px;">-</div>
         <div style="display:flex; gap:6px;">
-          <button onclick="copyAgentRefLink()" style="flex:1; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">✅ OK / ಲಿಂಕ್ ಕಾಪಿ</button>
-          <button onclick="shareAgentLinkOnWhatsApp()" style="flex:1; padding:9px; background:#25d366; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.82rem; cursor:pointer;">💬 WhatsApp ಶೇರ್</button>
+          <button onclick="copyAgentRefLink()" style="flex:1; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold;">✅ ಲಿಂಕ್ ಕಾಪಿ</button>
+          <button onclick="shareAgentLinkOnWhatsApp()" style="flex:1; padding:9px; background:#25d366; color:#fff; border:none; border-radius:6px; font-weight:bold;">💬 WhatsApp</button>
         </div>
       </div>
       <div id="agSec_wallet" style="display:none;">
         <div class="ag-stat-grid">
-          <div class="ag-stat-box"><small style="font-size:0.68rem; color:#e65100;">Pending</small><div id="agPendingAmt" style="font-size:1rem; font-weight:bold; color:#e65100;">₹0</div></div>
-          <div class="ag-stat-box"><small style="font-size:0.68rem; color:#2e7d32;">Unlocked</small><div id="agUnlockedAmt" style="font-size:1rem; font-weight:bold; color:#2e7d32;">₹0</div></div>
-          <div class="ag-stat-box"><small style="font-size:0.68rem; color:#d32f2f;">Cut/Return</small><div id="agReversedAmt" style="font-size:1rem; font-weight:bold; color:#d32f2f;">₹0</div></div>
+          <div class="ag-stat-box"><small>Pending</small><div id="agPendingAmt" style="font-weight:bold; color:#e65100;">₹0</div></div>
+          <div class="ag-stat-box"><small>Unlocked</small><div id="agUnlockedAmt" style="font-weight:bold; color:#2e7d32;">₹0</div></div>
+          <div class="ag-stat-box"><small>Cut/Return</small><div id="agReversedAmt" style="font-weight:bold; color:#d32f2f;">₹0</div></div>
         </div>
         <div id="agLivePaidBox" style="background:#e8f5e9; border:1px solid #c8e6c9; border-radius:6px; padding:8px; font-size:0.78rem; color:#1b5e20; margin-bottom:8px; text-align:center;">
-          💰 ಜಮಾ ಆದ ಒಟ್ಟು ಹಣ (Paid): <b id="agPaidAmt">₹0</b>
+          💰 ಜಮಾ ಆದ ಒಟ್ಟು ಹಣ: <b id="agPaidAmt">₹0</b>
         </div>
-        <div id="agWithdrawFormBox" style="display:none; background:#f8f9fa; border:1px solid #cfd8dc; border-radius:6px; padding:8px; margin-bottom:8px;">
-          <p style="font-size:0.75rem; font-weight:bold; color:#2874f0; margin-bottom:6px;">📲 ಹಣ ಪಡೆಯಲು UPI ID ಅಥವಾ QR ಕೋಡ್ ಹಾಕಿ:</p>
-          <input type="text" id="agWithdrawUpiInput" placeholder="ನಿಮ್ಮ UPI ID" style="width:100%; padding:7px; margin-bottom:6px; border:1px solid #ccc; border-radius:4px; font-size:0.82rem;">
-          <input type="file" id="agWithdrawQrInput" accept="image/*" style="width:100%; font-size:0.75rem; margin-bottom:6px;" onchange="previewAgentWithdrawQr(event)">
-          <div id="agWithdrawQrPreview" style="display:none; text-align:center; margin-bottom:6px;">
-            <img id="agWithdrawQrImg" src="" style="width:70px; height:70px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
-          </div>
-          <button onclick="submitAgentWithdrawRequest()" style="width:100%; padding:9px; background:#2874f0; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.85rem; cursor:pointer;">✅ OK / ಪೇಮೆಂಟ್ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ</button>
-        </div>
-        <p style="font-size:0.72rem; color:#555; margin-bottom:8px;">ℹ️ ಡೆಲಿವರಿ ಆದ ನಂತರವೇ ಕಮಿಷನ್ Unlocked ಗೆ ಸೇರುತ್ತದೆ. ಕನಿಷ್ಠ <b>₹1000</b> ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯ.</p>
-        <button id="agWithdrawMainBtn" onclick="requestAgentWithdraw()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:0.88rem; cursor:pointer;">💸 ವಿತ್‌ಡ್ರಾ ಮಾಡಿ (₹1000+)</button>
+        <button onclick="requestAgentWithdraw()" style="width:100%; padding:10px; background:#388e3c; color:#fff; border:none; border-radius:6px; font-weight:bold;">💸 ವಿತ್‌ಡ್ರಾ ಮಾಡಿ (₹1000+)</button>
       </div>
-      <div id="agSec_orders" style="display:none;">
-        <div id="agOrdersList" style="max-height:260px; overflow-y:auto; font-size:0.78rem; color:#444;">ತಂದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.</div>
-      </div>
+      <div id="agSec_orders" style="display:none;"><div id="agOrdersList" style="max-height:260px; overflow-y:auto; font-size:0.78rem;">-</div></div>
     </div>
   </div>
 
-  <!-- RETURN / EXCHANGE MODAL -->
+  <!-- RETURN MODAL -->
   <div id="returnModal" class="custom-modal">
     <div class="custom-modal-content">
-      <h3 id="lblReturnTitle" style="color:var(--danger); margin-bottom:10px; font-size:1.05rem;">🔄 ಆರ್ಡರ್ ರಿಟರ್ನ್ ಅರ್ಜಿ (ಉಚಿತ ರಿಟರ್ನ್)</h3>
-      <div style="background:#fff3e0; border:1px solid #ffe0b2; padding:8px; border-radius:6px; margin-bottom:10px; font-size:0.78rem; color:#e65100;">
-        ℹ️ ನಿಯಮದಂತೆ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಮಾಡುವಾಗ ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಚಾರ್ಜ್ ಇರುವುದಿಲ್ಲ.
-      </div>
+      <h3 style="color:var(--danger); margin-bottom:10px; font-size:1.05rem;">🔄 ಆರ್ಡರ್ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಅರ್ಜಿ</h3>
       <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; font-weight:bold;">1. ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಬರೆಯಿರಿ:</label>
-        <select id="returnReasonSelect" style="width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem;" onchange="checkCustomReturnReason(this)">
-          <option value="📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ (Item Damaged)">📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ</option>
-          <option value="📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ (Size Issue)">📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ</option>
-          <option value="❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ (Wrong Item Delivered)">❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ</option>
-          <option value="other">✍️ ಸ್ವತಃ ಕಾರಣ ಬರೆಯಿರಿ</option>
+        <label style="font-size:0.8rem; font-weight:bold;">ಕಾರಣ:</label>
+        <select id="returnReasonSelect" style="width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:6px;">
+          <option value="📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ">📦 ವಸ್ತು ಹಾನಿಯಾಗಿದೆ</option>
+          <option value="📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ">📏 ಸೈಜ್ ವ್ಯತ್ಯಾಸವಿದೆ</option>
+          <option value="❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ">❌ ತಪ್ಪಾದ ವಸ್ತು ಬಂದಿದೆ</option>
         </select>
-        <input type="text" id="customReturnReasonInput" placeholder="ಇಲ್ಲಿ ಕಾರಣ ಟೈಪ್ ಮಾಡಿ..." style="width:100%; padding:8px; margin-top:6px; border:1px solid #ccc; border-radius:6px; font-size:0.85rem; display:none;">
-      </div>
-      <div id="exchangeRefundFields">
-        <div style="margin-bottom:10px;">
-          <label style="font-size:0.8rem; font-weight:bold; color:var(--primary);">2. ಹಣ ಪಡೆಯಲು ನಿಮ್ಮ UPI ID / PhonePe / GPay ಸಂಖ್ಯೆ ನಮೂದಿಸಿ:</label>
-          <input type="text" id="customerUpiIdInput" placeholder="ಉದಾ: 8105010768anil@slc" style="width:100%; padding:8px; margin-top:4px; border:1px solid var(--primary); border-radius:6px; font-size:0.85rem; background:#f0f4ff;">
-        </div>
-        <div style="margin-bottom:10px;">
-          <label style="font-size:0.8rem; font-weight:bold; color:var(--primary);">3. QR ಕೋಡ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕ್ಯೂಆರ್ ಫೋಟೋ ಹಾಕಿ:</label>
-          <input type="file" id="returnQrInput" accept="image/*" style="width:100%; margin-top:2px; font-size:0.8rem;" onchange="previewReturnQr(event)">
-          <div id="returnQrPreview" style="margin-top:4px; display:none;">
-            <img id="previewQrImgTag" src="" style="width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
-          </div>
-        </div>
       </div>
       <div style="margin-bottom:10px;">
-        <label style="font-size:0.8rem; font-weight:bold;">4. ವಸ್ತುವಿನ ಮೊದಲನೇ ಫೋಟೋ:</label>
-        <input type="file" id="returnPhotoInput1" accept="image/*" capture="environment" style="width:100%; margin-top:2px; font-size:0.8rem;" onchange="previewReturnPhoto1(event)">
-        <div id="returnPhotoPreview1" style="margin-top:4px; display:none;">
-          <img id="previewImgTag1" src="" style="width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
-        </div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:0.8rem; font-weight:bold;">5. ವಸ್ತುವಿನ ಎರಡನೇ ಫೋಟೋ:</label>
-        <input type="file" id="returnPhotoInput2" accept="image/*" capture="environment" style="width:100%; margin-top:2px; font-size:0.8rem;" onchange="previewReturnPhoto2(event)">
-        <div id="returnPhotoPreview2" style="margin-top:4px; display:none;">
-          <img id="previewImgTag2" src="" style="width:60px; height:60px; object-fit:cover; border-radius:4px; border:1px solid #ccc;">
-        </div>
+        <label style="font-size:0.8rem; font-weight:bold; color:var(--primary);">UPI ID / PhonePe / GPay:</label>
+        <input type="text" id="customerUpiIdInput" placeholder="ಉದಾ: 8105010768@ybl" style="width:100%; padding:8px; margin-top:4px; border:1px solid var(--primary); border-radius:6px;">
       </div>
       <div style="display:flex; gap:8px;">
-        <button onclick="closeReturnModal()" style="flex:1; padding:10px; background:#666; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">ಕ್ಯಾನ್ಸಲ್</button>
-        <button id="submitReturnConfirmBtn" onclick="submitOrderReturnForm()" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">OK / ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್</button>
+        <button onclick="closeReturnModal()" style="flex:1; padding:10px; background:#666; color:#fff; border:none; border-radius:6px; font-weight:bold;">ಕ್ಯಾನ್ಸಲ್</button>
+        <button onclick="submitOrderReturnForm()" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold;">OK / ಕನ್ಫರ್ಮ್ ರಿಟರ್ನ್</button>
       </div>
     </div>
   </div>
 
-  <!-- Auto Logo Sync + Service Worker Registration + Splash Screen -->
+  <!-- STAR RATING MODAL -->
+  <div id="ratingModal" class="custom-modal">
+    <div class="custom-modal-content" style="text-align:center;">
+      <h3 style="color:var(--primary); margin-bottom:8px;">⭐ ಡೆಲಿವರಿ ರೇಟಿಂಗ್ ನೀಡಿ (1★ - 5★)</h3>
+      <div id="ratingStarsRow" style="margin:10px 0;">
+        <button class="star-select-btn active" onclick="setRatingStars(1)">★</button>
+        <button class="star-select-btn active" onclick="setRatingStars(2)">★</button>
+        <button class="star-select-btn active" onclick="setRatingStars(3)">★</button>
+        <button class="star-select-btn active" onclick="setRatingStars(4)">★</button>
+        <button class="star-select-btn active" onclick="setRatingStars(5)">★</button>
+      </div>
+      <input type="text" id="ratingCommentInput" placeholder="ಕ್ವಾಲಿಟಿ ಬಗ್ಗೆ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಬರೆಯಿರಿ..." style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;">
+      <div style="display:flex; gap:8px;">
+        <button onclick="document.getElementById('ratingModal').style.display='none'" style="flex:1; padding:9px; background:#777; color:#fff; border:none; border-radius:6px; font-weight:bold;">ಮುಚ್ಚಿ</button>
+        <button onclick="submitOrderRating()" style="flex:1; padding:9px; background:var(--success); color:#fff; border:none; border-radius:6px; font-weight:bold;">ಸಲ್ಲಿಸಿ</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (async function autoSyncPoonamLogo() {
       const owner = "rathodanil35198-droid", repo = "Local-market", branch = "main", storageKey = "poonam_logo_sha";
@@ -829,31 +653,56 @@
   </script>
 
   <script>
-    const RAZORPAY_LIVE_KEY = ""; // ನಿಮ್ಮ Razorpay Live Key ('rzp_live_...') ಇಲ್ಲಿ ಸೇರಿಸಿದರೆ ತಕ್ಷಣ Auto UPI ಆನ್ ಆಗುತ್ತದೆ
-    let isSubmittingOrder = false; // ಡಬಲ್ ಕ್ಲಿಕ್ ತಡೆಯಲು ಲಾಕ್
-    let rzpVerifiedTxnId = "";
-    let rzpPaymentSuccess = false;
+    const RAZORPAY_LIVE_KEY = "";
+    const ADMIN_WHATSAPP_NUMBER = "918105010768", AGENT_COMMISSION_PERCENT = 10;
+
+    let isSubmittingOrder = false, rzpVerifiedTxnId = "", rzpPaymentSuccess = false;
+    let allProducts = [], allShopsMap = {}, allOrdersList = [], allRatingsList = [], allAgentWithdrawalsList = [];
+    let validShopIds = new Set(), bannerList = [], currentCategoryFilter = '';
+    let activeReturnOrder = null, activeRatingOrder = null, selectedRatingStars = 5;
+    let isExchangeActionMode = false, chosenStarRating = 5, activeTrackingOrderId = null;
+    let selectedProduct = null, selectedSize = '', selectedColorPhoto = '', productQty = 1;
+    let currentLang = localStorage.getItem('app_lang') || 'kn', deferredPrompt = null, bannerSlideIndex = 0, bannerIntervalId = null, sharedProductIdsFilter = [];
+
+    // Bilingual Taluk & District Helper
+    const TALUK_EN_MAP = {
+      'ಶಹಾಪುರ': 'Shahapur', 'ಶಹಾಪುರ್': 'Shahapur', 'ಯಾದಗಿರಿ': 'Yadgir', 'ಸುರಪುರ': 'Surapur',
+      'ಜೇವರ್ಗಿ': 'Jevargi', 'ಕಲಬುರ್ಗಿ': 'Kalaburagi', 'ಗುಲ್ಬರ್ಗ': 'Gulbarga', 'ರಾಯಚೂರು': 'Raichur'
+    };
+    const TALUK_HI_MAP = {
+      'ಶಹಾಪುರ': 'शाहपुर', 'ಶಹಾಪುರ್': 'शाहपुर', 'ಯಾದಗಿರಿ': 'यादगीर', 'ಸುರಪುರ': 'सुरपुर',
+      'ಜೇವರ್ಗಿ': 'जेवर्गी', 'ಕಲಬುರ್ಗಿ': 'कलबुर्गी', 'ಗುಲ್ಬರ್ಗ': 'गुलबर्गा', 'ರಾಯಚೂರು': 'रायचूर'
+    };
+
+    function formatBilingualPlace(name, lang) {
+      const clean = (name || '').trim();
+      if (!clean) return '';
+      if (/[a-zA-Z]/.test(clean)) return clean;
+      if (lang === 'hi') {
+        const hi = TALUK_HI_MAP[clean] || clean;
+        const en = TALUK_EN_MAP[clean] || clean;
+        return hi === en ? hi : `${hi} / ${en}`;
+      }
+      const en = TALUK_EN_MAP[clean] || clean;
+      return clean === en ? clean : `${clean} / ${en}`;
+    }
 
     function openPolicyModal(type) {
       const titleEl = document.getElementById('policyModalTitle'), bodyEl = document.getElementById('policyModalBody');
-      if (type === 'privacy') {
-        titleEl.innerText = 'ಗೌಪ್ಯತಾ ನೀತಿ (Privacy Policy)';
-        bodyEl.innerHTML = `<p><b>ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ (Poonam Shopping App)</b> ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ಗೌರವಿಸುತ್ತದೆ.</p><br><p><b>1. ನಾವು ಸಂಗ್ರಹಿಸುವ ಮಾಹಿತಿ:</b> ಆರ್ಡರ್ ಡೆಲಿವರಿ ಮಾಡಲು ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ನಂಬರ್, ಮತ್ತು ವಿಳಾಸವನ್ನು ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.</p><br><p><b>2. ಮಾಹಿತಿಯ ಬಳಕೆ:</b> ನಿಮ್ಮ ಆರ್ಡರ್ ಸ್ಥಿತಿ ತಿಳಿಸಲು ಮತ್ತು ಉಚಿತ ಡೆಲಿವರಿ ತಲುಪಿಸಲು ಈ ಮಾಹಿತಿಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.</p><br><p><b>3. ಖಾತೆ ಅಳಿಸುವಿಕೆ:</b> Account &gt; Delete My Account ಮೂಲಕ ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.</p><br><p><b>4. ಸಂಪರ್ಕ:</b> +91 8105010768</p>`;
-      } else {
-        titleEl.innerText = 'ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು (Terms)';
-        bodyEl.innerHTML = `<p><b>1. ಆರ್ಡರ್ ಮತ್ತು ಡೆಲಿವರಿ:</b> 1-2 ದಿನಗಳಲ್ಲಿ ಉಚಿತ ಡೆಲಿವರಿ. ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ OTP ಕಡ್ಡಾಯ.</p><br><p><b>2. ರಿಟರ್ನ್ ಮತ್ತು ಎಕ್ಸ್ಚೇಂಜ್:</b> ವಸ್ತು ಡೆಲಿವರಿ ಆದ 12 ಗಂಟೆಗಳ ಒಳಗೆ ರಿಟರ್ನ್/ಎಕ್ಸ್ಚೇಂಜ್ ವಿನಂತಿ ಸಲ್ಲಿಸಬಹುದು.</p><br><p><b>3. ಪಾವತಿ:</b> COD ಅಥವಾ Razorpay UPI.</p><br><p><b>4. ಏಜೆಂಟ್ ಕಮಿಷನ್:</b> ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾದ ನಂತರ 10% ಕಮಿಷನ್ Unlocked ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.</p>`;
-      }
+      titleEl.innerText = type === 'privacy' ? 'ಗೌಪ್ಯತಾ ನೀತಿ (Privacy Policy)' : 'ನಿಯಮಗಳು (Terms)';
+      bodyEl.innerHTML = type === 'privacy'
+        ? `<p><b>ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್</b> ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ಗೌರವಿಸುತ್ತದೆ. ಡೆಲಿವರಿಗಾಗಿ ಹೆಸರು, ಮೊಬೈಲ್ ಮತ್ತು ವಿಳಾಸ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.</p>`
+        : `<p>1-2 ದಿನದಲ್ಲಿ ಉಚಿತ ಡೆಲಿವರಿ. ಡೆಲಿವರಿ ಆದ 12 ಗಂಟೆಯೊಳಗೆ ರಿಟರ್ನ್/ಎಕ್ಸ್ಚೇಂಜ್ ಸಲ್ಲಿಸಬಹುದು.</p>`;
       document.getElementById('policyModal').style.display = 'flex';
     }
 
     function showAppAlert(msg, onOk) {
       const modal = document.getElementById('appPopupModal');
       document.getElementById('appPopupEditBtn').style.display = 'none';
-      document.getElementById('appPopupTitle').innerText = '🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್';
       document.getElementById('appPopupMessage').innerText = msg;
-      document.getElementById('appPopupInputWrap').style.display = 'none';
-      const cancelBtn = document.getElementById('appPopupCancelBtn'), okBtn = document.getElementById('appPopupOkBtn');
-      cancelBtn.style.display = 'none'; okBtn.innerText = 'OK';
+      document.getElementById('appPopupCancelBtn').style.display = 'none';
+      const okBtn = document.getElementById('appPopupOkBtn');
+      okBtn.innerText = 'OK';
       okBtn.onclick = () => { modal.style.display = 'none'; if (typeof onOk === 'function') onOk(); };
       modal.style.display = 'flex';
     }
@@ -861,15 +710,9 @@
     function showAppConfirm(msg, onConfirm, onCancel, onEditPen) {
       const modal = document.getElementById('appPopupModal');
       const editBtn = document.getElementById('appPopupEditBtn');
-      if (typeof onEditPen === 'function') {
-        editBtn.style.display = 'inline-flex';
-        editBtn.onclick = () => { modal.style.display = 'none'; onEditPen(); };
-      } else {
-        editBtn.style.display = 'none';
-      }
-      document.getElementById('appPopupTitle').innerText = '🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್';
+      if (typeof onEditPen === 'function') { editBtn.style.display = 'inline-flex'; editBtn.onclick = () => { modal.style.display = 'none'; onEditPen(); }; }
+      else editBtn.style.display = 'none';
       document.getElementById('appPopupMessage').innerText = msg;
-      document.getElementById('appPopupInputWrap').style.display = 'none';
       const cancelBtn = document.getElementById('appPopupCancelBtn'), okBtn = document.getElementById('appPopupOkBtn');
       cancelBtn.style.display = 'inline-block'; cancelBtn.innerText = 'ರದ್ದುಮಾಡಿ'; okBtn.innerText = 'OK / ಹೌದು';
       okBtn.onclick = () => { modal.style.display = 'none'; editBtn.style.display = 'none'; if (typeof onConfirm === 'function') onConfirm(); };
@@ -877,68 +720,40 @@
       modal.style.display = 'flex';
     }
 
-    // Auto-Capture State, District, Taluk from Taluk Pincode
     async function autoFillTalukByPincode(pin) {
       const cleanPin = (pin || '').replace(/\D/g, '').slice(0, 6);
       const statusEl = document.getElementById('talukPinStatus');
       if (cleanPin.length !== 6) { statusEl.innerText = ''; return; }
-      statusEl.innerText = '⏳ ಹುಡುಕಲಾಗುತ್ತಿದೆ / Fetching location...';
+      statusEl.innerText = '⏳ ಹುಡುಕಲಾಗುತ್ತಿದೆ...';
       try {
-        const res = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`);
-        const data = await res.json();
+        const data = await (await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`)).json();
         if (data?.[0]?.Status === 'Success' && data[0].PostOffice?.length > 0) {
           const po = data[0].PostOffice[0];
           document.getElementById('custState').value = po.State || '';
           document.getElementById('custDistrict').value = po.District || '';
           document.getElementById('custTaluk').value = po.Block && po.Block !== 'NA' ? po.Block : (po.Taluk || po.Name || '');
           statusEl.innerText = `✅ ${po.District}, ${po.State}`;
-        } else {
-          statusEl.innerText = '⚠️ ಪಿನ್ ಕೋಡ್ ಪತ್ತೆಯಾಗಲಿಲ್ಲ, ದಯವಿಟ್ಟು ಟೈಪ್ ಮಾಡಿ';
         }
-      } catch (e) {
-        statusEl.innerText = '⚠️ ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ, ದಯವಿಟ್ಟು ಟೈಪ್ ಮಾಡಿ';
-      }
+      } catch (e) { statusEl.innerText = '⚠️ ಟೈಪ್ ಮಾಡಿ'; }
     }
 
-    // Auto-Capture Post Office Villages from Post Office Pincode
     async function autoFillPostOfficeByPincode(pin) {
       const cleanPin = (pin || '').replace(/\D/g, '').slice(0, 6);
-      const statusEl = document.getElementById('poPinStatus');
-      const selectEl = document.getElementById('custPostOfficeVillageSelect');
+      const statusEl = document.getElementById('poPinStatus'), selectEl = document.getElementById('custPostOfficeVillageSelect');
       if (cleanPin.length !== 6) { statusEl.innerText = ''; selectEl.style.display = 'none'; return; }
-      statusEl.innerText = '⏳ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ...';
       try {
-        const res = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`);
-        const data = await res.json();
+        const data = await (await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`)).json();
         if (data?.[0]?.Status === 'Success' && data[0].PostOffice?.length > 0) {
           const list = data[0].PostOffice;
-          selectEl.innerHTML = `<option value="">-- ಊರು / ಪೋಸ್ಟ್ ಆಫೀಸ್ ಆಯ್ಕೆಮಾಡಿ --</option>` + list.map(po => `<option value="${po.Name}">${po.Name} (${po.BranchType})</option>`).join('');
+          selectEl.innerHTML = `<option value="">-- ಊರು ಆಯ್ಕೆಮಾಡಿ --</option>` + list.map(po => `<option value="${po.Name}">${po.Name}</option>`).join('');
           selectEl.style.display = 'block';
           document.getElementById('custPostOfficeVillage').value = list[0].Name || '';
-          statusEl.innerText = `✅ ${list.length} ಪೋಸ್ಟ್ ಆಫೀಸ್ ಸಿಕ್ಕಿವೆ`;
-        } else {
-          selectEl.style.display = 'none';
-          statusEl.innerText = '⚠️ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ ಪತ್ತೆಯಾಗಲಿಲ್ಲ';
+          statusEl.innerText = `✅ ${list.length} ಪೋಸ್ಟ್ ಆಫೀಸ್`;
         }
-      } catch (e) {
-        selectEl.style.display = 'none';
-        statusEl.innerText = '⚠️ ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ, ದಯವಿಟ್ಟು ಟೈಪ್ ಮಾಡಿ';
-      }
+      } catch (e) { selectEl.style.display = 'none'; }
     }
 
-    function toggleCustomLandmarkInput(val) {
-      const customEl = document.getElementById('custLandmarkCustom');
-      if (val === 'ಇತರ') { customEl.focus(); }
-    }
-
-    let allProducts = [], allShopsMap = {}, allOrdersList = [], allRatingsList = [], allAgentWithdrawalsList = [];
-    let validShopIds = new Set(), bannerList = [], currentCategoryFilter = '';
-    let activeReturnOrder = null, activeReturnOrderId = null, isExchangeActionMode = false, exchangeBudgetPrice = 0;
-    let returnBase64Photo1 = '', returnBase64Photo2 = '', returnBase64Qr = '', agWithdrawQrBase64 = '';
-    let chosenStarRating = 5, activeTrackingOrderId = null;
-    let selectedProduct = null, selectedSize = '', selectedColorName = '', selectedColorPhoto = '', productQty = 1;
-    let currentLang = localStorage.getItem('app_lang') || 'kn', deferredPrompt = null, bannerSlideIndex = 0, bannerIntervalId = null, sharedProductIdsFilter = [];
-    const ADMIN_WHATSAPP_NUMBER = "918105010768", AGENT_COMMISSION_PERCENT = 10;
+    function toggleCustomLandmarkInput(val) { if (val === 'ಇತರ') document.getElementById('custLandmarkCustom').focus(); }
 
     window.addEventListener('DOMContentLoaded', () => {
       captureReferralCodeFromUrl();
@@ -947,15 +762,6 @@
       if (window.db) { checkAppLiveStatus(); verifyCustomerExistsInFirebase(); window.initFirebaseAppData(); }
       checkInstallStatusAndButton();
       loadAgentProfileToUI();
-      window.addEventListener('popstate', (event) => {
-        event.preventDefault();
-        const detailScr = document.getElementById('productDetailScreen'), checkoutScr = document.getElementById('checkoutScreen'), ordersScr = document.getElementById('myOrdersScreen'), orderDetailsScr = document.getElementById('orderDetailsScreen'), pocketScr = document.getElementById('pocketMoneyScreen'), categoriesScr = document.getElementById('categoriesViewContainer');
-        if (orderDetailsScr.style.display === 'block') { activeTrackingOrderId = null; openMyOrdersScreen(); }
-        else if (checkoutScr.style.display === 'block') { handleCheckoutBack(); }
-        else if (detailScr.style.display === 'block' || ordersScr.style.display === 'block' || pocketScr.style.display === 'block' || categoriesScr.style.display === 'block') { activeTrackingOrderId = null; goBackToHome(); }
-        else history.pushState({ page: 'main' }, '', window.location.href);
-      });
-      history.pushState({ page: 'main' }, '', window.location.href);
     });
 
     function captureReferralCodeFromUrl() {
@@ -969,21 +775,18 @@
         if (pids) sharedProductIdsFilter = pids.split(',').map(x => x.trim()).filter(Boolean);
       } catch(e) {}
     }
-
     function getActiveRefCode() { return (localStorage.getItem('active_ref_agent_code') || '').trim().toUpperCase(); }
+
     function openAgentPortal() { loadAgentProfileToUI(); renderAgentShareProductCheckboxes(); refreshAgentDashboardData(); document.getElementById('agentPortalModal').style.display = 'flex'; }
     function closeAgentPortal() { document.getElementById('agentPortalModal').style.display = 'none'; }
-
     function switchAgentTab(tabName) {
       ['login', 'share', 'wallet', 'orders'].forEach(t => {
-        const sec = document.getElementById('agSec_' + t), btn = document.getElementById('agTabBtn_' + t);
-        if (sec) sec.style.display = (t === tabName) ? 'block' : 'none';
-        if (btn) { if (t === tabName) btn.classList.add('active'); else btn.classList.remove('active'); }
+        document.getElementById('agSec_' + t).style.display = (t === tabName) ? 'block' : 'none';
+        document.getElementById('agTabBtn_' + t).classList.toggle('active', t === tabName);
       });
       if (tabName === 'share') renderAgentShareProductCheckboxes();
-      if (tabName === 'wallet' || tabName === 'orders' || tabName === 'share') refreshAgentDashboardData();
+      refreshAgentDashboardData();
     }
-
     function loadAgentProfileToUI() {
       try {
         const saved = JSON.parse(localStorage.getItem('my_agent_profile') || '{}');
@@ -994,118 +797,61 @@
         document.getElementById('agPincodeInput').value = saved.pincode || '';
         document.getElementById('agVillageInput').value = saved.village || '';
         document.getElementById('agUpiInput').value = saved.upiId || '';
-        const withdrawUpiEl = document.getElementById('agWithdrawUpiInput');
-        if (withdrawUpiEl && !withdrawUpiEl.value) withdrawUpiEl.value = saved.upiId || '';
-        const idBar = document.getElementById('agentActiveIdBar');
         if (saved.code) {
-          idBar.style.display = 'block';
+          document.getElementById('agentActiveIdBar').style.display = 'block';
           document.getElementById('agDisplayCode').innerText = saved.code;
-          document.getElementById('agDisplayStatus').innerText = saved.status || 'Active';
-          updateAgentShareLinkPreview();
-        } else {
-          idBar.style.display = 'none';
-          document.getElementById('agRefLinkText').innerText = 'ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.';
+          document.getElementById('agRefLinkText').innerText = `${window.location.origin}${window.location.pathname}?ref=${saved.code}`;
         }
       } catch(e) {}
     }
-
     function renderAgentShareProductCheckboxes() {
       const box = document.getElementById('agProductCheckboxList');
       if (!box) return;
-      if (allProducts.length === 0) { box.innerHTML = '<p style="font-size:0.75rem; color:#777; text-align:center;">ಸದ್ಯ ಯಾವುದೇ ವಸ್ತುಗಳು ಲಭ್ಯವಿಲ್ಲ.</p>'; return; }
-      box.innerHTML = allProducts.map(p => {
-        const price = getAdjustedPrice(p.price);
-        let img = p.colors?.[0]?.photos?.[0] || p.photo || 'https://via.placeholder.com/40';
-        return `<label style="display:flex; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #eee; font-size:0.78rem; cursor:pointer;"><input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${p.name}" data-price="${price}" onchange="updateAgentShareLinkPreview()"><img src="${img}" style="width:32px; height:32px; object-fit:cover; border-radius:4px; border:1px solid #ddd; flex-shrink:0;"><span style="flex:1; color:#212121; font-weight:500;">${p.name}</span><b style="color:#2e7d32;">₹${price}</b></label>`;
-      }).join('');
+      box.innerHTML = allProducts.map(p => `<label style="display:flex; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #eee; font-size:0.78rem;"><input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${p.name}" data-price="${getAdjustedPrice(p.price)}"><span>${p.name}</span><b>₹${getAdjustedPrice(p.price)}</b></label>`).join('');
     }
-
-    function toggleSelectAllAgentProducts(masterCheck) { document.querySelectorAll('.ag-prod-check').forEach(el => { el.checked = masterCheck.checked; }); updateAgentShareLinkPreview(); }
-    function getSelectedAgentShareUrl() {
-      const code = localStorage.getItem('my_agent_code'); if (!code) return '';
-      const baseUrl = window.location.origin + window.location.pathname;
-      const checked = Array.from(document.querySelectorAll('.ag-prod-check:checked')).map(el => el.value);
-      if (checked.length === 1) return `${baseUrl}?ref=${code}&pid=${checked[0]}`;
-      if (checked.length > 1) return `${baseUrl}?ref=${code}&pids=${checked.join(',')}`;
-      return `${baseUrl}?ref=${code}`;
-    }
-    function getSelectedAgentShareMessage() {
-      const url = getSelectedAgentShareUrl(); if (!url) return '';
-      const checkedEls = Array.from(document.querySelectorAll('.ag-prod-check:checked'));
-      if (checkedEls.length > 0) return `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್\n${checkedEls.map(el => `• ${el.dataset.name} — ₹${el.dataset.price}`).join('\n')}\n\n${url}`;
-      return `🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್\n${url}`;
-    }
-    function updateAgentShareLinkPreview() { const linkEl = document.getElementById('agRefLinkText'); if (linkEl) linkEl.innerText = getSelectedAgentShareUrl() || 'ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ.'; }
-
     async function saveAgentProfile() {
-      const name = document.getElementById('agNameInput').value.trim(), phone = document.getElementById('agPhoneInput').value.trim(), district = document.getElementById('agDistrictInput').value.trim(), taluk = document.getElementById('agTalukInput').value.trim(), pincode = document.getElementById('agPincodeInput').value.trim(), village = document.getElementById('agVillageInput').value.trim(), upiId = document.getElementById('agUpiInput').value.trim();
-      if (!name || !/^\d{10}$/.test(phone) || !district || !taluk || !pincode || !village || !upiId) { showAppAlert("ದಯವಿಟ್ಟು ಹೆಸರು, ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಪಿನ್ ಕೋಡ್, ಊರು ಮತ್ತು UPI ID ನಮೂದಿಸಿ."); return; }
-      const agentCode = localStorage.getItem('my_agent_code') || ('AG' + phone.slice(-4) + Math.floor(10 + Math.random() * 89));
-      const profileData = { name, phone, district, taluk, pincode, village, upiId, code: agentCode, commissionPercent: AGENT_COMMISSION_PERCENT, status: 'Active', updatedAt: Date.now() };
-      localStorage.setItem('my_agent_profile', JSON.stringify(profileData));
-      localStorage.setItem('my_agent_code', agentCode);
-      try { await window.setDoc(window.doc(window.db, "agents", phone), profileData, { merge: true }); } catch(e) {}
-      loadAgentProfileToUI();
-      showAppAlert(`✅ ಏಜೆಂಟ್ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ Agent ID: ${agentCode}`);
-      switchAgentTab('share');
+      const name = document.getElementById('agNameInput').value.trim(), phone = document.getElementById('agPhoneInput').value.trim();
+      const district = document.getElementById('agDistrictInput').value.trim(), taluk = document.getElementById('agTalukInput').value.trim();
+      const pincode = document.getElementById('agPincodeInput').value.trim(), village = document.getElementById('agVillageInput').value.trim(), upiId = document.getElementById('agUpiInput').value.trim();
+      if (!name || !/^\d{10}$/.test(phone) || !upiId) { showAppAlert("ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಮತ್ತು UPI ID ನಮೂದಿಸಿ."); return; }
+      const code = localStorage.getItem('my_agent_code') || ('AG' + phone.slice(-4) + Math.floor(10 + Math.random() * 89));
+      const profile = { name, phone, district, taluk, pincode, village, upiId, code, status: 'Active', updatedAt: Date.now() };
+      localStorage.setItem('my_agent_profile', JSON.stringify(profile)); localStorage.setItem('my_agent_code', code);
+      try { await window.setDoc(window.doc(window.db, "agents", phone), profile, { merge: true }); } catch(e) {}
+      loadAgentProfileToUI(); showAppAlert(`✅ Agent ID: ${code}`); switchAgentTab('share');
     }
-
-    function copyAgentRefLink() {
-      const msg = getSelectedAgentShareMessage(); if (!msg) { showAppAlert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(msg).then(() => showAppAlert("✅ ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!")).catch(() => showAppAlert("ಈ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:\n" + msg));
-      else showAppAlert("ಈ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ:\n" + msg);
-    }
-    function shareAgentLinkOnWhatsApp() {
-      const msg = getSelectedAgentShareMessage(); if (!msg) { showAppAlert("ಮೊದಲು ಲಾಗಿನ್ ಆಗಿ Agent ID ಪಡೆಯಿರಿ."); switchAgentTab('login'); return; }
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
-    }
+    function copyAgentRefLink() { const txt = document.getElementById('agRefLinkText').innerText; if (navigator.clipboard) navigator.clipboard.writeText(txt); showAppAlert("✅ ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!"); }
+    function shareAgentLinkOnWhatsApp() { window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(document.getElementById('agRefLinkText').innerText)}`, '_blank'); }
     function shareCurrentProductAsAgent() {
       if (!selectedProduct) return;
       const code = localStorage.getItem('my_agent_code') || getActiveRefCode();
-      const baseUrl = window.location.origin + window.location.pathname;
-      const txt = `• ${selectedProduct.name} — ₹${getAdjustedPrice(selectedProduct.price)}\n${baseUrl}${code ? `?ref=${code}&pid=${selectedProduct.id}` : `?pid=${selectedProduct.id}`}`;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+      const url = `${window.location.origin}${window.location.pathname}${code ? `?ref=${code}&pid=${selectedProduct.id}` : `?pid=${selectedProduct.id}`}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${selectedProduct.name} — ₹${getAdjustedPrice(selectedProduct.price)}\n${url}`)}`, '_blank');
     }
-
     function refreshAgentDashboardData() {
-      const myCode = (localStorage.getItem('my_agent_code') || '').trim().toUpperCase();
-      if (!myCode) { document.getElementById('agPendingAmt').innerText = '₹0'; document.getElementById('agUnlockedAmt').innerText = '₹0'; document.getElementById('agReversedAmt').innerText = '₹0'; document.getElementById('agPaidAmt').innerText = '₹0'; return; }
+      const myCode = (localStorage.getItem('my_agent_code') || '').toUpperCase();
+      if (!myCode) return;
       const myOrders = allOrdersList.filter(o => (o.agentId || '').toUpperCase() === myCode);
       let pending = 0, unlocked = 0, reversed = 0;
       myOrders.forEach(o => {
-        const comm = Number(o.agentCommission || 0), st = (o.status || '').toUpperCase();
-        if (o.isReturned || o.isCancelled || st === 'CANCELLED_BY_DELIVERY_BOY') reversed += comm;
-        else if (st === 'DELIVERED' || st === 'STEP_4' || st === 'COMPLETED') unlocked += comm;
-        else pending += comm;
+        const c = Number(o.agentCommission || 0), st = (o.status || '').toUpperCase();
+        if (o.isReturned || o.isCancelled) reversed += c;
+        else if (st === 'DELIVERED' || st === 'COMPLETED') unlocked += c;
+        else pending += c;
       });
-      const paidTotal = allAgentWithdrawalsList.filter(w => (w.agentCode || '').toUpperCase() === myCode && w.status === 'PAID').reduce((acc, w) => acc + Number(w.amount || 0), 0);
+      const paid = allAgentWithdrawalsList.filter(w => (w.agentCode || '').toUpperCase() === myCode && w.status === 'PAID').reduce((a,b) => a + Number(b.amount||0), 0);
       document.getElementById('agPendingAmt').innerText = `₹${pending}`;
-      document.getElementById('agUnlockedAmt').innerText = `₹${Math.max(0, unlocked - paidTotal)}`;
+      document.getElementById('agUnlockedAmt').innerText = `₹${Math.max(0, unlocked - paid)}`;
       document.getElementById('agReversedAmt').innerText = `₹${reversed}`;
-      document.getElementById('agPaidAmt').innerText = `₹${paidTotal}`;
-      const listEl = document.getElementById('agOrdersList');
-      listEl.innerHTML = myOrders.length === 0 ? '<p style="text-align:center;color:#777;padding:12px;">ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಬಂದಿಲ್ಲ.</p>' : myOrders.sort((a,b) => (b.timestamp||0)-(a.timestamp||0)).map(o => `<div style="border:1px solid #e0e0e0; border-radius:6px; padding:8px; margin-bottom:6px; background:#fff;"><b>${o.productName}</b><div style="font-size:0.72rem;">ID: ${o.orderId || o.id} | ₹${o.totalPrice || 0}</div></div>`).join('');
+      document.getElementById('agPaidAmt').innerText = `₹${paid}`;
+      document.getElementById('agOrdersList').innerHTML = myOrders.map(o => `<div style="border:1px solid #eee; padding:6px; margin-bottom:4px;"><b>${o.productName}</b> — ₹${o.totalPrice}</div>`).join('');
     }
-
-    function previewAgentWithdrawQr(event) {
-      const file = event.target.files[0];
-      if (file) compressImage(file, (url) => { agWithdrawQrBase64 = url; document.getElementById('agWithdrawQrImg').src = url; document.getElementById('agWithdrawQrPreview').style.display = 'block'; });
-    }
-    function requestAgentWithdraw() {
-      const amount = Number(document.getElementById('agUnlockedAmt').innerText.replace('₹', '') || 0);
-      if (amount < 1000) { showAppAlert("ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯ. ನಿಮ್ಮ Unlocked ಮೊತ್ತ: ₹" + amount); return; }
-      document.getElementById('agWithdrawFormBox').style.display = 'block';
-    }
-    async function submitAgentWithdrawRequest() {
+    async function requestAgentWithdraw() {
+      const amt = Number(document.getElementById('agUnlockedAmt').innerText.replace('₹','') || 0);
+      if (amt < 1000) { showAppAlert("ಕನಿಷ್ಠ ₹1000 ಆದರೆ ಮಾತ್ರ ವಿತ್‌ಡ್ರಾ ಮಾಡಲು ಸಾಧ್ಯ."); return; }
       const saved = JSON.parse(localStorage.getItem('my_agent_profile') || '{}');
-      const upiId = (document.getElementById('agWithdrawUpiInput').value || saved.upiId || '').trim();
-      const amount = Number(document.getElementById('agUnlockedAmt').innerText.replace('₹', '') || 0);
-      if (amount < 1000 || (!upiId && !agWithdrawQrBase64)) { showAppAlert("UPI ID ನಮೂದಿಸಿ ಅಥವಾ QR ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."); return; }
-      try {
-        await window.addDoc(window.collection(window.db, "agent_withdrawals"), { agentCode: saved.code, agentName: saved.name, agentPhone: saved.phone, upiId, qrPhoto: agWithdrawQrBase64 || '', amount, status: 'PENDING', timestamp: Date.now() });
-        document.getElementById('agWithdrawFormBox').style.display = 'none';
-        showAppAlert(`✅ ₹${amount} ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ!`);
-      } catch(e) { showAppAlert("Error: " + e.message); }
+      await window.addDoc(window.collection(window.db, "agent_withdrawals"), { agentCode: saved.code, agentName: saved.name, upiId: saved.upiId, amount: amt, status: 'PENDING', timestamp: Date.now() });
+      showAppAlert("✅ ವಿತ್‌ಡ್ರಾ ರಿಕ್ವೆಸ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ!");
     }
 
     function checkInstallStatusAndButton() {
@@ -1116,164 +862,66 @@
     function checkCustomerLoginStatus() {
       if (!localStorage.getItem('customer_phone_key')) document.getElementById('customerLoginOverlay').style.display = 'flex';
       else { document.getElementById('customerLoginOverlay').style.display = 'none'; loadSavedAddress(); }
-      checkInstallStatusAndButton();
     }
-
     function selectPaymentMode(mode) {
       document.getElementById('selectedPaymentMode').value = mode;
-      const upiBtn = document.getElementById('optUpi'), codBtn = document.getElementById('optCod'), qrBox = document.getElementById('qrDisplayBox');
-      if (mode === 'UPI') {
-        upiBtn.classList.add('selected'); codBtn.classList.remove('selected'); qrBox.style.display = 'block';
-        document.getElementById('upiStatusIcon').innerText = '✔'; document.getElementById('codStatusIcon').innerText = '›';
-      } else {
-        codBtn.classList.add('selected'); upiBtn.classList.remove('selected'); qrBox.style.display = 'none';
-        document.getElementById('codStatusIcon').innerText = '✔'; document.getElementById('upiStatusIcon').innerText = '›';
-      }
+      document.getElementById('optCod').classList.toggle('selected', mode === 'COD');
+      document.getElementById('optUpi').classList.toggle('selected', mode === 'UPI');
+      document.getElementById('qrDisplayBox').style.display = mode === 'UPI' ? 'block' : 'none';
+      document.getElementById('codStatusIcon').innerText = mode === 'COD' ? '✔' : '›';
+      document.getElementById('upiStatusIcon').innerText = mode === 'UPI' ? '✔' : '›';
       updateCheckoutTotals();
     }
-
     function triggerRazorpayAutoPayment() {
       const grandTotal = isExchangeActionMode ? 0 : (getAdjustedPrice(selectedProduct?.price || 0) * productQty);
-      if (!RAZORPAY_LIVE_KEY) {
-        showAppAlert("⏳ Razorpay Live Key (`rzp_live_`) ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ. Key ಸೇರಿಸಿದ ತಕ್ಷಣ ಆಟೋ UPI ಪೇಮೆಂಟ್ ಓಪನ್ ಆಗುತ್ತದೆ.");
-        return;
-      }
-      rzpPaymentSuccess = true;
-      rzpVerifiedTxnId = "RZP_" + Date.now();
+      if (!RAZORPAY_LIVE_KEY) { showAppAlert("⏳ Razorpay Live Key (rzp_live_) ಸೇರಿಸಿದ ತಕ್ಷಣ ಆಟೋ UPI ಪೇಮೆಂಟ್ ಓಪನ್ ಆಗುತ್ತದೆ."); return; }
+      rzpPaymentSuccess = true; rzpVerifiedTxnId = "RZP_" + Date.now();
       document.getElementById('rzpPaidAmtTxt').innerText = "₹" + grandTotal;
       document.getElementById('razorpaySuccessBadge').style.display = 'block';
     }
-
     function getAdjustedPrice(rawPrice) { return Number(rawPrice || 0) + 100; }
-
     function updateCheckoutTotals() {
       if (!selectedProduct) return;
-      let basePrice = getAdjustedPrice(selectedProduct.price) * productQty;
-      let grandTotal = isExchangeActionMode ? 0 : basePrice;
+      const basePrice = getAdjustedPrice(selectedProduct.price) * productQty;
+      const grandTotal = isExchangeActionMode ? 0 : basePrice;
       document.getElementById('checkoutBasePriceText').innerText = "₹" + basePrice;
-      document.getElementById('checkoutDeliveryFeeText').innerText = translations[currentLang].freeDelivery;
       document.getElementById('checkoutGrandTotalText').innerText = "₹" + grandTotal;
       document.getElementById('btnPayAmountText').innerText = "₹" + grandTotal;
     }
 
     async function handleCustomerLogin() {
-      const name = document.getElementById('loginCustName').value.trim(), phone = document.getElementById('loginCustPhone').value.trim(), consent = document.getElementById('loginPolicyConsent').checked;
-      if (!name || !/^\d{10}$/.test(phone) || !consent) { showAppAlert("ದಯವಿಟ್ಟು ಸರಿಯಾದ ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿ ಒಪ್ಪಿಗೆ ನೀಡಿ."); return; }
-      let customerId = Math.floor(1000 + Math.random() * 9000).toString();
+      const name = document.getElementById('loginCustName').value.trim(), phone = document.getElementById('loginCustPhone').value.trim();
+      if (!name || !/^\d{10}$/.test(phone) || !document.getElementById('loginPolicyConsent').checked) { showAppAlert("ಸರಿಯಾದ ಹೆಸರು, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಮತ್ತು ಒಪ್ಪಿಗೆ ನೀಡಿ."); return; }
+      const customerId = Math.floor(1000 + Math.random() * 9000).toString();
       localStorage.setItem('customer_phone_key', phone); localStorage.setItem('customer_name_key', name); localStorage.setItem('customer_id_key', customerId);
       try { await window.setDoc(window.doc(window.db, "customers_meta", phone), { name, phone, customerId, createdAt: Date.now(), deleted: false }, { merge: true }); } catch(e) {}
-      showAppAlert(`🎉 ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ!\nನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ: ${customerId}`);
       document.getElementById('customerLoginOverlay').style.display = 'none';
       loadSavedAddress();
     }
-
-    function logoutCustomer() {
-      showAppConfirm("ನೀವು ಲಾಗ್ ಔಟ್ ಮಾಡಲು ಬಯಸುವಿರಾ?", () => {
-        localStorage.removeItem('customer_phone_key'); localStorage.removeItem('customer_name_key'); localStorage.removeItem('customer_id_key');
-        document.getElementById('customerLoginOverlay').style.display = 'flex';
-      });
-    }
+    function logoutCustomer() { showAppConfirm("ಲಾಗ್ ಔಟ್ ಮಾಡಬೇಕೇ?", () => { localStorage.removeItem('customer_phone_key'); document.getElementById('customerLoginOverlay').style.display = 'flex'; }); }
     function deleteCustomerAccount() {
       const phone = localStorage.getItem('customer_phone_key');
-      showAppConfirm("ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲು ಬಯಸುವಿರಾ?", async () => {
-        if (phone && window.db) { try { await window.setDoc(window.doc(window.db, "customers_meta", phone), { deleted: true, deletedAt: Date.now() }, { merge: true }); } catch(e) {} }
-        localStorage.clear(); showAppAlert("ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ.", () => location.reload());
+      showAppConfirm("ಖಾತೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?", async () => {
+        if (phone && window.db) { try { await window.setDoc(window.doc(window.db, "customers_meta", phone), { deleted: true }, { merge: true }); } catch(e) {} }
+        localStorage.clear(); location.reload();
       });
     }
-
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; checkInstallStatusAndButton(); });
-    async function installAppPrompt() {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-      else showAppAlert("ಬ್ರೌಸರ್ ಮೇಲಿರುವ ಮೂರು ಚುಕ್ಕೆಗಳ (⋮) ಮೆನು ಕ್ಲಿಕ್ ಮಾಡಿ 'Install app' ಆಯ್ಕೆಮಾಡಿ.");
-    }
+    async function installAppPrompt() { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; } else showAppAlert("ಬ್ರೌಸರ್ ಮೆನುವಿನಿಂದ 'Install app' ಆಯ್ಕೆಮಾಡಿ."); }
     function playCoinSound() { const s = document.getElementById('coinSound'); if (s) { s.currentTime = 0; s.play().catch(() => {}); } }
     function shareAppOnWhatsApp() {
       const code = localStorage.getItem('my_agent_code') || getActiveRefCode();
-      const baseUrl = window.location.origin + window.location.pathname;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ — 1-2 ದಿನದಲ್ಲಿ ಉಚಿತ ಡೆಲಿವರಿ!\n${code ? `${baseUrl}?ref=${code}` : window.location.href}`)}`, '_blank');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್\n${window.location.origin}${window.location.pathname}${code ? `?ref=${code}` : ''}`)}`, '_blank');
     }
 
-    const translations = {
-      kn: {
-        appTitle: "ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ | Poonam Shopping App | पूनम शॉपिंग ऐप", brandTitle: "🛍️ ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್",
-        installBtn: "📲 ಇನ್‌ಸ್ಟಾಲ್", pocketMoney: "💰 ಪಾಕೆಟ್", agentBtn: "🤝 ಏಜೆಂಟ್",
-        searchPlaceholder: "ಪ್ರಾಡಕ್ಟ್, ಕ್ಯಾಟಗರಿ ಅಥವಾ ಅಂಗಡಿ ಹುಡುಕಿ...", heroBanner: "🎉 ಪೂನಂ ಶಾಪಿಂಗ್ ಆಪ್ - ವಿಶೇಷ ಆಫರ್‌ಗಳು",
-        allCategories: "ಎಲ್ಲಾ ವರ್ಗಗಳು", navHome: "ಹೋಮ್", navCat: "ಕ್ಯಾಟಗರಿಗಳು", navAcc: "ಅಕೌಂಟ್", navOrders: "ಆರ್ಡರ್ಸ್",
-        chipAll: "🌟 ಎಲ್ಲಾ", chipClothes: "👔 ಬಟ್ಟೆಗಳು", chipChappal: "🩴 ಚಪ್ಪಲಿ", chipShoes: "👞 ಶೂಸ್",
-        chipSandal: "👡 ಸ್ಯಾಂಡಲ್", chipShirt: "👕 ಶರ್ಟ್ ಸೆಟ್", chipElec: "💻 ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್",
-        chipGift: "🎁 ಗಿಫ್ಟ್ ಐಟಂ", chipSaree: "🥻 ಸೀರೆಗಳು", chipDress: "👗 ಡ್ರೆಸ್", chipKids: "👶 ಮಕ್ಕಳ ಡ್ರೆಸ್", chipMobile: "📱 ಮೊಬೈಲ್",
-        prodDetailTitle: "ಪ್ರಾಡಕ್ಟ್ ವಿವರಣೆ", colorTitle: "ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:", variantTitle: "ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ", qtyLabel: "ಸರಕು ಪ್ರಮಾಣ:",
-        deliveryBadge: "🚚 <b>1 ರಿಂದ 2 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಡೆಲಿವರಿ ನಿಮ್ಮ ಹತ್ತಿರ ತಲುಪುತ್ತದೆ! - ಉಚಿತ ಡೆಲಿವರಿ!</b>",
-        reviewsHeading: "⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು", moreProducts: "🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು",
-        shareEarn: "📤 ಶೇರ್ & ಗಳಿಸಿ", addToCart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", buyNow: "ಖರೀದಿಸಿ",
-        checkoutHeader: "ಡೆಲಿವರಿ ವಿಳಾಸ ನಮೂದಿಸಿ / Delivery Address", deliveryAddrTitle: "📍 ನಿಮ್ಮ ಡೆಲಿವರಿ ವಿಳಾಸ / Delivery Address:",
-        paymentMethodTitle: "💳 ಪಾವತಿ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ / Payment Method:", codOptionText: "💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ / Cash on Delivery",
-        freeDelivery: "ಉಚಿತ ಡೆಲಿವರಿ", proceedPaymentBtn: "ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ / Confirm Order",
-        myOrdersHeader: "ನನ್ನ ಆರ್ಡರ್‌ಗಳು", orderDetailsHeader: "ಆರ್ಡರ್ ವಿವರಗಳು & ಟ್ರ್ಯಾಕಿಂಗ್",
-        lblCustName: "ಹೆಸರು / Name *", lblCustFullName: "ಫುಲ್ ನೇಮ್ / Full Name *", lblCustPhone: "ಮೊಬೈಲ್ ನಂಬರ್ / Mobile Number *",
-        lblCustPincode: "ತಾಲೂಕ್ ಪಿನ್ ಕೋಡ್ / Taluk Pincode *", lblCustState: "ರಾಜ್ಯ / State *", lblCustDistrict: "ಜಿಲ್ಲೆ / District *",
-        lblCustTaluk: "ತಾಲೂಕು / Taluk *", lblCustPostPincode: "ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ / Post Office Pincode *",
-        lblCustPostVillage: "ಪೋಸ್ಟ್ ಆಫೀಸ್ ಊರು / Post Office Village *", lblCustVillage: "ನಿಮ್ಮ ಊರು / ಗ್ರಾಮ / Village / Town *",
-        lblCustLandmark: "ಡೆಲಿವರಿ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ / Delivery Landmark *", nextLangLabel: "English"
-      },
-      en: {
-        appTitle: "Poonam Shopping App", brandTitle: "🛍️ Poonam Shopping App",
-        installBtn: "📲 Install", pocketMoney: "💰 Pocket", agentBtn: "🤝 Agent",
-        searchPlaceholder: "Search product, category or shop...", heroBanner: "🎉 Poonam Shopping App - Special Offers",
-        allCategories: "All Categories", navHome: "Home", navCat: "Categories", navAcc: "Account", navOrders: "Orders",
-        chipAll: "🌟 All", chipClothes: "👔 Clothes", chipChappal: "🩴 Slippers", chipShoes: "👞 Shoes",
-        chipSandal: "👡 Sandals", chipShirt: "👕 Shirt Set", chipElec: "💻 Electronics",
-        chipGift: "🎁 Gift Items", chipSaree: "🥻 Sarees", chipDress: "👗 Dress", chipKids: "👶 Kids Dress", chipMobile: "📱 Mobiles",
-        prodDetailTitle: "Product Description", colorTitle: "Select Color:", variantTitle: "Select Size", qtyLabel: "Quantity:",
-        deliveryBadge: "🚚 <b>Delivery within 1-2 days! - Free Delivery!</b>",
-        reviewsHeading: "⭐ Customer Star Ratings & Reviews", moreProducts: "🔥 More Products",
-        shareEarn: "📤 Share & Earn", addToCart: "Add to Cart", buyNow: "Buy Now",
-        checkoutHeader: "Enter Delivery Address", deliveryAddrTitle: "📍 Delivery Address:",
-        paymentMethodTitle: "💳 Select Payment Method:", codOptionText: "💵 Cash on Delivery",
-        freeDelivery: "Free Delivery", proceedPaymentBtn: "Confirm Order",
-        myOrdersHeader: "My Orders", orderDetailsHeader: "Order Details & Tracking",
-        lblCustName: "Name *", lblCustFullName: "Full Name *", lblCustPhone: "Mobile Number *",
-        lblCustPincode: "Taluk Pincode *", lblCustState: "State *", lblCustDistrict: "District *",
-        lblCustTaluk: "Taluk *", lblCustPostPincode: "Post Office Pincode *",
-        lblCustPostVillage: "Post Office Village *", lblCustVillage: "Village / Town *",
-        lblCustLandmark: "Delivery Landmark *", nextLangLabel: "हिन्दी"
-      },
-      hi: {
-        appTitle: "पूनम शॉपिंग ऐप | Poonam Shopping App", brandTitle: "🛍️ पूनम शॉपिंग ऐप",
-        installBtn: "📲 इंस्टॉल", pocketMoney: "💰 पॉकेट", agentBtn: "🤝 एजेंट",
-        searchPlaceholder: "प्रोडक्ट, कैटेगरी या दुकान खोजें...", heroBanner: "🎉 पूनम शॉपिंग ऐप - विशेष ऑफ़र",
-        allCategories: "सभी श्रेणियां", navHome: "होम", navCat: "कैटेगरी", navAcc: "अकाउंट", navOrders: "ऑर्डर",
-        chipAll: "🌟 सभी", chipClothes: "👔 कपड़े", chipChappal: "🩴 चप्पल", chipShoes: "👞 जूते",
-        chipSandal: "👡 सैंडल", chipShirt: "👕 शर्ट सेट", chipElec: "💻 इलेक्ट्रॉनिक्स",
-        chipGift: "🎁 गिफ्ट आइटम", chipSaree: "🥻 साड़ी", chipDress: "👗 ड्रेस", chipKids: "👶 बच्चों की ड्रेस", chipMobile: "📱 मोबाइल",
-        prodDetailTitle: "प्रोडक्ट विवरण", colorTitle: "रंग चुनें:", variantTitle: "साइज चुनें", qtyLabel: "मात्रा:",
-        deliveryBadge: "🚚 <b>1 से 2 दिनों में डिलीवरी! - मुफ्त डिलीवरी!</b>",
-        reviewsHeading: "⭐ ग्राहक स्टार रेटिंग और रिव्यू", moreProducts: "🔥 अन्य उत्पाद",
-        shareEarn: "📤 शेयर और कमाएं", addToCart: "कार्ट में जोड़ें", buyNow: "अभी खरीदें",
-        checkoutHeader: "डिलीवरी पता / Delivery Address", deliveryAddrTitle: "📍 डिलीवरी पता / Delivery Address:",
-        paymentMethodTitle: "💳 भुगतान का तरीका / Payment Method:", codOptionText: "💵 कैश ऑन डिलीवरी / Cash on Delivery",
-        freeDelivery: "मुफ्त डिलीवरी", proceedPaymentBtn: "ऑर्डर कन्फर्म करें / Confirm Order",
-        myOrdersHeader: "मेरे ऑर्डर", orderDetailsHeader: "ऑर्डर विवरण और ट्रैकिंग",
-        lblCustName: "नाम / Name *", lblCustFullName: "पूरा नाम / Full Name *", lblCustPhone: "मोबाइल नंबर / Mobile Number *",
-        lblCustPincode: "तालुका पिन कोड / Taluk Pincode *", lblCustState: "राज्य / State *", lblCustDistrict: "जिला / District *",
-        lblCustTaluk: "तालुका / Taluk *", lblCustPostPincode: "पोस्ट ऑफिस पिन कोड / Post Office Pincode *",
-        lblCustPostVillage: "पोस्ट ऑफिस गांव / Post Office Village *", lblCustVillage: "गांव / शहर / Village / Town *",
-        lblCustLandmark: "लैंडमार्क / Delivery Landmark *", nextLangLabel: "ಕನ್ನಡ"
-      }
-    };
-
     function checkAppLiveStatus() {
-      window.onSnapshot(window.doc(window.db, "settings", "instapp_control"), (docSnap) => {
-        if (docSnap.exists() && docSnap.data().isOnline === false) document.getElementById('serverDownOverlay').style.display = 'flex';
-        else document.getElementById('serverDownOverlay').style.display = 'none';
+      window.onSnapshot(window.doc(window.db, "settings", "instapp_control"), (snap) => {
+        document.getElementById('serverDownOverlay').style.display = (snap.exists() && snap.data().isOnline === false) ? 'flex' : 'none';
       });
     }
     async function verifyCustomerExistsInFirebase() {
-      const savedPhone = localStorage.getItem('customer_phone_key'); if (!savedPhone) return;
-      try {
-        const deletedDoc = await window.getDoc(window.doc(window.db, "customers_meta", savedPhone));
-        if (deletedDoc.exists() && deletedDoc.data().deleted === true) { localStorage.removeItem('customer_phone_key'); document.getElementById('serverDownOverlay').style.display = 'flex'; }
-      } catch(e) {}
+      const p = localStorage.getItem('customer_phone_key'); if (!p) return;
+      try { const d = await window.getDoc(window.doc(window.db, "customers_meta", p)); if (d.exists() && d.data().deleted === true) { localStorage.removeItem('customer_phone_key'); document.getElementById('serverDownOverlay').style.display = 'flex'; } } catch(e) {}
     }
 
     window.initFirebaseAppData = function() { startRealtimeShopOwners(); startRealtimeBanners(); startRealtimeAllOrdersAndRatings(); };
@@ -1291,27 +939,19 @@
         });
       } catch(e) {}
       try { window.onSnapshot(window.collection(window.db, "agent_withdrawals"), (snap) => { allAgentWithdrawalsList = []; snap.forEach(d => allAgentWithdrawalsList.push({ id: d.id, ...d.data() })); }); } catch(e) {}
-      try { window.onSnapshot(window.collection(window.db, "product_ratings"), (snap) => { allRatingsList = []; snap.forEach(d => allRatingsList.push({ id: d.id, ...d.data() })); if (selectedProduct) refreshProductRatingAndStats(selectedProduct); applyLocationFilter(); }); } catch(e) {}
-    }
-
-    function getProductRatingSummary(prod) {
-      let prodRatings = allRatingsList.filter(r => r.productId === prod.id);
-      let count = prodRatings.length, sum = prodRatings.reduce((acc, r) => acc + Number(r.stars || 0), 0);
-      let starCounts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-      prodRatings.forEach(r => { if (starCounts[r.stars] !== undefined) starCounts[r.stars]++; });
-      if (count === 0 && Number(prod.ratingCount || 0) > 0) { count = Number(prod.ratingCount); sum = Number(prod.ratingSum || (count * 4.5)); }
-      return { avg: count > 0 ? (sum / count).toFixed(1) : "0.0", count, reviews: prodRatings, starCounts };
+      try { window.onSnapshot(window.collection(window.db, "product_ratings"), (snap) => { allRatingsList = []; snap.forEach(d => allRatingsList.push({ id: d.id, ...d.data() })); if (selectedProduct) refreshProductRatingAndStats(selectedProduct); }); } catch(e) {}
     }
 
     function refreshProductRatingAndStats(prod) {
       if (!prod) return;
-      const rSummary = getProductRatingSummary(prod);
-      let m = allOrdersList.filter(o => (o.productName || "").toLowerCase().includes((prod.name || "").toLowerCase()) && !o.isCancelled);
-      let ret = m.filter(o => o.isReturned === true).length;
-      document.getElementById('detailRatingBadge').innerText = rSummary.count > 0 ? `${rSummary.avg} ★` : `ಹೊಸದು ★`;
-      document.getElementById('detailRatingCountText').innerText = rSummary.count > 0 ? `| ${rSummary.count} ರೇಟಿಂಗ್‌ಗಳು` : `| ಇನ್ನೂ ರೇಟಿಂಗ್ ಇಲ್ಲ`;
-      document.getElementById('detailOrderStatsBox').innerHTML = `📊 <b>ಖರೀದಿ & ರಿಟರ್ನ್ ಲೆಕ್ಕ:</b><br>• ಒಟ್ಟು ಆರ್ಡರ್: <b>${m.length}</b> | ರಿಟರ್ನ್ ಆದವು: <b style="color:#d32f2f;">${ret}</b>`;
-      document.getElementById('detailReviewsContent').innerHTML = rSummary.reviews.length === 0 ? 'ಇನ್ನೂ ಯಾವುದೇ ರೇಟಿಂಗ್ ಬಂದಿಲ್ಲ.' : rSummary.reviews.map(rv => `<div style="border-bottom:1px solid #f0f0f0; padding:6px 0;"><span class="rating-pill">${rv.stars} ★</span> <b>${rv.customerName || 'ಗ್ರಾಹಕರು'}</b><div>${rv.comment || ''}</div></div>`).join('');
+      const list = allRatingsList.filter(r => r.productId === prod.id);
+      const avg = list.length ? (list.reduce((a,b) => a + Number(b.stars||0), 0) / list.length).toFixed(1) : "0.0";
+      document.getElementById('detailRatingBadge').innerText = list.length ? `${avg} ★` : `ಹೊಸದು ★`;
+      document.getElementById('detailRatingCountText').innerText = `| ${list.length} ರೇಟಿಂಗ್‌ಗಳು`;
+      const orders = allOrdersList.filter(o => (o.productName || "").includes(prod.name) && !o.isCancelled);
+      const rets = orders.filter(o => o.isReturned).length;
+      document.getElementById('detailOrderStatsBox').innerHTML = `📊 <b>ಖರೀದಿ & ರಿಟರ್ನ್ ಲೆಕ್ಕ:</b> ಒಟ್ಟು ಆರ್ಡರ್: <b>${orders.length}</b> | ರಿಟರ್ನ್: <b style="color:#d32f2f;">${rets}</b>`;
+      document.getElementById('detailReviewsContent').innerHTML = list.length ? list.map(rv => `<div style="border-bottom:1px solid #f0f0f0; padding:6px 0;"><span class="rating-pill">${rv.stars} ★</span> <b>${rv.customerName || 'ಗ್ರಾಹಕರು'}</b><div>${rv.comment || ''}</div></div>`).join('') : 'ಇನ್ನೂ ಯಾವುದೇ ರೇಟಿಂಗ್ ಬಂದಿಲ್ಲ.';
     }
 
     function startRealtimeBanners() {
@@ -1320,7 +960,7 @@
           bannerList = []; snap.forEach(d => { if (d.data().imageUrl) bannerList.push(d.data()); });
           const track = document.getElementById('heroSliderTrack');
           if (bannerList.length > 0) {
-            track.innerHTML = bannerList.map((b, i) => `<div class="hero-slide" onclick="handleBannerClick(${i})"><img src="${b.imageUrl}" alt="Ad Banner"></div>`).join('');
+            track.innerHTML = bannerList.map((b, i) => `<div class="hero-slide" onclick="handleBannerClick(${i})"><img src="${b.imageUrl}" alt="Ad"></div>`).join('');
             if (bannerIntervalId) clearInterval(bannerIntervalId);
             if (bannerList.length > 1) bannerIntervalId = setInterval(() => { bannerSlideIndex = (bannerSlideIndex + 1) % bannerList.length; track.style.transform = `translateX(-${bannerSlideIndex * 100}%)`; }, 3000);
           }
@@ -1343,32 +983,32 @@
         window.onSnapshot(window.collection(window.db, "products"), (snap) => {
           allProducts = []; snap.forEach(d => { const p = { id: d.id, ...d.data() }; if (validShopIds.size === 0 || validShopIds.has(p.shopId)) allProducts.push(p); });
           applyLocationFilter();
-          if (window._pendingOpenProductId) { const tid = window._pendingOpenProductId; window._pendingOpenProductId = null; openProductDetail(tid); }
+          if (window._pendingOpenProductId) { const t = window._pendingOpenProductId; window._pendingOpenProductId = null; openProductDetail(t); }
         });
       } catch(e) {}
     }
 
     function filterByCategory(cat) {
       currentCategoryFilter = cat;
-      document.querySelectorAll('.cat-chip').forEach(el => { if (el.innerText.includes(cat) || (cat === '' && el.id === 'chipAll')) el.classList.add('active'); else el.classList.remove('active'); });
+      document.querySelectorAll('.cat-chip').forEach(el => el.classList.toggle('active', (cat === '' && el.id === 'chipAll') || (cat !== '' && el.innerText.includes(cat))));
       applyLocationFilter(); showScreen('homeViewContainer');
     }
     function applyLocationFilter() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      let filtered = allProducts.filter(p => {
-        let shop = allShopsMap[p.shopId];
-        return (q === "" || (p.name||"").toLowerCase().includes(q) || (shop?.shopName||"").toLowerCase().includes(q)) &&
-               (currentCategoryFilter === "" || (p.category||"").toLowerCase().includes(currentCategoryFilter.toLowerCase()) || (p.name||"").toLowerCase().includes(currentCategoryFilter.toLowerCase())) &&
-               (sharedProductIdsFilter.length === 0 || sharedProductIdsFilter.includes(p.id));
+      const filtered = allProducts.filter(p => {
+        const shop = allShopsMap[p.shopId];
+        return (!q || (p.name||'').toLowerCase().includes(q) || (shop?.shopName||'').toLowerCase().includes(q)) &&
+               (!currentCategoryFilter || (p.category||'').toLowerCase().includes(currentCategoryFilter.toLowerCase()) || (p.name||'').toLowerCase().includes(currentCategoryFilter.toLowerCase())) &&
+               (!sharedProductIdsFilter.length || sharedProductIdsFilter.includes(p.id));
       });
       renderProducts(filtered);
     }
     function renderProducts(list) {
       const grid = document.getElementById('productsGrid');
-      if (!list || list.length === 0) { grid.innerHTML = `<div style="grid-column:span 2; text-align:center; padding:25px; background:#fff; border-radius:8px;">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯ ವಸ್ತುಗಳು ಲಭ್ಯವಿಲ್ಲ.</div>`; return; }
+      if (!list.length) { grid.innerHTML = `<div style="grid-column:span 2; text-align:center; padding:25px; background:#fff; border-radius:8px;">ಸದ್ಯ ವಸ್ತುಗಳು ಲಭ್ಯವಿಲ್ಲ.</div>`; return; }
       grid.innerHTML = list.map(p => {
-        let img = p.colors?.[0]?.photos?.[0] || p.photo || 'https://via.placeholder.com/150';
-        let shop = allShopsMap[p.shopId];
+        const img = p.colors?.[0]?.photos?.[0] || p.photo || 'https://via.placeholder.com/150';
+        const shop = allShopsMap[p.shopId];
         return `<div class="product-card" onclick="openProductDetail('${p.id}')"><div class="img-box"><img src="${img}" alt="${p.name}"></div><div><div class="prod-title">${p.name}</div><div style="font-size:0.7rem; color:#666;">🏪 ${shop ? shop.shopName : 'Store'}</div><div class="price-row"><span class="curr-price">₹${getAdjustedPrice(p.price)}</span>${p.oldPrice ? `<span class="old-price">₹${getAdjustedPrice(p.oldPrice)}</span>` : ''}</div></div></div>`;
       }).join('');
     }
@@ -1376,82 +1016,56 @@
 
     function openProductDetail(id) {
       selectedProduct = allProducts.find(p => p.id === id); if (!selectedProduct) return;
-      productQty = 1; document.getElementById('qtyDisplay').innerText = productQty;
-      let shop = allShopsMap[selectedProduct.shopId];
+      productQty = 1; document.getElementById('qtyDisplay').innerText = 1;
+      const shop = allShopsMap[selectedProduct.shopId];
       document.getElementById('detailTitle').innerText = selectedProduct.name;
       document.getElementById('detailShopName').innerText = "ಅಂಗಡಿ: " + (shop ? shop.shopName : "Store");
-      document.getElementById('detailShopLocation').innerText = "📍 ಸ್ಥಳ: " + (shop ? `${shop.taluk || ''}${shop.district ? ', ' + shop.district : ''}` : '');
+      document.getElementById('detailShopLocation').innerText = "📍 " + (shop ? `${formatBilingualPlace(shop.taluk, currentLang)} | ${formatBilingualPlace(shop.district, currentLang)}` : '');
       refreshProductRatingAndStats(selectedProduct);
-      let sizes = selectedProduct.variants?.length > 0 ? selectedProduct.variants : ['Free Size', 'M', 'L', 'XL'];
+      const sizes = selectedProduct.variants?.length ? selectedProduct.variants : ['Free Size', 'M', 'L', 'XL'];
       selectedSize = sizes[0];
-      document.getElementById('variantOptionsContainer').innerHTML = sizes.map((s, idx) => `<button class="size-btn ${idx === 0 ? 'selected' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`).join('');
-      let photos = selectedProduct.colors?.[0]?.photos || [selectedProduct.photo];
-      document.getElementById('sliderTrack').innerHTML = photos.map(img => `<img src="${img}" onclick="openZoomImage('${img}')" style="width:100vw; height:410px; object-fit:cover; background:#fff;">`).join('');
+      document.getElementById('variantOptionsContainer').innerHTML = sizes.map((s, i) => `<button class="size-btn ${i===0?'selected':''}" onclick="selectSize(this,'${s}')">${s}</button>`).join('');
+      const photos = selectedProduct.colors?.[0]?.photos || [selectedProduct.photo];
+      document.getElementById('sliderTrack').innerHTML = photos.map(img => `<img src="${img}" onclick="openZoomImage('${img}')">`).join('');
       document.getElementById('detailPrice').innerText = "₹" + getAdjustedPrice(selectedProduct.price);
       document.getElementById('detailOldPrice').innerText = selectedProduct.oldPrice ? "₹" + getAdjustedPrice(selectedProduct.oldPrice) : "";
       showScreen('productDetailScreen');
-      document.getElementById('productDetailScreen').scrollTop = 0;
     }
     function openZoomImage(url) { document.getElementById('zoomedImgTag').src = url; document.getElementById('imageZoomModal').style.display = 'flex'; }
-    function selectSize(btn, size) { document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); selectedSize = size; }
-    function changeQty(val) { productQty = Math.max(1, productQty + val); document.getElementById('qtyDisplay').innerText = productQty; document.getElementById('detailPrice').innerText = "₹" + (getAdjustedPrice(selectedProduct.price) * productQty); }
+    function selectSize(btn, s) { document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); selectedSize = s; }
+    function changeQty(v) { productQty = Math.max(1, productQty + v); document.getElementById('qtyDisplay').innerText = productQty; document.getElementById('detailPrice').innerText = "₹" + (getAdjustedPrice(selectedProduct.price) * productQty); }
 
     function openCheckoutScreen() {
-      const refCode = getActiveRefCode();
-      document.getElementById('checkoutRefBox').style.display = refCode ? 'block' : 'none';
-      if (refCode) document.getElementById('checkoutRefCodeText').innerText = refCode;
+      const ref = getActiveRefCode();
+      document.getElementById('checkoutRefBox').style.display = ref ? 'block' : 'none';
+      if (ref) document.getElementById('checkoutRefCodeText').innerText = ref;
       document.getElementById('checkoutStep1Address').style.display = 'block';
       document.getElementById('checkoutStep2Payment').style.display = 'none';
-      document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].checkoutHeader;
-      rzpPaymentSuccess = false;
-      document.getElementById('razorpaySuccessBadge').style.display = 'none';
-      updateCheckoutTotals();
-      showScreen('checkoutScreen');
+      rzpPaymentSuccess = false; document.getElementById('razorpaySuccessBadge').style.display = 'none';
+      updateCheckoutTotals(); showScreen('checkoutScreen');
     }
-
     function proceedToPaymentStep() {
-      const name = document.getElementById('custName').value.trim();
-      const fullName = document.getElementById('custFullName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const pincode = document.getElementById('custPincode').value.trim();
-      const state = document.getElementById('custState').value.trim();
-      const district = document.getElementById('custDistrict').value.trim();
-      const taluk = document.getElementById('custTaluk').value.trim();
-      const postOfficePincode = document.getElementById('custPostOfficePincode').value.trim();
-      const postOfficeVillage = document.getElementById('custPostOfficeVillage').value.trim();
-      const village = document.getElementById('custVillage').value.trim();
-      const lmOpt = document.getElementById('custLandmarkOption').value;
-      const lmCustom = document.getElementById('custLandmarkCustom').value.trim();
-      const landmark = (lmOpt === 'ಇತರ' ? lmCustom : [lmOpt, lmCustom].filter(Boolean).join(' - '));
-
+      const name = document.getElementById('custName').value.trim(), fullName = document.getElementById('custFullName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim(), pincode = document.getElementById('custPincode').value.trim();
+      const state = document.getElementById('custState').value.trim(), district = document.getElementById('custDistrict').value.trim(), taluk = document.getElementById('custTaluk').value.trim();
+      const postOfficePincode = document.getElementById('custPostOfficePincode').value.trim(), postOfficeVillage = document.getElementById('custPostOfficeVillage').value.trim();
+      const village = document.getElementById('custVillage').value.trim(), lmOpt = document.getElementById('custLandmarkOption').value, lmCustom = document.getElementById('custLandmarkCustom').value.trim();
+      const landmark = lmOpt === 'ಇತರ' ? lmCustom : [lmOpt, lmCustom].filter(Boolean).join(' - ');
       if (!name || !fullName || !/^\d{10}$/.test(phone) || pincode.length !== 6 || !state || !district || !taluk || postOfficePincode.length !== 6 || !postOfficeVillage || !village || !landmark) {
-        showAppAlert("ದಯವಿಟ್ಟು ಎಲ್ಲಾ ವಿಳಾಸದ ಮಾಹಿತಿಯನ್ನು (ಹೆಸರು, ಫುಲ್ ನೇಮ್, 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್, ಪಿನ್ ಕೋಡ್, ರಾಜ್ಯ, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಪೋಸ್ಟ್ ಆಫೀಸ್, ಊರು ಮತ್ತು ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್) ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ.");
-        return;
+        showAppAlert("ದಯವಿಟ್ಟು ಎಲ್ಲಾ ವಿಳಾಸದ ಮಾಹಿತಿಯನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಭರ್ತಿ ಮಾಡಿ."); return;
       }
-
-      const confirmMsg = `ಈ ವಿಳಾಸ ಸರಿಯಾಗಿದೆಯೇ? ದಯವಿಟ್ಟು ಕನ್ಫರ್ಮ್ ಮಾಡಿ:\n\n👤 ಹೆಸರು: ${name} (${fullName})\n📱 ಮೊಬೈಲ್: ${phone}\n🏠 ಊರು: ${village}\n📍 ತಾಲೂಕ್: ${taluk} (ಪಿನ್: ${pincode})\n📮 ಪೋಸ್ಟ್ ಆಫೀಸ್: ${postOfficeVillage} (ಪಿನ್: ${postOfficePincode})\n🗺️ ಜಿಲ್ಲೆ: ${district}, ರಾಜ್ಯ: ${state}\n🏫 ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್: ${landmark}`;
-
-      showAppConfirm(
-        confirmMsg,
-        () => {
-          localStorage.setItem('customer_phone_key', phone);
-          localStorage.setItem('customer_saved_address', JSON.stringify({ name, fullName, phone, pincode, state, district, taluk, postOfficePincode, postOfficeVillage, village, lmOpt, lmCustom, landmark }));
-          document.getElementById('checkoutStep1Address').style.display = 'none';
-          document.getElementById('checkoutStep2Payment').style.display = 'block';
-          document.getElementById('lblCheckoutHeader').innerText = translations[currentLang].paymentMethodTitle;
-          updateCheckoutTotals();
-          document.getElementById('checkoutScreen').scrollTop = 0;
-        },
-        null,
-        () => {
-          // ಪೆನ್ ಐಕಾನ್ ಒತ್ತಿದರೆ ನೇರವಾಗಿ ಅಡ್ರೆಸ್ ಫಾರ್ಮ್ ತಿದ್ದಲು ಓಪನ್ ಆಗುತ್ತದೆ
-          document.getElementById('checkoutStep2Payment').style.display = 'none';
-          document.getElementById('checkoutStep1Address').style.display = 'block';
-          document.getElementById('custName').focus();
-        }
-      );
+      const msg = `ಈ ವಿಳಾಸ ಸರಿಯಾಗಿದೆಯೇ?\n\n👤 ${name} (${fullName})\n📱 ${phone}\n🏠 ${village}\n📍 ${taluk} (${pincode}) | ${district}\n📮 ${postOfficeVillage} (${postOfficePincode})\n🏫 ${landmark}`;
+      showAppConfirm(msg, () => {
+        localStorage.setItem('customer_phone_key', phone);
+        localStorage.setItem('customer_saved_address', JSON.stringify({ name, fullName, phone, pincode, state, district, taluk, postOfficePincode, postOfficeVillage, village, lmOpt, lmCustom, landmark }));
+        document.getElementById('checkoutStep1Address').style.display = 'none';
+        document.getElementById('checkoutStep2Payment').style.display = 'block';
+        updateCheckoutTotals();
+      }, null, () => {
+        document.getElementById('checkoutStep2Payment').style.display = 'none';
+        document.getElementById('checkoutStep1Address').style.display = 'block';
+      });
     }
-
     function handleCheckoutBack() {
       if (document.getElementById('checkoutStep2Payment').style.display === 'block') {
         document.getElementById('checkoutStep2Payment').style.display = 'none';
@@ -1460,49 +1074,44 @@
     }
 
     async function initiateOrderProcess() {
-      if (isSubmittingOrder) return; // ಡಬಲ್ ಕ್ಲಿಕ್ ತಡೆ
-      const paymentMode = document.getElementById('selectedPaymentMode').value;
+      if (isSubmittingOrder) return;
+      const mode = document.getElementById('selectedPaymentMode').value;
       const btn = document.getElementById('confirmOrderBtn');
-      if (paymentMode === 'UPI' && !rzpPaymentSuccess && !RAZORPAY_LIVE_KEY) {
-        showAppAlert("⏳ Razorpay Live Key ಸೇರಿಸಿದ ನಂತರ ಆಟೋ UPI ಪಾವತಿ ಮಾಡಬಹುದು. ಈಗ ಆರ್ಡರ್ ಮಾಡಲು 'ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ' ಆಯ್ಕೆಮಾಡಿ.");
-        return;
+      if (mode === 'UPI' && !rzpPaymentSuccess && !RAZORPAY_LIVE_KEY) {
+        showAppAlert("⏳ Razorpay Live Key ಸೇರಿಸಿದ ನಂತರ ಆಟೋ UPI ಪಾವತಿ ಮಾಡಬಹುದು. ಈಗ COD ಆಯ್ಕೆಮಾಡಿ."); return;
       }
-
-      isSubmittingOrder = true;
-      btn.disabled = true;
-      btn.innerText = "⏳ ಆರ್ಡರ್ ಆಗುತ್ತಿದೆ... / Processing...";
-
+      isSubmittingOrder = true; btn.disabled = true; btn.innerText = "⏳ ಆರ್ಡರ್ ಆಗುತ್ತಿದೆ...";
       const savedAddr = JSON.parse(localStorage.getItem('customer_saved_address') || '{}');
-      let grandTotal = isExchangeActionMode ? 0 : (getAdjustedPrice(selectedProduct.price) * productQty);
-      let otp = Math.floor(1000 + Math.random() * 9000).toString();
-      let cancelOtp = Math.floor(1000 + Math.random() * 9000).toString();
-      let orderId = 'OD' + Math.floor(100000000000 + Math.random() * 900000000000);
-      let now = new Date();
-      let orderData = {
+      const grandTotal = isExchangeActionMode ? 0 : (getAdjustedPrice(selectedProduct.price) * productQty);
+      const deliveryOtp = Math.floor(1000 + Math.random() * 9000).toString();
+      const shopOtp = Math.floor(1000 + Math.random() * 9000).toString(); // ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ ಪ್ರತ್ಯೇಕ OTP
+      const cancelOtp = Math.floor(1000 + Math.random() * 9000).toString();
+      const orderId = 'OD' + Math.floor(100000000000 + Math.random() * 900000000000);
+      const now = new Date();
+      const orderData = {
         orderId, productId: selectedProduct.id,
         productName: `${selectedProduct.name} [Size: ${selectedSize}, Qty: ${productQty}]`,
         productPhoto: selectedColorPhoto || selectedProduct.photo,
         basePrice: getAdjustedPrice(selectedProduct.price), totalPrice: grandTotal, deliveryFee: 0,
         shopId: selectedProduct.shopId, shopName: allShopsMap[selectedProduct.shopId]?.shopName || "Store",
-        customer: savedAddr, paymentMode, paymentStatus: paymentMode === 'UPI' ? 'SUCCESS' : 'COD_PENDING',
-        upiTransactionId: rzpVerifiedTxnId || '', deliveryOtp: otp, cancelOtp, returnOtp: otp, pickupOtp: otp,
+        shopTaluk: allShopsMap[selectedProduct.shopId]?.taluk || savedAddr.taluk || '',
+        shopDistrict: allShopsMap[selectedProduct.shopId]?.district || savedAddr.district || '',
+        customer: savedAddr, paymentMode: mode, paymentStatus: mode === 'UPI' ? 'SUCCESS' : 'COD_PENDING',
+        upiTransactionId: rzpVerifiedTxnId || '',
+        deliveryOtp, shopOtp, cancelOtp, cancelOtpSent: false, returnOtp: deliveryOtp, pickupOtp: deliveryOtp,
         agentId: getActiveRefCode() || '', agentCommission: getActiveRefCode() ? Math.round((grandTotal * AGENT_COMMISSION_PERCENT) / 100) : 0,
         status: 'STEP_1', orderDate: now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        expectedDeliveryDate: new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
         isCancelled: false, isReturned: false, timestamp: Date.now()
       };
-
       try {
         await window.setDoc(window.doc(window.db, "orders", orderId), orderData);
         playCoinSound();
-        showAppAlert(`🎉 ನಿಮ್ಮ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ!\nಆರ್ಡರ್ ID: ${orderId}`);
+        showAppAlert(`🎉 ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ!\nಆರ್ಡರ್ ID: ${orderId}`);
         openOrderDetails({ id: orderId, ...orderData });
       } catch(e) {
-        showAppAlert("⚠️ ಸರ್ವರ್ ಸಂಪರ್ಕ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಂಟರ್ನೆಟ್ ಚೆಕ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+        showAppAlert("⚠️ ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
       } finally {
-        isSubmittingOrder = false;
-        btn.disabled = false;
-        btn.innerText = translations[currentLang].proceedPaymentBtn;
+        isSubmittingOrder = false; btn.disabled = false; btn.innerText = "ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ / Confirm Order";
       }
     }
 
@@ -1511,20 +1120,18 @@
       const phone = localStorage.getItem('customer_phone_key'), container = document.getElementById('ordersContainer');
       if (!phone) { container.innerHTML = `<p style="text-align:center; color:#777;">ಯಾವುದೇ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>`; showScreen('myOrdersScreen'); return; }
       window.onSnapshot(window.query(window.collection(window.db, "orders"), window.where("customer.phone", "==", phone)), (snapshot) => {
-        let orders = []; snapshot.forEach(d => orders.push({ id: d.id, ...d.data() }));
-        orders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        container.innerHTML = orders.length === 0 ? `<p style="text-align:center; color:#777;">ಯಾವುದೇ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>` : orders.map(o => `
-          <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;" onclick='openOrderDetails(${JSON.stringify(o)})'>
-            <div class="order-id-badge">🆔 ${o.orderId || o.id}</div>
-            <div style="display:flex; gap:10px; align-items:center;">
+        const orders = []; snapshot.forEach(d => orders.push({ id: d.id, ...d.data() }));
+        orders.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+        container.innerHTML = orders.length ? orders.map(o => {
+          const payBadge = o.paymentMode === 'UPI' ? `<span class="pay-badge-ok">✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ (UPI)</span>` : `<span class="pay-badge-cod">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)</span>`;
+          return `<div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;" onclick='openOrderDetails(${JSON.stringify(o)})'>
+            <div class="order-id-badge">🆔 ${o.orderId || o.id}</div> ${payBadge}
+            <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
               <img src="${o.productPhoto}" style="width:65px; height:65px; object-fit:cover; border-radius:6px;">
-              <div style="flex:1;">
-                <h4 style="font-size:0.85rem;">${o.productName}</h4>
-                <p style="font-size:0.85rem; font-weight:bold; color:var(--success);">₹${o.totalPrice} (${translations[currentLang].freeDelivery})</p>
-                <p style="font-size:0.74rem; color:#555;">📅 ${o.orderDate || ''} | <b>${o.isCancelled ? '❌ ಕ್ಯಾನ್ಸಲ್' : (o.isReturned ? '↩ ರಿಟರ್ನ್' : o.status)}</b></p>
-              </div>
+              <div style="flex:1;"><h4 style="font-size:0.85rem;">${o.productName}</h4><p style="font-size:0.85rem; font-weight:bold; color:var(--success);">₹${o.totalPrice}</p><p style="font-size:0.74rem; color:#555;">📅 ${o.orderDate || ''}</p></div>
             </div>
-          </div>`).join('');
+          </div>`;
+        }).join('') : `<p style="text-align:center; color:#777;">ಯಾವುದೇ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>`;
       });
       showScreen('myOrdersScreen');
     }
@@ -1532,24 +1139,30 @@
     function openOrderDetails(o, isLiveRefresh = false) {
       activeTrackingOrderId = o.id || o.orderId;
       const content = document.getElementById('orderDetailsContent');
-      let status = (o.status || 'STEP_1').toUpperCase();
-      let isCancelledOrder = (o.isCancelled === true || status === 'CANCELLED' || status === 'CANCELLED_BY_DELIVERY_BOY');
-      let isDelivered = (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED') && !isCancelledOrder;
-      let isLocalDeliveryToday = (status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY' || status === 'OUT_FOR_DELIVERY' || status === 'TODAY' || o.isLocalDelivery === true);
-      let isReturnPickedUp = (o.isReturnPickedUp === true || status === 'RETURN_PICKED_UP' || o.returnPaymentStatus === 'SUCCESS');
-      let boyPhone = o.deliveryBoyPhone || o.localDeliveryBoyPhone || o.driverPhone || '';
-      let boyName = o.deliveryBoyName || o.localDeliveryBoyName || 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್';
+      const status = (o.status || 'STEP_1').toUpperCase();
+      const isCancelledOrder = o.isCancelled === true || status === 'CANCELLED' || status === 'CANCELLED_BY_DELIVERY_BOY';
+      const isDelivered = (status === 'DELIVERED' || status === 'STEP_4' || status === 'COMPLETED') && !isCancelledOrder;
+      const isLocalDeliveryToday = status === 'OUT_FOR_LOCAL_DELIVERY' || status === 'LOCAL_DELIVERY' || status === 'OUT_FOR_DELIVERY' || status === 'TODAY' || o.isLocalDelivery === true;
+      const isReturnPickedUp = o.isReturnPickedUp === true || status === 'RETURN_PICKED_UP' || o.returnPaymentStatus === 'SUCCESS';
+      const boyPhone = o.deliveryBoyPhone || o.localDeliveryBoyPhone || o.driverPhone || '';
+      const boyName = o.deliveryBoyName || o.localDeliveryBoyName || 'ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್';
 
-      // Bilingual Roadmap Labels based on selected language
+      const pickupTaluk = formatBilingualPlace(o.shopTaluk || o.customer?.taluk || 'ಶಹಾಪುರ', currentLang);
+      const pickupDist = formatBilingualPlace(o.shopDistrict || o.customer?.district || 'ಯಾದಗಿರಿ', currentLang);
+      const hubTaluk = formatBilingualPlace(o.hubTaluk || o.customer?.taluk || 'ಶಹಾಪುರ', currentLang);
+      const hubDist = formatBilingualPlace(o.hubDistrict || o.customer?.district || 'ಯಾದಗಿರಿ', currentLang);
+      const custTaluk = formatBilingualPlace(o.customer?.taluk || 'ಶಹಾಪುರ', currentLang);
+      const custDist = formatBilingualPlace(o.customer?.district || 'ಯಾದಗಿರಿ', currentLang);
+
       const isHi = currentLang === 'hi', isEn = currentLang === 'en';
-      const stepTexts = [
-        isEn ? ['Order Placed', ''] : (isHi ? ['ऑर्डर प्राप्त हुआ', 'Order Placed'] : ['ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ', 'Order Placed']),
-        isEn ? ['Shop Confirmed', ''] : (isHi ? ['दुकान से कन्फर्म हुआ', 'Shop Confirmed'] : ['ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ', 'Shop Confirmed']),
-        isEn ? ['Packed', ''] : (isHi ? ['पैक किया गया', 'Packed'] : ['ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ', 'Packed']),
-        isEn ? ['Picked Up by Delivery Boy', ''] : (isHi ? ['डिलीवरी बॉय द्वारा पिकअप', 'Picked Up'] : ['ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ', 'Picked Up']),
-        isEn ? ['At Taluk Hub / Transit', ''] : (isHi ? ['तालुका हब / रास्ते में', 'In Transit to Hub'] : ['ತಾಲೂಕು ಹಬ್ / ಮಾರ್ಗದಲ್ಲಿದೆ', 'In Transit to Hub']),
-        isEn ? ['Out for Local Delivery Today', ''] : (isHi ? ['आज डिलीवरी होगी', 'Out for Delivery Today'] : ['ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ', 'Out for Delivery Today']),
-        isEn ? ['Delivered', ''] : (isHi ? ['डिलीवरी सफल', 'Delivered'] : ['ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ', 'Delivered'])
+      const steps = [
+        { t: isEn ? 'Order Placed' : (isHi ? 'ऑर्डर प्राप्त हुआ' : 'ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ'), sub: isEn ? '' : 'Order Placed', loc: `${custTaluk} | ${custDist}` },
+        { t: isEn ? 'Shop Confirmed' : (isHi ? 'दुकान से कन्फर्म हुआ' : 'ಅಂಗಡಿಯಿಂದ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ'), sub: isEn ? '' : 'Shop Confirmed', loc: `${pickupTaluk} | ${pickupDist}` },
+        { t: isEn ? 'Packed' : (isHi ? 'पैक किया गया' : 'ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ'), sub: isEn ? '' : 'Packed', loc: `${pickupTaluk} | ${pickupDist}` },
+        { t: isEn ? 'Picked Up by Delivery Boy' : (isHi ? 'डिलीवरी बॉय द्वारा पिकअप' : 'ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ'), sub: isEn ? '' : 'Picked Up', loc: `${pickupTaluk} | ${pickupDist}` },
+        { t: isEn ? 'At Taluk Hub / Transit' : (isHi ? 'तालुका हब / रास्ते में' : 'ತಾಲೂಕು ಹಬ್ / ಮಾರ್ಗದಲ್ಲಿದೆ'), sub: isEn ? '' : 'In Transit to Hub', loc: `${hubTaluk} | ${hubDist}` },
+        { t: isEn ? 'Out for Local Delivery Today' : (isHi ? 'आज डिलीवरी होगी' : 'ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ'), sub: isEn ? '' : 'Out for Delivery Today', loc: `${custTaluk} | ${custDist}` },
+        { t: isEn ? 'Delivered' : (isHi ? 'डिलीवरी सफल' : 'ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾಗಿದೆ'), sub: isEn ? '' : 'Delivered', loc: `${custTaluk} | ${custDist}` }
       ];
 
       let stepLevel = 1;
@@ -1563,23 +1176,35 @@
       const getCls = (s) => (stepLevel > s ? 'completed' : (stepLevel === s ? 'active' : 'pending'));
       const progressPct = Math.min(100, Math.round((stepLevel / 7) * 100));
 
+      const payStatusHtml = o.paymentMode === 'UPI'
+        ? `<span class="pay-badge-ok">✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ (UPI)</span>`
+        : `<span class="pay-badge-cod">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)</span>`;
+
+      // OTP Section: Only Delivery OTP by default; Cancel OTP only when sent by delivery boy
+      const showCancelOtp = (o.cancelOtpSent === true || o.cancelOtpRequested === true) && !isDelivered && !isCancelledOrder;
       let otpHtml = (!isCancelledOrder && !isDelivered && !o.isReturned) ? `
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <div style="display:grid; grid-template-columns:${showCancelOtp ? '1fr 1fr' : '1fr'}; gap:8px; margin-bottom:12px;">
           <div style="background:#e8f5e9; border:1px solid #c8e6c9; border-radius:8px; padding:10px; text-align:center;">
-            <small>🔑 ಡೆಲಿವರಿ OTP</small><div style="font-size:1.3rem; font-weight:bold; color:#1b5e20;">${o.deliveryOtp || ''}</div>
+            <small>🔑 ಡೆಲಿವರಿ OTP (ಗ್ರಾಹಕ)</small><div style="font-size:1.3rem; font-weight:bold; color:#1b5e20;">${o.deliveryOtp || ''}</div>
           </div>
-          <div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:10px; text-align:center;">
-            <small>❌ ಕ್ಯಾನ್ಸಲ್ OTP</small><div style="font-size:1.3rem; font-weight:bold; color:#b71c1c;">${o.cancelOtp || ''}</div>
-          </div>
+          ${showCancelOtp ? `<div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:10px; text-align:center;"><small>❌ ಕ್ಯಾನ್ಸಲ್ OTP</small><div style="font-size:1.3rem; font-weight:bold; color:#b71c1c;">${o.cancelOtp || ''}</div></div>` : ''}
         </div>` : '';
 
-      let localBoyHtml = (isLocalDeliveryToday && boyPhone && !isDelivered && !isCancelledOrder) ? `
+      const localBoyHtml = (isLocalDeliveryToday && boyPhone && !isDelivered && !isCancelledOrder) ? `
         <div class="call-boy-card">
           <div><div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ನಿಮಗೆ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ!</div><div style="font-size:0.78rem;">${boyName}</div><div style="font-size:0.88rem; font-weight:bold;">📱 ${boyPhone}</div></div>
           <a href="tel:${boyPhone}" class="call-boy-btn">📞 ಕಾಲ್</a>
         </div>` : '';
 
-      let returnBoxHtml = o.isReturned ? `
+      const deliveredActionsHtml = isDelivered ? `
+        <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px; margin-bottom:12px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="openRatingModal('${o.id || o.orderId}')" style="flex:1; padding:10px; background:#ffb300; color:#000; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">⭐ 1-5 ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ನೀಡಿ</button>
+            ${!o.isReturned ? `<button onclick="openReturnModal('${o.id || o.orderId}')" style="flex:1; padding:10px; background:var(--danger); color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">🔄 ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್</button>` : ''}
+          </div>
+        </div>` : '';
+
+      const returnBoxHtml = o.isReturned ? `
         <div style="background:#fff; border:1px solid #ef9a9a; border-radius:8px; padding:12px; margin-bottom:12px;">
           <h4 style="color:#d32f2f; margin-bottom:6px;">🔄 ರಿಟರ್ನ್ ಟ್ರ್ಯಾಕಿಂಗ್</h4>
           ${isReturnPickedUp
@@ -1589,23 +1214,52 @@
 
       content.innerHTML = `
         <div style="background:#fff; padding:12px; border-radius:8px; border:1px solid #ddd; margin-bottom:12px;">
-          <div class="order-id-badge">🆔 ಆರ್ಡರ್ ID: ${o.orderId || o.id}</div>
-          <div style="display:flex; gap:10px; align-items:center;">
+          <div class="order-id-badge">🆔 ಆರ್ಡರ್ ID: ${o.orderId || o.id}</div> ${payStatusHtml}
+          <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
             <img src="${o.productPhoto}" style="width:70px; height:70px; object-fit:cover; border-radius:6px;">
             <div><h4 style="font-size:0.9rem;">${o.productName}</h4><p style="font-weight:bold; color:var(--success);">₹${o.totalPrice}</p><p style="font-size:0.76rem; color:#555;">${o.customer?.name || ''} | ${o.customer?.phone || ''}</p></div>
           </div>
         </div>
         ${localBoyHtml}
         ${otpHtml}
+        ${deliveredActionsHtml}
         ${returnBoxHtml}
         <div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px;">
           <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">📦 ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4>
           <div class="live-route-box"><div class="live-route-bar"><div class="live-route-fill" style="width:${progressPct}%;"></div><div class="live-truck-icon" style="left:${progressPct}%;">🚚</div></div></div>
           <div class="timeline">
-            ${stepTexts.map((st, idx) => `<div class="t-item ${isCancelledOrder ? (idx===0?'completed':'cancelled') : getCls(idx+1)}"><div class="t-dot"></div><div class="t-title">${st[0]}${st[1] ? `<span class="en-txt">${st[1]}</span>` : ''}</div></div>`).join('')}
+            ${steps.map((st, idx) => `<div class="t-item ${isCancelledOrder ? (idx===0?'completed':'cancelled') : getCls(idx+1)}"><div class="t-dot"></div><div class="t-title">${st.t}${st.sub ? `<span class="en-txt">${st.sub}</span>` : ''}</div><div class="t-loc">📍 ${st.loc}</div></div>`).join('')}
           </div>
         </div>`;
       if (!isLiveRefresh) showScreen('orderDetailsScreen');
+    }
+
+    function openRatingModal(orderId) { activeRatingOrder = orderId; setRatingStars(5); document.getElementById('ratingModal').style.display = 'flex'; }
+    function setRatingStars(n) { selectedRatingStars = n; document.querySelectorAll('#ratingStarsRow .star-select-btn').forEach((b, i) => b.classList.toggle('active', i < n)); }
+    async function submitOrderRating() {
+      const comment = document.getElementById('ratingCommentInput').value.trim();
+      const ord = allOrdersList.find(x => x.id === activeRatingOrder || x.orderId === activeRatingOrder);
+      try {
+        await window.addDoc(window.collection(window.db, "product_ratings"), {
+          orderId: activeRatingOrder, productId: ord?.productId || '', stars: selectedRatingStars, comment,
+          customerName: localStorage.getItem('customer_name_key') || 'ಗ್ರಾಹಕರು', timestamp: Date.now()
+        });
+        document.getElementById('ratingModal').style.display = 'none';
+        showAppAlert(`⭐ ಧನ್ಯವಾದಗಳು! ನೀವು ${selectedRatingStars} ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ನೀಡಿದ್ದೀರಿ.`);
+      } catch(e) { showAppAlert("Error saving rating."); }
+    }
+
+    function openReturnModal(orderId) { activeReturnOrder = orderId; document.getElementById('returnModal').style.display = 'flex'; }
+    function closeReturnModal() { document.getElementById('returnModal').style.display = 'none'; }
+    async function submitOrderReturnForm() {
+      const reason = document.getElementById('returnReasonSelect').value;
+      const upi = document.getElementById('customerUpiIdInput').value.trim();
+      try {
+        await window.updateDoc(window.doc(window.db, "orders", activeReturnOrder), {
+          isReturned: true, returnReason: reason, returnUpiId: upi, status: 'RETURN_REQUESTED', returnRequestedAt: Date.now()
+        });
+        closeReturnModal(); showAppAlert("✅ ರಿಟರ್ನ್ ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ!");
+      } catch(e) { showAppAlert("Error submitting return."); }
     }
 
     function openPocketMoneyScreen() {
@@ -1616,10 +1270,10 @@
         </div>
         <div class="acc-menu-card" onclick="openMyOrdersScreen()"><span>📦 ನನ್ನ ಆರ್ಡರ್‌ಗಳು</span><span>›</span></div>
         <div class="acc-menu-card" onclick="openAgentPortal()"><span>🤝 ಏಜೆಂಟ್ ಪಾರ್ಟ್ನರ್ ಪೋರ್ಟಲ್</span><span>›</span></div>
-        <div class="acc-menu-card" onclick="openPolicyModal('privacy')"><span>🔒 ಗೌಪ್ಯತಾ ನೀತಿ (Privacy Policy)</span><span>›</span></div>
-        <div class="acc-menu-card" onclick="openPolicyModal('terms')"><span>📄 ನಿಯಮಗಳು (Terms)</span><span>›</span></div>
+        <div class="acc-menu-card" onclick="openPolicyModal('privacy')"><span>🔒 ಗೌಪ್ಯತಾ ನೀತಿ</span><span>›</span></div>
+        <div class="acc-menu-card" onclick="openPolicyModal('terms')"><span>📄 ನಿಯಮಗಳು</span><span>›</span></div>
         <div class="acc-menu-card" onclick="window.open('https://wa.me/${ADMIN_WHATSAPP_NUMBER}', '_blank')"><span>💬 WhatsApp Support</span><span>›</span></div>
-        <div class="acc-menu-card" style="color:#e65100;" onclick="logoutCustomer()"><span>🚪 ಲಾಗ್ ಔಟ್ (Logout)</span><span>›</span></div>
+        <div class="acc-menu-card" style="color:#e65100;" onclick="logoutCustomer()"><span>🚪 ಲಾಗ್ ಔಟ್</span><span>›</span></div>
         <div class="acc-menu-card" style="color:#d32f2f; border-color:#ffcdd2; background:#ffebee;" onclick="deleteCustomerAccount()"><span>🗑️ ಖಾತೆ ಅಳಿಸಿ</span><span>›</span></div>`;
       showScreen('pocketMoneyScreen');
     }
@@ -1636,66 +1290,23 @@
       if (saved) {
         try {
           const a = JSON.parse(saved);
-          document.getElementById('custName').value = a.name || '';
-          document.getElementById('custFullName').value = a.fullName || '';
-          document.getElementById('custPhone').value = a.phone || '';
-          document.getElementById('custPincode').value = a.pincode || '';
-          document.getElementById('custState').value = a.state || '';
-          document.getElementById('custDistrict').value = a.district || '';
-          document.getElementById('custTaluk').value = a.taluk || '';
-          document.getElementById('custPostOfficePincode').value = a.postOfficePincode || '';
-          document.getElementById('custPostOfficeVillage').value = a.postOfficeVillage || '';
-          document.getElementById('custVillage').value = a.village || '';
+          ['custName','custFullName','custPhone','custPincode','custState','custDistrict','custTaluk','custPostOfficePincode','custPostOfficeVillage','custVillage','custLandmarkCustom'].forEach(id => {
+            const k = id.replace('cust','').charAt(0).toLowerCase() + id.replace('cust','').slice(1);
+            if (a[k]) document.getElementById(id).value = a[k];
+          });
           if (a.lmOpt) document.getElementById('custLandmarkOption').value = a.lmOpt;
-          document.getElementById('custLandmarkCustom').value = a.lmCustom || '';
         } catch(e) {}
-      } else {
-        document.getElementById('custName').value = localStorage.getItem('customer_name_key') || '';
-        document.getElementById('custPhone').value = localStorage.getItem('customer_phone_key') || '';
       }
-    }
-
-    function compressImage(file, callback) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas'); let w = img.width, h = img.height, max = 1200;
-          if (w > h && w > max) { h *= max / w; w = max; } else if (h > max) { w *= max / h; h = max; }
-          canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h); callback(canvas.toDataURL('image/jpeg', 0.9));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function toggleLanguage() { currentLang = currentLang === 'kn' ? 'en' : (currentLang === 'en' ? 'hi' : 'kn'); localStorage.setItem('app_lang', currentLang); applyLanguage(); }
     function applyLanguage() {
-      const t = translations[currentLang] || translations.kn;
       document.documentElement.lang = currentLang;
-      document.getElementById('appTitle').innerText = t.appTitle;
-      document.getElementById('lblBrand').innerText = t.brandTitle;
-      document.getElementById('topInstallBtn').innerText = t.installBtn;
-      document.getElementById('lblPocketMoney').innerText = t.pocketMoney;
-      document.getElementById('lblAgentBtn').innerText = t.agentBtn;
-      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-      document.getElementById('lblCheckoutHeader').innerText = t.checkoutHeader;
-      document.getElementById('lblDeliveryAddrTitle').innerText = t.deliveryAddrTitle;
-      document.getElementById('lblCustName').innerText = t.lblCustName;
-      document.getElementById('lblCustFullName').innerText = t.lblCustFullName;
-      document.getElementById('lblCustPhone').innerText = t.lblCustPhone;
-      document.getElementById('lblCustPincode').innerText = t.lblCustPincode;
-      document.getElementById('lblCustState').innerText = t.lblCustState;
-      document.getElementById('lblCustDistrict').innerText = t.lblCustDistrict;
-      document.getElementById('lblCustTaluk').innerText = t.lblCustTaluk;
-      document.getElementById('lblCustPostPincode').innerText = t.lblCustPostPincode;
-      document.getElementById('lblCustPostVillage').innerText = t.lblCustPostVillage;
-      document.getElementById('lblCustVillage').innerText = t.lblCustVillage;
-      document.getElementById('lblCustLandmark').innerText = t.lblCustLandmark;
-      document.getElementById('lblPaymentMethodTitle').innerText = t.paymentMethodTitle;
-      document.getElementById('lblCodOptionText').innerText = t.codOptionText;
-      document.getElementById('confirmOrderBtn').innerText = t.proceedPaymentBtn;
-      document.getElementById('langToggleBtn').innerText = t.nextLangLabel;
+      document.getElementById('langToggleBtn').innerText = currentLang === 'kn' ? 'English' : (currentLang === 'en' ? 'हिन्दी' : 'ಕನ್ನಡ');
+      if (activeTrackingOrderId && document.getElementById('orderDetailsScreen').style.display === 'block') {
+        const live = allOrdersList.find(x => x.id === activeTrackingOrderId || x.orderId === activeTrackingOrderId);
+        if (live) openOrderDetails(live, true);
+      }
     }
   </script>
 </body>

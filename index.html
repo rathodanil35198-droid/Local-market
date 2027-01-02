@@ -222,6 +222,42 @@
     .thumbnail-bar { display: flex; gap: 8px; margin-top: 10px; justify-content: center; overflow-x: auto; padding: 4px; }
     .thumbnail-bar img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 2px solid #ddd; cursor: pointer; flex-shrink: 0; background: #fff; }
 
+    .qty-inline-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f0fe;
+      border: 1.5px solid #2874f0;
+      border-radius: 8px;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+    .qty-inline-btn {
+      width: 28px;
+      height: 28px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      background: #2874f0;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .discount-pill-note {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
     .delivery-badge { background: #e8f5e9; border: 1px solid #c8e6c9; color: var(--success); padding: 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; margin: 8px 0; line-height: 1.4; }
 
     .bottom-bar { position: fixed; bottom: 48px; left: 0; width: 100%; background: #fff; display: flex; border-top: 1px solid #e0e0e0; z-index: 290; padding: 8px 12px; box-shadow: 0 -3px 8px rgba(0,0,0,0.12); gap: 8px; }
@@ -261,7 +297,7 @@
     .call-boy-card { background: #e8f5e9; border: 2px solid #4caf50; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .call-boy-btn { background: #2e7d32; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-weight: bold; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
 
-    .pay-opt-btn { width: 100%; padding: 11px 12px; margin: 6px 0; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #333; }
+    .pay-opt-btn { width: 100%; padding: 11px 12px; margin: 6px 0; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #333; text-align: left; }
     .pay-opt-btn.selected { border-color: #2874f0; background: #e8f0fe; color: #1a73e8; }
 
     .custom-modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 15px; }
@@ -462,8 +498,18 @@
       <div class="slider-container"><div class="slider-track" id="sliderTrack"></div></div>
       <div class="thumbnail-bar" id="thumbnailBar"></div>
 
-      <h3 id="detailTitle" style="font-size: 1rem; margin-top: 8px;"></h3>
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; gap:8px; flex-wrap:wrap;">
+      <!-- TITLE + CLEAR INLINE (- 1 +) BOX RIGHT NEXT TO PRODUCT NAME -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;">
+        <h3 id="detailTitle" style="font-size: 1.05rem; margin: 0; flex: 1; line-height: 1.3;"></h3>
+        <div class="qty-inline-box" id="qtyInlineBoxTop">
+          <button type="button" class="qty-inline-btn" onclick="changeQty(-1)">−</button>
+          <span id="qtyDisplay" style="font-weight:bold; font-size:0.95rem; min-width:20px; text-align:center; color:#0d47a1;">1</span>
+          <button type="button" class="qty-inline-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div id="detailExtraDiscountBadge" class="discount-pill-note">🎁 1+ ಪೀಸ್ ಸೇರಿಸಿದರೆ ಪ್ರತಿ ಹೆಚ್ಚುವರಿ ಪೀಸ್‌ಗೆ ₹50 ಡಿಸ್ಕೌಂಟ್!</div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px; flex-wrap:wrap;">
         <div style="display:flex; align-items:center;">
           <span id="detailRatingBadge" class="rating-pill">0.0 ★</span>
           <span id="detailRatingCountText" class="rating-count-text">| 0 ರೇಟಿಂಗ್‌ಗಳು</span>
@@ -483,10 +529,12 @@
       <div id="detailRamStorageBox" style="margin-top:6px; font-size:0.8rem; font-weight:bold; color:#1976d2; background:#e3f2fd; padding:6px 8px; border-radius:4px; display:none;"></div>
 
       <div style="margin-top: 6px;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span class="curr-price" id="detailPrice" style="font-size: 1.2rem; color:var(--success);"></span>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap:wrap;">
+          <span class="curr-price" id="detailPrice" style="font-size: 1.25rem; color:var(--success);"></span>
           <span class="old-price" id="detailOldPrice" style="font-size: 0.85rem;"></span>
+          <span id="detailQtySavedNote" style="font-size:0.76rem; color:#2e7d32; font-weight:bold; display:none;"></span>
         </div>
+        <div style="font-size:0.76rem; color:#1565c0; font-weight:bold; margin-top:3px;" id="detailUpiOfferText">⚡ ಈಗಲೇ ಆನ್‌ಲೈನ್ UPI ಪೇಮೆಂಟ್ ಮಾಡಿದರೆ ಹೆಚ್ಚುವರಿ ₹20 ಡಿಸ್ಕೌಂಟ್!</div>
       </div>
 
       <div id="colorVariantSection" style="margin-top: 10px; display:none;">
@@ -500,13 +548,6 @@
           <span style="font-size:0.75rem; color:#2874f0; font-weight:bold; cursor:pointer;" onclick="showAppAlert('Size Chart: ನಿಮ್ಮ ದೇಹದಳತೆಗೆ ಸರಿಯಾದ ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ.')">Size Chart</span>
         </div>
         <div class="variant-container" id="variantOptionsContainer" style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;"></div>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:8px; margin: 8px 0; background:#f8f9fa; padding:6px 8px; border-radius:6px; border:1px solid #eee; font-size:0.85rem;" id="lblQtyLabel">
-        ಸರಕು ಪ್ರಮಾಣ:
-        <button onclick="changeQty(-1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">-</button>
-        <span id="qtyDisplay" style="font-weight:bold; font-size:0.95rem; min-width:20px; text-align:center;">1</span>
-        <button onclick="changeQty(1)" style="width:26px; height:26px; font-weight:bold; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">+</button>
       </div>
 
       <div class="delivery-badge" id="lblDeliveryBadge">
@@ -623,20 +664,32 @@
         <button class="btn-action btn-buy-now" id="addressOkContinueBtn" onclick="proceedToPaymentStep()" style="width:100%; padding: 13px; font-size: 1rem; font-weight: bold; background: var(--primary); border-radius: 8px; color: #fff;">OK / ಮುಂದುವರೆಯಿರಿ</button>
       </div>
 
-      <!-- STEP 2: PAYMENT (RAZORPAY AUTO + COD; NO MANUAL QR/PHOTO) -->
+      <!-- STEP 2: PAYMENT (RAZORPAY AUTO + COD + DISCOUNTS) -->
       <div id="checkoutStep2Payment" style="display:none;">
-        <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <h4 style="font-size: 0.85rem; color: var(--primary); margin-bottom:6px;">💰 ಬೆಲೆ ವಿವರಗಳು:</h4>
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
-            <span>ವಸ್ತುವಿನ ಬೆಲೆ:</span>
+        <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+          <h4 style="font-size: 0.88rem; color: var(--primary); margin-bottom:8px;">💰 ಬೆಲೆ & ಡಿಸ್ಕೌಂಟ್ ವಿವರಗಳು:</h4>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
+            <span id="checkoutBaseLabel">ವಸ್ತುವಿನ ಬೆಲೆ (1 ಪೀಸ್):</span>
             <span id="checkoutBasePriceText" style="font-weight:bold;">₹0</span>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
+          <div id="checkoutQtyDiscountRow" style="display:none; justify-content:space-between; font-size:0.82rem; margin-bottom:4px; color:#2e7d32;">
+            <span>ಹೆಚ್ಚುವರಿ ಪೀಸ್ ಡಿಸ್ಕೌಂಟ್ (₹50 × <span id="checkoutExtraQtyCount">0</span>):</span>
+            <span id="checkoutQtyDiscountText" style="font-weight:bold;">-₹0</span>
+          </div>
+          <div id="checkoutUpiDiscountRow" style="display:none; justify-content:space-between; font-size:0.82rem; margin-bottom:4px; color:#1565c0;">
+            <span>ಆನ್‌ಲೈನ್ UPI ಪೇಮೆಂಟ್ ಡಿಸ್ಕೌಂಟ್:</span>
+            <span style="font-weight:bold;">-₹20</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
             <span>ಡೆಲಿವರಿ ಚಾರ್ಜ್:</span>
             <span id="checkoutDeliveryFeeText" style="font-weight:bold; color:var(--success);">ಉಚಿತ ಡೆಲಿವರಿ</span>
           </div>
-          <hr style="border:0; border-top:1px solid #eee; margin:4px 0;">
-          <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:bold;">
+          <hr style="border:0; border-top:1px solid #eee; margin:6px 0;">
+          <div id="checkoutTotalSavedRow" style="display:none; justify-content:space-between; font-size:0.8rem; margin-bottom:4px; color:#2e7d32; font-weight:bold;">
+            <span>ಒಟ್ಟು ಡಿಸ್ಕೌಂಟ್ / ಉಳಿತಾಯ:</span>
+            <span id="checkoutTotalSavedText">₹0</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.95rem; font-weight:bold;">
             <span>ಒಟ್ಟು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ:</span>
             <span id="checkoutGrandTotalText" style="color:var(--success);">₹0</span>
           </div>
@@ -647,18 +700,24 @@
           <input type="hidden" id="selectedPaymentMode" value="COD">
 
           <div class="pay-opt-btn selected" id="optCod" onclick="selectPaymentMode('COD')">
-            <span id="lblCodOptionText" style="font-size:0.85rem;">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ</span>
+            <div>
+              <div id="lblCodOptionText" style="font-size:0.85rem;">💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ</div>
+              <div style="font-size:0.7rem; color:#2e7d32; font-weight:normal;">ಉಚಿತ ಡೆಲಿವರಿ (Free Delivery)</div>
+            </div>
             <span id="codStatusIcon">✔</span>
           </div>
           
           <div class="pay-opt-btn" id="optUpi" onclick="selectPaymentMode('UPI')">
-            <span style="font-size:0.85rem;">📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ (PhonePe / GPay / Paytm)</span>
+            <div>
+              <div style="font-size:0.85rem;">📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ (PhonePe / GPay / Paytm)</div>
+              <div style="font-size:0.72rem; color:#1565c0;">⚡ ಈಗಲೇ ಪೇಮೆಂಟ್ ಮಾಡಿದರೆ ₹20 ಡಿಸ್ಕೌಂಟ್!</div>
+            </div>
             <span id="upiStatusIcon">›</span>
           </div>
 
           <div id="razorpayInfoBox" style="background:#e8f0fe; border:1px solid #90caf9; border-radius:8px; padding:12px; margin-top:8px; text-align:center; display:none;">
             <p style="font-size:0.84rem; font-weight:bold; color:#0d47a1;">⚡ ಆಟೋಮೆಟಿಕ್ ಆನ್‌ಲೈನ್ ಪೇಮೆಂಟ್ (Razorpay)</p>
-            <p style="font-size:0.76rem; color:#333; margin-top:4px;">ಕೆಳಗಿನ <b>"ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ"</b> ಬಟನ್ ಒತ್ತಿದ ತಕ್ಷಣ ನಿಮ್ಮ PhonePe / GPay / Paytm ಆಟೋಮೆಟಿಕ್ ಆಗಿ ಓಪನ್ ಆಗುತ್ತದೆ. ಪಾವತಿ ಯಶಸ್ವಿಯಾದ ತಕ್ಷಣ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗುತ್ತದೆ.</p>
+            <p style="font-size:0.76rem; color:#333; margin-top:4px;">ಕೆಳಗಿನ <b>"ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ"</b> ಬಟನ್ ಒತ್ತಿದ ತಕ್ಷಣ ನಿಮ್ಮ PhonePe / GPay / Paytm ಆಟೋಮೆಟಿಕ್ ಆಗಿ ಓಪನ್ ಆಗುತ್ತದೆ. ಪಾವತಿ ಯಶಸ್ವಿಯಾದ ತಕ್ಷಣ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗುತ್ತದೆ. (<b>₹20 ಡಿಸ್ಕೌಂಟ್ ಅನ್ವಯವಾಗಿದೆ!</b>)</p>
           </div>
         </div>
 
@@ -889,11 +948,13 @@
   </script>
 
   <script>
-    // ====== RAZORPAY API KEY (ಇಲ್ಲಿ ನಿಮ್ಮ Razorpay Live Key ಹಾಕಿ) ======
-    const RAZORPAY_API_KEY = "YOUR_RAZORPAY_KEY_ID";
+    // ====== RAZORPAY API KEY (Auto-synced from Master Panel Firebase!) ======
+    let RAZORPAY_API_KEY = localStorage.getItem('razorpay_live_key') || "";
     const STORE_MERCHANT_NAME = "Poonam Shopping App";
     const ADMIN_WHATSAPP_NUMBER = "918105010768";
     const AGENT_COMMISSION_PERCENT = 10;
+    const EXTRA_QTY_DISCOUNT_PER_ITEM = 50;
+    const ONLINE_UPI_DISCOUNT = 20;
 
     function openPolicyModal(type) {
       const titleEl = document.getElementById('policyModalTitle');
@@ -912,7 +973,7 @@
         bodyEl.innerHTML = `
           <p><b>1. ಆರ್ಡರ್ ಮತ್ತು ಡೆಲಿವರಿ:</b> 1-2 ದಿನಗಳಲ್ಲಿ ಉಚಿತ ಡೆಲಿವರಿ ನೀಡಲಾಗುತ್ತದೆ. ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ OTP ನೀಡುವುದು ಕಡ್ಡಾಯ.</p><br>
           <p><b>2. ರಿಟರ್ನ್ ಮತ್ತು ಎಕ್ಸ್ಚೇಂಜ್:</b> ವಸ್ತು ಡೆಲಿವರಿ ಆದ 12 ಗಂಟೆಗಳ ಒಳಗೆ ರಿಟರ್ನ್/ಎಕ್ಸ್ಚೇಂಜ್ ವಿನಂತಿ ಸಲ್ಲಿಸಬಹುದು (ರಿಟರ್ನ್ ಲಭ್ಯವಿರುವ ವಸ್ತುಗಳಿಗೆ ಮಾತ್ರ).</p><br>
-          <p><b>3. ಪಾವತಿ:</b> ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD) ಅಥವಾ ಆನ್‌ಲೈನ್ Razorpay UPI ಮೂಲಕ ಪಾವತಿಸಬಹುದು.</p><br>
+          <p><b>3. ಪಾವತಿ:</b> ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD) ಅಥವಾ ಆನ್‌ಲೈನ್ Razorpay UPI ಮೂಲಕ ಪಾವತಿಸಬಹುದು. ಆನ್‌ಲೈನ್ UPI ಪಾವತಿಗೆ ₹20 ಡಿಸ್ಕೌಂಟ್ ಲಭ್ಯವಿದೆ.</p><br>
           <p><b>4. ಏಜೆಂಟ್ ಕಮಿಷನ್:</b> ಡೆಲಿವರಿ ಯಶಸ್ವಿಯಾದ ನಂತರವೇ 10% ಕಮಿಷನ್ Unlocked ವಾಲೆಟ್‌ಗೆ ಸೇರುತ್ತದೆ.</p>
         `;
       }
@@ -976,6 +1037,79 @@
     let bannerSlideIndex = 0;
     let bannerIntervalId = null;
     let sharedProductIdsFilter = [];
+
+    // ====== AUTOMATIC MULTI-LANGUAGE PRODUCT DISPLAY (KN+EN / HI+EN / EN ONLY) ======
+    function formatLocalizedText(text) {
+      if (!text) return '';
+      const raw = String(text).trim();
+      const map = [
+        { kn: 'ಡ್ರೆಸ್', hi: 'ड्रेस', en: 'Dress' },
+        { kn: 'ಮಕ್ಕಳ ಡ್ರೆಸ್', hi: 'बच्चों की ड्रेस', en: 'Kids Dress' },
+        { kn: 'ಸೀರೆ', hi: 'साड़ी', en: 'Saree' },
+        { kn: 'ಶರ್ಟ್', hi: 'शर्ट', en: 'Shirt' },
+        { kn: 'ಪ್ಯಾಂಟ್', hi: 'पैंट', en: 'Pant' },
+        { kn: 'ಚಪ್ಪಲಿ', hi: 'चप्पल', en: 'Slippers' },
+        { kn: 'ಶೂಸ್', hi: 'जूते', en: 'Shoes' },
+        { kn: 'ಸ್ಯಾಂಡಲ್', hi: 'सैंडल', en: 'Sandals' },
+        { kn: 'ಬಟ್ಟೆ', hi: 'कपड़े', en: 'Clothes' },
+        { kn: 'ಮೊಬೈಲ್', hi: 'मोबाइल', en: 'Mobile' },
+        { kn: 'ಕುರ್ತಿ', hi: 'कुर्ती', en: 'Kurti' },
+        { kn: 'ಅನಾರ್ಕಲಿ', hi: 'अनारकली', en: 'Anarkali' },
+        { kn: 'ಬ್ರಾ', hi: 'ब्रा', en: 'Bra' },
+        { kn: 'ಗಿಫ್ಟ್', hi: 'गिफ्ट', en: 'Gift' },
+        { kn: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್', hi: 'इलेक्ट्रॉनिक्स', en: 'Electronics' }
+      ];
+      const lower = raw.toLowerCase();
+      for (const item of map) {
+        if (lower === item.kn.toLowerCase() || lower === item.hi.toLowerCase() || lower === item.en.toLowerCase()) {
+          if (currentLang === 'en') return item.en;
+          if (currentLang === 'hi') return `${item.hi} (${item.en})`;
+          return `${item.kn} (${item.en})`;
+        }
+      }
+      if (currentLang === 'en') return raw;
+      return raw;
+    }
+
+    function getDisplayProductName(p) {
+      if (!p) return '';
+      if (currentLang === 'en') return p.nameEn || p.name_en || formatLocalizedText(p.name);
+      if (currentLang === 'hi') {
+        const hi = p.nameHi || p.name_hi || p.name;
+        const en = p.nameEn || p.name_en || '';
+        return en ? `${hi} (${en})` : formatLocalizedText(hi);
+      }
+      const kn = p.nameKn || p.name_kn || p.name;
+      const en = p.nameEn || p.name_en || '';
+      return en ? `${kn} (${en})` : formatLocalizedText(kn);
+    }
+
+    // ====== REALTIME RAZORPAY API KEY SYNC FROM MASTER PANEL ======
+    function startRealtimeRazorpayConfig() {
+      const checkAndSaveKey = (data) => {
+        if (!data) return;
+        const liveKey = (data.razorpayKey || data.razorpayApiKey || data.apiKey || data.keyId || data.key || '').trim();
+        if (liveKey && liveKey !== 'YOUR_RAZORPAY_KEY_ID') {
+          RAZORPAY_API_KEY = liveKey;
+          localStorage.setItem('razorpay_live_key', liveKey);
+        }
+      };
+      try {
+        window.onSnapshot(window.doc(window.db, "settings", "razorpay_config"), (snap) => {
+          if (snap.exists()) checkAndSaveKey(snap.data());
+        });
+      } catch(e) {}
+      try {
+        window.onSnapshot(window.doc(window.db, "settings", "payment_config"), (snap) => {
+          if (snap.exists()) checkAndSaveKey(snap.data());
+        });
+      } catch(e) {}
+      try {
+        window.onSnapshot(window.doc(window.db, "settings", "instapp_control"), (snap) => {
+          if (snap.exists()) checkAndSaveKey(snap.data());
+        });
+      } catch(e) {}
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       captureReferralCodeFromUrl();
@@ -1167,9 +1301,9 @@
         if (p.colors?.[0]?.photos?.[0]) img = p.colors[0].photos[0];
         return `
           <label style="display:flex; align-items:center; gap:8px; padding:6px 4px; border-bottom:1px solid #eee; font-size:0.78rem; cursor:pointer;">
-            <input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${p.name}" data-price="${price}" onchange="updateAgentShareLinkPreview()">
+            <input type="checkbox" class="ag-prod-check" value="${p.id}" data-name="${getDisplayProductName(p)}" data-price="${price}" onchange="updateAgentShareLinkPreview()">
             <img src="${img}" style="width:32px; height:32px; object-fit:cover; border-radius:4px; border:1px solid #ddd; flex-shrink:0;">
-            <span style="flex:1; color:#212121; font-weight:500;">${p.name}</span>
+            <span style="flex:1; color:#212121; font-weight:500;">${getDisplayProductName(p)}</span>
             <b style="color:#2e7d32;">₹${price}</b>
           </label>
         `;
@@ -1254,7 +1388,7 @@
       const baseUrl = window.location.origin + window.location.pathname;
       const refPart = code ? `?ref=${code}&pid=${selectedProduct.id}` : `?pid=${selectedProduct.id}`;
       const price = getAdjustedPrice(selectedProduct.price);
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`• ${selectedProduct.name} — ₹${price}\n${baseUrl}${refPart}`)}`, '_blank');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`• ${getDisplayProductName(selectedProduct)} — ₹${price}\n${baseUrl}${refPart}`)}`, '_blank');
     }
 
     function refreshAgentDashboardData() {
@@ -1374,13 +1508,48 @@
 
     function getAdjustedPrice(rawPrice) { return Number(rawPrice || 0) + 100; }
 
+    function calculateOrderTotals(paymentMode) {
+      if (!selectedProduct) return { basePrice: 0, extraQty: 0, qtyDiscount: 0, upiDiscount: 0, totalDiscount: 0, grandTotal: 0 };
+      const unitPrice = getAdjustedPrice(selectedProduct.price);
+      const basePrice = unitPrice * productQty;
+      const extraQty = Math.max(0, productQty - 1);
+      const qtyDiscount = extraQty * EXTRA_QTY_DISCOUNT_PER_ITEM;
+      const upiDiscount = (!isExchangeActionMode && paymentMode === 'UPI') ? ONLINE_UPI_DISCOUNT : 0;
+      const totalDiscount = qtyDiscount + upiDiscount;
+      const grandTotal = isExchangeActionMode ? 0 : Math.max(0, basePrice - totalDiscount);
+      return { basePrice, extraQty, qtyDiscount, upiDiscount, totalDiscount, grandTotal };
+    }
+
     function updateCheckoutTotals() {
       if (!selectedProduct) return;
-      let basePrice = getAdjustedPrice(selectedProduct.price) * productQty;
-      let grandTotal = isExchangeActionMode ? 0 : basePrice;
-      document.getElementById('checkoutBasePriceText').innerText = "₹" + basePrice;
+      const paymentMode = document.getElementById('selectedPaymentMode').value || 'COD';
+      const totals = calculateOrderTotals(paymentMode);
+
+      document.getElementById('checkoutBaseLabel').innerText = `ವಸ್ತುವಿನ ಬೆಲೆ (${productQty} ಪೀಸ್):`;
+      document.getElementById('checkoutBasePriceText').innerText = "₹" + totals.basePrice;
+
+      const qtyRow = document.getElementById('checkoutQtyDiscountRow');
+      if (totals.qtyDiscount > 0) {
+        qtyRow.style.display = 'flex';
+        document.getElementById('checkoutExtraQtyCount').innerText = totals.extraQty;
+        document.getElementById('checkoutQtyDiscountText').innerText = `-₹${totals.qtyDiscount}`;
+      } else {
+        qtyRow.style.display = 'none';
+      }
+
+      const upiRow = document.getElementById('checkoutUpiDiscountRow');
+      upiRow.style.display = (totals.upiDiscount > 0) ? 'flex' : 'none';
+
+      const savedRow = document.getElementById('checkoutTotalSavedRow');
+      if (totals.totalDiscount > 0 && !isExchangeActionMode) {
+        savedRow.style.display = 'flex';
+        document.getElementById('checkoutTotalSavedText').innerText = `₹${totals.totalDiscount}`;
+      } else {
+        savedRow.style.display = 'none';
+      }
+
       document.getElementById('checkoutDeliveryFeeText').innerText = translations[currentLang].freeDelivery;
-      document.getElementById('checkoutGrandTotalText').innerText = isExchangeActionMode ? "₹0" : ("₹" + grandTotal);
+      document.getElementById('checkoutGrandTotalText').innerText = isExchangeActionMode ? "₹0" : ("₹" + totals.grandTotal);
     }
 
     async function handleCustomerLogin() {
@@ -1452,7 +1621,7 @@
         chipAll: "🌟 ಎಲ್ಲಾ", chipClothes: "👔 ಬಟ್ಟೆಗಳು", chipChappal: "🩴 ಚಪ್ಪಲಿ", chipShoes: "👞 ಶೂಸ್",
         chipSandal: "👡 ಸ್ಯಾಂಡಲ್", chipShirt: "👕 ಶರ್ಟ್ ಸೆಟ್", chipElec: "💻 ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್", chipGift: "🎁 ಗಿಫ್ಟ್ ಐಟಂ",
         chipSaree: "🥻 ಸೀರೆಗಳು", chipDress: "👗 ಡ್ರೆಸ್", chipKids: "👶 ಮಕ್ಕಳ ಡ್ರೆಸ್", chipMobile: "📱 ಮೊಬೈಲ್",
-        prodDetailTitle: "ಪ್ರಾಡಕ್ಟ್ ವಿವರಣೆ", colorTitle: "ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:", variantTitle: "ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ", qtyLabel: "ಸರಕು ಪ್ರಮಾಣ:",
+        prodDetailTitle: "ಪ್ರಾಡಕ್ಟ್ ವಿವರಣೆ", colorTitle: "ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ:", variantTitle: "ಸೈಜ್ ಆಯ್ಕೆಮಾಡಿ",
         deliveryBadge: "🚚 <b>1 ರಿಂದ 2 ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಡೆಲಿವರಿ ನಿಮ್ಮ ಹತ್ತಿರ ತಲುಪುತ್ತದೆ! - ಉಚಿತ ಡೆಲಿವರಿ!</b>",
         reviewsHeading: "⭐ ಗ್ರಾಹಕರ ಸ್ಟಾರ್ ರೇಟಿಂಗ್ & ಕ್ವಾಲಿಟಿ ಅಭಿಪ್ರಾಯಗಳು", moreProducts: "🔥 ಇತರ ಪ್ರಮುಖ ವಸ್ತುಗಳು",
         shareEarn: "📤 ಶೇರ್ & ಗಳಿಸಿ", addToCart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", buyNow: "ಖರೀದಿಸಿ",
@@ -1471,7 +1640,7 @@
         chipAll: "🌟 All", chipClothes: "👔 Clothes", chipChappal: "🩴 Slippers", chipShoes: "👞 Shoes",
         chipSandal: "👡 Sandals", chipShirt: "👕 Shirt Set", chipElec: "💻 Electronics", chipGift: "🎁 Gift Items",
         chipSaree: "🥻 Sarees", chipDress: "👗 Dress", chipKids: "👶 Kids Dress", chipMobile: "📱 Mobiles",
-        prodDetailTitle: "Product Description", colorTitle: "Select Color:", variantTitle: "Select Size", qtyLabel: "Quantity:",
+        prodDetailTitle: "Product Description", colorTitle: "Select Color:", variantTitle: "Select Size",
         deliveryBadge: "🚚 <b>Delivery within 1-2 days! - Free Delivery!</b>",
         reviewsHeading: "⭐ Customer Star Ratings & Quality Reviews", moreProducts: "🔥 More Products",
         shareEarn: "📤 Share & Earn", addToCart: "Add to Cart", buyNow: "Buy Now",
@@ -1490,7 +1659,7 @@
         chipAll: "🌟 सभी", chipClothes: "👔 कपड़े", chipChappal: "🩴 चप्पल", chipShoes: "👞 जूते",
         chipSandal: "👡 सैंडल", chipShirt: "👕 शर्ट सेट", chipElec: "💻 इलेक्ट्रॉनिक्स", chipGift: "🎁 गिफ्ट आइटम",
         chipSaree: "🥻 साड़ी", chipDress: "👗 ड्रेस", chipKids: "👶 बच्चों की ड्रेस", chipMobile: "📱 मोबाइल",
-        prodDetailTitle: "प्रोडक्ट विवरण", colorTitle: "रंग चुनें:", variantTitle: "साइज चुनें", qtyLabel: "मात्रा:",
+        prodDetailTitle: "प्रोडक्ट विवरण", colorTitle: "रंग चुनें:", variantTitle: "साइज चुनें",
         deliveryBadge: "🚚 <b>1 से 2 दिनों में डिलीवरी! - मुफ्त डिलीवरी!</b>",
         reviewsHeading: "⭐ ग्राहक स्टार रेटिंग और क्वालिटी रिव्यू", moreProducts: "🔥 अन्य प्रमुख उत्पाद",
         shareEarn: "📤 शेयर और कमाएं", addToCart: "कार्ट में जोड़ें", buyNow: "अभी खरीदें",
@@ -1528,6 +1697,7 @@
     }
 
     window.initFirebaseAppData = function() {
+      startRealtimeRazorpayConfig();
       startRealtimeShopOwners();
       startRealtimeBanners();
       startRealtimeAllOrdersAndRatings();
@@ -1699,9 +1869,9 @@
         let ratingBadgeStr = rSum.count > 0 ? `<div style="display:flex; align-items:center;"><span class="rating-pill">${rSum.avg} ★</span><span class="rating-count-text">(${rSum.count})</span></div>` : '';
         return `
           <div class="product-card" onclick="openProductDetail('${p.id}')">
-            <div class="img-box"><img src="${img}" alt="${p.name}"></div>
+            <div class="img-box"><img src="${img}" alt="${getDisplayProductName(p)}"></div>
             <div>
-              <div class="prod-title">${p.name}</div>
+              <div class="prod-title">${getDisplayProductName(p)}</div>
               ${ratingBadgeStr}
               <div style="font-size:0.7rem; color:#666; margin-top:2px;">🏪 ${shop ? shop.shopName : 'Store'} ${shop && shop.taluk ? `(${shop.taluk})` : ''}</div>
               ${p.quantity ? `<div style="font-size:0.7rem; color:#1565c0; font-weight:bold; margin-top:2px;">📦 ${p.quantity} ಪೀಸ್ ಲಭ್ಯ</div>` : ''}
@@ -1713,13 +1883,31 @@
 
     function handleSearchInput() { applyLocationFilter(); }
 
+    function updateDetailPriceDisplay() {
+      if (!selectedProduct) return;
+      const totals = calculateOrderTotals('COD');
+      document.getElementById('detailPrice').innerText = "₹" + totals.grandTotal;
+      const oldP = selectedProduct.oldPrice ? getAdjustedPrice(selectedProduct.oldPrice) * productQty : "";
+      document.getElementById('detailOldPrice').innerText = oldP ? "₹" + oldP : "";
+      const savedNote = document.getElementById('detailQtySavedNote');
+      if (totals.qtyDiscount > 0) {
+        savedNote.style.display = 'inline-block';
+        savedNote.innerText = `(₹${totals.qtyDiscount} ಡಿಸ್ಕೌಂಟ್!)`;
+      } else {
+        savedNote.style.display = 'none';
+      }
+      if (isExchangeActionMode) {
+        document.getElementById('lblBuyNowBtn').innerText = `🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (₹${totals.grandTotal})`;
+      }
+    }
+
     function openProductDetail(id) {
       selectedProduct = allProducts.find(p => p.id === id);
       if (!selectedProduct) return;
       productQty = 1;
       document.getElementById('qtyDisplay').innerText = productQty;
       let shop = allShopsMap[selectedProduct.shopId];
-      document.getElementById('detailTitle').innerText = selectedProduct.name;
+      document.getElementById('detailTitle').innerText = getDisplayProductName(selectedProduct);
       document.getElementById('detailShopName').innerText = "ಅಂಗಡಿ: " + (shop ? shop.shopName : "Store");
       document.getElementById('detailShopLocation').innerText = "📍 ಸ್ಥಳ: " + (shop ? `${shop.taluk || ''}${shop.district ? ', ' + shop.district : ''}` : 'ಎಲ್ಲಾ ಕಡೆ ಲಭ್ಯ');
       refreshProductRatingAndStats(selectedProduct);
@@ -1763,14 +1951,11 @@
       selectedSize = sizes[0];
       document.getElementById('variantOptionsContainer').innerHTML = sizes.map((s, idx) => `<button class="size-btn ${idx === 0 ? 'selected' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`).join('');
 
-      let displayPrice = getAdjustedPrice(selectedProduct.price) * productQty;
-      let displayOldPrice = selectedProduct.oldPrice ? getAdjustedPrice(selectedProduct.oldPrice) * productQty : "";
-      document.getElementById('detailPrice').innerText = "₹" + displayPrice;
-      document.getElementById('detailOldPrice').innerText = displayOldPrice ? "₹" + displayOldPrice : "";
+      updateDetailPriceDisplay();
 
       const buyNowBtn = document.getElementById('lblBuyNowBtn');
       const addCartBtn = document.getElementById('lblAddToCartBtn');
-      if (isExchangeActionMode) { addCartBtn.style.display = 'none'; buyNowBtn.innerText = `🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (₹${displayPrice})`; }
+      if (isExchangeActionMode) { addCartBtn.style.display = 'none'; buyNowBtn.innerText = `🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (₹${getAdjustedPrice(selectedProduct.price)})`; }
       else { addCartBtn.style.display = 'block'; addCartBtn.innerText = translations[currentLang].addToCart; buyNowBtn.innerText = translations[currentLang].buyNow; }
 
       updateDetailSliderPhotos();
@@ -1791,7 +1976,7 @@
         let shop = allShopsMap[p.shopId];
         let price = getAdjustedPrice(p.price), oldPrice = p.oldPrice ? getAdjustedPrice(p.oldPrice) : "";
         let rSum = getProductRatingSummary(p);
-        return `<div class="product-card" onclick="openProductDetail('${p.id}')"><div class="img-box"><img src="${img}" alt="${p.name}"></div><div><div class="prod-title">${p.name}</div>${rSum.count > 0 ? `<div style="display:flex; align-items:center;"><span class="rating-pill">${rSum.avg} ★</span><span class="rating-count-text">(${rSum.count})</span></div>` : ''}<div style="font-size:0.7rem; color:#666; margin-top:2px;">🏪 ${shop ? shop.shopName : 'Store'}</div><div class="price-row" style="margin-top:4px;"><span class="curr-price">₹${price}</span>${oldPrice ? `<span class="old-price">₹${oldPrice}</span>` : ''}</div></div></div>`;
+        return `<div class="product-card" onclick="openProductDetail('${p.id}')"><div class="img-box"><img src="${img}" alt="${getDisplayProductName(p)}"></div><div><div class="prod-title">${getDisplayProductName(p)}</div>${rSum.count > 0 ? `<div style="display:flex; align-items:center;"><span class="rating-pill">${rSum.avg} ★</span><span class="rating-count-text">(${rSum.count})</span></div>` : ''}<div style="font-size:0.7rem; color:#666; margin-top:2px;">🏪 ${shop ? shop.shopName : 'Store'}</div><div class="price-row" style="margin-top:4px;"><span class="curr-price">₹${price}</span>${oldPrice ? `<span class="old-price">₹${oldPrice}</span>` : ''}</div></div></div>`;
       }).join('');
     }
 
@@ -1814,18 +1999,19 @@
 
     function changeQty(val) {
       let maxStock = Number(selectedProduct?.quantity || selectedProduct?.stockLeft || selectedProduct?.stock || 10);
-      let nextQty = Math.min(maxStock, Math.max(1, productQty + val));
-      if (productQty + val > maxStock) showAppAlert(`ಈ ವಸ್ತುವಿನ ಗರಿಷ್ಠ ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ ${maxStock} ಪೀಸ್ ಮಾತ್ರ.`);
+      if (maxStock < 1) maxStock = 1;
+      let nextQty = Math.min(Math.max(10, maxStock), Math.max(1, productQty + val));
+      if (val > 0 && productQty >= Math.max(10, maxStock)) {
+        showAppAlert(`ಈ ವಸ್ತುವಿನ ಗರಿಷ್ಠ ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ ${Math.max(10, maxStock)} ಪೀಸ್ ಮಾತ್ರ.`);
+      }
       productQty = nextQty;
       document.getElementById('qtyDisplay').innerText = productQty;
-      let total = getAdjustedPrice(selectedProduct.price) * productQty;
-      document.getElementById('detailPrice').innerText = "₹" + total;
-      if (isExchangeActionMode) document.getElementById('lblBuyNowBtn').innerText = `🔄 ಎಕ್ಸ್ಚೇಂಜ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ (₹${total})`;
+      updateDetailPriceDisplay();
     }
 
     function openCheckoutScreen() {
       if (isExchangeActionMode && selectedProduct) {
-        let newItemTotal = getAdjustedPrice(selectedProduct.price) * productQty;
+        let newItemTotal = calculateOrderTotals('COD').grandTotal;
         if (newItemTotal > exchangeBudgetPrice) {
           showAppAlert(`⚠️ ಈ ರೇಟು ಜಾಸ್ತಿ ಇದೆ! ನಿಮ್ಮ ಹಳೆಯ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${exchangeBudgetPrice} ಇದೆ, ಆದರೆ ಈ ವಸ್ತುವಿನ ಮೊತ್ತ ₹${newItemTotal} ಆಗಿದೆ.`);
           return;
@@ -1931,15 +2117,15 @@
         return;
       }
 
-      let basePrice = getAdjustedPrice(selectedProduct.price) * productQty;
-      let grandTotal = isExchangeActionMode ? 0 : basePrice;
+      const totals = calculateOrderTotals(paymentMode);
+      const grandTotal = totals.grandTotal;
 
       if (isExchangeActionMode && activeReturnOrderId) {
         let oldOrderObj = activeReturnOrder || {};
         let oldPhoto = oldOrderObj.productPhoto || '';
         let newPhoto = selectedColorPhoto || selectedProduct.photo || '';
         let pickupOtp = oldOrderObj.returnOtp || Math.floor(1000 + Math.random() * 9000).toString();
-        let newProdSummary = `${selectedProduct.name} [Color: ${selectedColorName || 'Standard'}, Size: ${selectedSize}, Qty: ${productQty}] - ₹${basePrice}`;
+        let newProdSummary = `${getDisplayProductName(selectedProduct)} [Color: ${selectedColorName || 'Standard'}, Size: ${selectedSize}, Qty: ${productQty}] - ₹${totals.basePrice}`;
         try {
           await window.updateDoc(window.doc(window.db, "orders", activeReturnOrderId), {
             isReturned: true, isExchangeOrder: true, status: 'EXCHANGE_REQUESTED', isReturnRequested: true,
@@ -1947,11 +2133,11 @@
             returnReason: `🔄 ಎಕ್ಸ್ಚೇಂಜ್ ವಸ್ತು: ${newProdSummary}`,
             oldProductPhoto: oldPhoto, exchangeNewProductPhoto: newPhoto,
             returnPhotos: [oldPhoto, newPhoto].filter(Boolean),
-            exchangeNewProduct: { productId: selectedProduct.id, productName: selectedProduct.name, color: selectedColorName || 'Standard', price: basePrice, size: selectedSize, qty: productQty, photo: newPhoto },
+            exchangeNewProduct: { productId: selectedProduct.id, productName: selectedProduct.name, color: selectedColorName || 'Standard', price: totals.basePrice, size: selectedSize, qty: productQty, photo: newPhoto },
             returnTimestamp: Date.now()
           });
         } catch(e) {}
-        saveOrderWithProof('EXCHANGE_SUCCESS', "ಲೋಕಲ್ / ಕೊರಿಯರ್ ಡೆಲಿವರಿ", 'EXCHANGE', 0, grandTotal, '', (createdOrder) => {
+        saveOrderWithProof('EXCHANGE_SUCCESS', "ಲೋಕಲ್ / ಕೊರಿಯರ್ ಡೆಲಿವರಿ", 'EXCHANGE', 0, grandTotal, '', totals, (createdOrder) => {
           clearExchangeMode();
           showAppAlert("🎉 ನಿಮ್ಮ ಎಕ್ಸ್ಚೇಂಜ್ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
           openOrderDetails(createdOrder);
@@ -1961,7 +2147,7 @@
 
       if (paymentMode === 'UPI') {
         if (!RAZORPAY_API_KEY || RAZORPAY_API_KEY === "YOUR_RAZORPAY_KEY_ID") {
-          showAppAlert("⚠️ Razorpay API Key ಇನ್ನೂ ಹಾಕಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೋಡ್‌ನಲ್ಲಿ YOUR_RAZORPAY_KEY_ID ಜಾಗದಲ್ಲಿ ನಿಮ್ಮ ಲೈವ್ ಕೀ ಹಾಕಿ ಅಥವಾ Cash on Delivery ಆಯ್ಕೆಮಾಡಿ.");
+          showAppAlert("⚠️ ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಲ್ಲಿ Razorpay API Key ಇನ್ನೂ ಹಾಕಿಲ್ಲ. ದಯವಿಟ್ಟು ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಲ್ಲಿ ಲೈವ್ ಕೀ ಸೇರಿಸಿ ಅಥವಾ Cash on Delivery ಆಯ್ಕೆಮಾಡಿ.");
           return;
         }
         const options = {
@@ -1969,13 +2155,13 @@
           amount: Math.round(grandTotal * 100),
           currency: "INR",
           name: STORE_MERCHANT_NAME,
-          description: selectedProduct.name,
+          description: getDisplayProductName(selectedProduct),
           image: "logo.png",
           prefill: { name: fullName, contact: phone },
           theme: { color: "#2874f0" },
           handler: function (response) {
-            saveOrderWithProof('SUCCESS', "ಉಚಿತ ಡೆಲಿವರಿ", 'UPI', 0, grandTotal, response.razorpay_payment_id, (createdOrder) => {
-              showAppAlert("🎉 ನಿಮ್ಮ Razorpay ಆನ್‌ಲೈನ್ ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ! ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ.");
+            saveOrderWithProof('SUCCESS', "ಉಚಿತ ಡೆಲಿವರಿ", 'UPI', 0, grandTotal, response.razorpay_payment_id, totals, (createdOrder) => {
+              showAppAlert("🎉 ನಿಮ್ಮ Razorpay ಆನ್‌ಲೈನ್ ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ! (₹20 ಡಿಸ್ಕೌಂಟ್ ಅನ್ವಯವಾಗಿದೆ) ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ.");
               openOrderDetails(createdOrder);
             });
           }
@@ -1986,14 +2172,14 @@
         });
         rzp.open();
       } else {
-        saveOrderWithProof('COD_PENDING', "ಉಚಿತ ಡೆಲಿವರಿ", 'COD', 0, grandTotal, '', (createdOrder) => {
+        saveOrderWithProof('COD_PENDING', "ಉಚಿತ ಡೆಲಿವರಿ", 'COD', 0, grandTotal, '', totals, (createdOrder) => {
           showAppAlert("🎉 ನಿಮ್ಮ COD ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ! ಎರಡು ದಿನದಲ್ಲಿ ನಿಮಗೆ ತಲುಪುತ್ತದೆ.");
           openOrderDetails(createdOrder);
         });
       }
     }
 
-    async function saveOrderWithProof(paymentStatusVal, distanceVal, paymentModeVal, deliveryFeeVal, grandTotalVal, txnId, callback) {
+    async function saveOrderWithProof(paymentStatusVal, distanceVal, paymentModeVal, deliveryFeeVal, grandTotalVal, txnId, totalsObj, callback) {
       const fullName = document.getElementById('custFullName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const state = document.getElementById('custState').value.trim() || 'Karnataka / ಕರ್ನಾಟಕ';
@@ -2009,7 +2195,6 @@
       let finalPhoto = selectedColorPhoto || selectedProduct.photo;
       let shop = allShopsMap[selectedProduct.shopId];
 
-      // Distinct non-matching OTPs for Customer Delivery, Shop/Return, and Cancel
       let deliveryOtp = Math.floor(1000 + Math.random() * 9000).toString();
       let shopOtp = String(((parseInt(deliveryOtp, 10) + 2713) % 8999) + 1000);
       let cancelOtp = String(((parseInt(deliveryOtp, 10) + 5431) % 8999) + 1000);
@@ -2028,7 +2213,12 @@
 
       const orderData = {
         orderId, productId: selectedProduct.id, productName: productTitleStr, productPhoto: finalPhoto,
-        selectedColor: selectedColorName || 'Standard', basePrice: adjustedUnitPrice, totalPrice: grandTotalVal,
+        selectedColor: selectedColorName || 'Standard', basePrice: adjustedUnitPrice,
+        qty: productQty,
+        qtyDiscount: totalsObj ? totalsObj.qtyDiscount : 0,
+        upiDiscount: totalsObj ? totalsObj.upiDiscount : 0,
+        totalDiscount: totalsObj ? totalsObj.totalDiscount : 0,
+        totalPrice: grandTotalVal,
         deliveryFee: deliveryFeeVal, distanceKm: distanceVal, shopId: selectedProduct.shopId,
         shopName: shop ? shop.shopName : "Store",
         customer: { name: fullName, fullName, phone, state, village, pincode, postOfficePincode, postOfficeVillage, taluk, district, landmark },
@@ -2141,7 +2331,6 @@
       let isInTransitToTaluk = (status === 'IN_TRANSIT_TO_TALUK' || status === 'HUB_TRANSIT' || status === 'DISPATCHED' || status === 'SHIPPED' || status === 'TOMORROW' || o.deliveryTomorrow === true);
       let pickupOtpVal = o.returnOtp || o.pickupOtp || '6521';
 
-      // Order Barcode & QR Code
       const barcodeCode = o.orderId || o.id || 'OD000000';
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(barcodeCode)}`;
       let barsHtml = '';
@@ -2194,7 +2383,6 @@
         deliveryBoyCallHtml = `<div class="call-boy-card"><div><div style="font-size:0.86rem; font-weight:bold; color:#1b5e20;">🚚 ಇವತ್ತು ಡೆಲಿವರಿ ಆಗುತ್ತದೆ!</div><div style="font-size:0.78rem; color:#2e7d32;">👤 ${deliveryBoyName}</div><div style="font-size:0.88rem; font-weight:bold;">📱 ${deliveryBoyPhone}</div></div><a href="tel:${deliveryBoyPhone}" class="call-boy-btn">📞 ಕಾಲ್</a></div>`;
       }
 
-      // OTP Box: Show ONLY Delivery OTP normally. Cancel OTP appears ONLY after cancellation.
       let otpBoxHtml = '';
       if (isCancelledOrder) {
         otpBoxHtml = `<div style="background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; margin-bottom:15px; text-align:center;"><span style="font-size:0.82rem; color:#b71c1c; font-weight:bold;">❌ ಈ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ</span><div style="font-size:1.3rem; font-weight:bold; color:#b71c1c; letter-spacing:2px; margin-top:4px;">Cancel OTP: ${o.cancelOtp || '-'}</div></div>`;
@@ -2220,7 +2408,6 @@
         returnStatusHtml = `<div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px; margin-bottom:12px;"><h4 style="font-size:0.9rem; color:#d32f2f; margin-bottom:8px;">🔄 ಲೈವ್ ರಿಟರ್ನ್ ಟ್ರ್ಯಾಕಿಂಗ್</h4><div class="live-route-box" style="background:#ffebee; border-color:#ef9a9a;"><div class="live-route-bar" style="background:#ffcdd2;"><div class="live-route-fill" style="width:${retProgress}%; background:#d32f2f;"></div><div class="live-truck-icon" style="left:${retProgress}%;">🚚</div></div></div><div class="timeline"><div class="t-item completed"><div class="t-dot"></div><div class="t-title">ರಿಟರ್ನ್ ವಿನಂತಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</div></div><div class="t-item ${isReturnPickedUp ? 'completed' : 'active'}"><div class="t-dot"></div><div class="t-title">ಪಿಕಪ್ OTP: ${pickupOtpVal}</div></div><div class="t-item ${isReturnPaid ? 'completed' : 'pending'}"><div class="t-dot"></div><div class="t-title">${isReturnPaid ? 'ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್' : 'ಪೇಮೆಂಟ್ ಬಾಕಿ'}</div></div></div></div>`;
       }
 
-      // Return option visible ONLY within 12 hours of delivery AND only for returnable items
       let deliveryTime = o.deliveredTimestamp || o.timestamp || Date.now();
       let within12Hours = ((Date.now() - deliveryTime) / (1000 * 60 * 60)) <= 12;
       let orderReturnPolicy = o.returnPolicy || 'RETURN_AVAILABLE';
@@ -2230,7 +2417,8 @@
         else actionButtonsHtml = `<button onclick='openReturnModal(${JSON.stringify(o)})' style="width:100%; padding:12px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">↩️ ರಿಟರ್ನ್ / Return (12 ಗಂಟೆಯೊಳಗೆ)</button><button onclick='openExchangeFlow(${JSON.stringify(o)})' style="width:100%; padding:12px; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:0.95rem; cursor:pointer; margin-top:8px;">🔄 ಎಕ್ಸ್ಚೇಂಜ್ / Exchange</button>`;
       }
 
-      let dateDetailsBox = `<div style="background:#f8f9fa; border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#444;">🆔 <b>ಆರ್ಡರ್ ID:</b> ${barcodeCode}<br>📅 <b>ಆರ್ಡರ್ ದಿನಾಂಕ:</b> ${o.orderDate || 'N/A'}<br>🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ' : (o.expectedDeliveryDate || 'N/A')}<br>💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)')}</div>`;
+      let discountLine = (o.totalDiscount && Number(o.totalDiscount) > 0) ? `<br>🎁 <b>ಡಿಸ್ಕೌಂಟ್:</b> -₹${o.totalDiscount}` : '';
+      let dateDetailsBox = `<div style="background:#f8f9fa; border:1px solid #ddd; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#444;">🆔 <b>ಆರ್ಡರ್ ID:</b> ${barcodeCode}<br>📅 <b>ಆರ್ಡರ್ ದಿನಾಂಕ:</b> ${o.orderDate || 'N/A'}<br>🚚 <b>ನಿರೀಕ್ಷಿತ ಡೆಲಿವರಿ:</b> ${isCancelledOrder ? 'ರದ್ದಾಗಿದೆ' : (o.expectedDeliveryDate || 'N/A')}<br>💳 <b>ಪಾವತಿ ವಿಧಾನ:</b> ${o.paymentMode === 'UPI' ? '📱 ಆನ್‌ಲೈನ್ UPI ಪಾವತಿ' : (o.paymentMode === 'EXCHANGE' ? '🔄 ಎಕ್ಸ್ಚೇಂಜ್' : '💵 ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)')}${discountLine}</div>`;
 
       let roadmapHtml = !o.isReturned ? `<div style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:15px; margin-bottom:15px;"><h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">📦 ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್</h4><div class="live-route-box" style="background:${boxBg}; border-color:${boxBorder};"><div style="font-size:0.82rem; font-weight:bold; color:${textCol};">${liveBannerMsg}</div><div class="live-route-bar"><div class="live-route-fill" style="width:${routeProgress}%; background:${barColor};"></div><div class="live-truck-icon" style="left:${routeProgress}%;">🚚</div></div></div><div class="timeline">${liveSteps.map(st => `<div class="t-item ${st.cls}"><div class="t-dot"></div><div class="t-title">${st.kn}<span class="en-txt">${st.en}</span></div>${st.sub ? `<div class="t-sub">${st.sub}</div>` : ''}</div>`).join('')}</div></div>` : '';
 
@@ -2374,6 +2562,11 @@
       else currentLang = 'kn';
       localStorage.setItem('app_lang', currentLang);
       applyLanguage();
+      applyLocationFilter();
+      if (selectedProduct) {
+        document.getElementById('detailTitle').innerText = getDisplayProductName(selectedProduct);
+        updateDetailPriceDisplay();
+      }
     }
 
     function applyLanguage() {
@@ -2416,7 +2609,6 @@
       document.getElementById('lblProdDetailTitle').innerText = t.prodDetailTitle;
       document.getElementById('lblColorTitle').innerText = t.colorTitle;
       document.getElementById('lblVariantTitle').innerText = t.variantTitle;
-      document.getElementById('lblQtyLabel').childNodes[0].nodeValue = t.qtyLabel + ' ';
       document.getElementById('lblDeliveryBadge').innerHTML = t.deliveryBadge;
       document.getElementById('lblReviewsHeading').innerText = t.reviewsHeading;
       document.getElementById('lblMoreProducts').innerText = t.moreProducts;
